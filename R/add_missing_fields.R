@@ -51,22 +51,18 @@ add_missing_fields <- function(DD.dict, DS.data){
     lastfirst <- which(names(DD.dict)=="VALUES")
     lastlast <- ncol(DD.dict)
       
-    # Add MIN and MAX as empty fields 
-    if (MIN==FALSE & MAX==FALSE & TYPE==FALSE) {
-      DD.dict.updated <- DD.dict %>% 
-        add_column(MIN = NA, MAX = NA, TYPE = NA) %>% 
-        relocate(lastfirst:lastlast, .after=last_col())
+    # If all three package-level fields are already present, there is nothing to add
+    if (all(CHECK.required.fields)) {
+      message("TYPE, MIN, and MAX are already present in the data dictionary; original data dictionary returned.")
+      return(DD.dict)
     }
-    if (MIN==FALSE & MAX==FALSE & TYPE==TRUE) {
-      DD.dict.updated <- DD.dict %>% 
-        add_column(MIN = NA, MAX = NA) %>% 
-        relocate(lastfirst:lastlast, .after=last_col())
-    }
-    if (MIN==TRUE & MAX==TRUE & TYPE==FALSE) {
-      DD.dict.updated <- DD.dict %>% 
-        add_column(TYPE = NA) %>% 
-        relocate(lastfirst:lastlast, .after=last_col())
-    }
+    
+    # Add whichever of MIN, MAX, and TYPE is missing (MIN/MAX as empty fields)
+    DD.dict.updated <- DD.dict
+    if (!MIN) DD.dict.updated <- add_column(DD.dict.updated, MIN = NA)
+    if (!MAX) DD.dict.updated <- add_column(DD.dict.updated, MAX = NA)
+    if (!TYPE) DD.dict.updated <- add_column(DD.dict.updated, TYPE = NA)
+    DD.dict.updated <- relocate(DD.dict.updated, lastfirst:lastlast, .after = last_col())
       
     # Temporarily remove any entries in the VALUES columns that are "INTEGERS", "DECIMALS", OR "STRINGS" 
     # (in case someone followed along with weird dbGaP data dict examples)
