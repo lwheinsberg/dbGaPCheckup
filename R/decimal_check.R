@@ -12,7 +12,7 @@
 #' # Example 1: Fail check
 #' data(ExampleF)
 #' decimal_check(DD.dict.F, DS.data.F)
-#' print(integer_check(DD.dict.F, DS.data.F, verbose=FALSE))
+#' print(decimal_check(DD.dict.F, DS.data.F, verbose=FALSE))
 #' 
 #' # Example 2: Required pre-check fails
 #' data(ExampleE)
