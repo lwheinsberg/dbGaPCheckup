@@ -33,7 +33,7 @@ check_report <- function(DD.dict, DS.data, non.NA.missing.codes = NA, compact = 
   Status <- NULL
   Message <- NULL
   if (compact == TRUE) {
-    r.short <- subset(r, r$Status == "Failed" )
+    r.short <- subset(r, !(r$Status %in% "Passed"))
     if (nrow(r.short) > 0) {
       print(r.short.short)
       for (i in c(1:nrow(r.short))) {
@@ -44,6 +44,10 @@ check_report <- function(DD.dict, DS.data, non.NA.missing.codes = NA, compact = 
         print(r.i$Information)
       }
       cat("--------------------\n")
+      not.passed <- table(r.short$Status)
+      cat(sum(r$Status %in% "Passed"), " of ", nrow(r), " checks passed (",
+          paste(as.vector(not.passed), tolower(names(not.passed)), collapse = ", "),
+          ").\n", sep = "")
     } else {
       print(r.short.short)
       print(paste0("All ",nrow(r)," checks passed."))
