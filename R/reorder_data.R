@@ -38,5 +38,8 @@ reorder_data <- function(DD.dict, DS.data) {
       
   return_to_user <- lst(Message, Information)
   print(return_to_user)
+  if (!exists("DS.data_updated", inherits = FALSE)) {
+    return(DS.data)
+  }
   return(DS.data_updated)
 }
