@@ -49,7 +49,7 @@ devtools::install_github("lwheinsberg/dbGaPCheckup")
 
 # Quick start 
 
-This document is designed to provide "quick start" guidance for using the `dbGaPCheckUp` R package. Please see the table below and `dbGaPCheckup_vignette` for more detailed information. 
+This document is designed to provide "quick start" guidance for using the `dbGaPCheckup` R package. Please see the table below and `dbGaPCheckup_vignette` for more detailed information. 
 
 ```{r individual_checks, echo=FALSE}
 fn.path <- system.file("extdata", "Functions.xlsx",
@@ -109,7 +109,7 @@ report <- check_report(DD.dict = DD.dict, DS.data = DS.data, non.NA.missing.code
 
 ### If needed, run the function `add_missing_fields` and repeat `check_report` 
 
-As described in more detail in the `dbGaPCheckup_vignette` vignette, some checks contain embedded "pre-checks" that must be passed before the check can be run. For example,  As mentioned above, this package requires `MIN`, `MAX`, and `TYPE` fields in the data dictionary. We have created a function to auto fill these fields that can be used to get further along in the checks. 
+As described in more detail in the `dbGaPCheckup_vignette` vignette, some checks contain embedded "pre-checks" that must be passed before the check can be run. For example, as mentioned above, this package requires `MIN`, `MAX`, and `TYPE` fields in the data dictionary. We have created a function to auto fill these fields that can be used to get further along in the checks. 
 
 ```{r add_missing}
 DD.dict.updated <- add_missing_fields(DD.dict, DS.data)

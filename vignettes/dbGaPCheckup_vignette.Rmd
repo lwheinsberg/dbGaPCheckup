@@ -296,7 +296,7 @@ data(ExampleN)
 d5_report <- check_report(DD.dict.N, DS.data.N)
 ```
 
-In this example, dbGaPCheckup informs us several issues --- let's focus first on the `name_check` results. While the variable names match between the data dictionary and the data (in contrast to Example 2), they are in the wrong order. Instead of fixing this issue manually outside of R, we can simply call the `reoder_dictionary` function as a "quick fix" and run the `name_report` function to confirm our update works! 
+In this example, dbGaPCheckup informs us several issues --- let's focus first on the `name_check` results. While the variable names match between the data dictionary and the data (in contrast to Example 2), they are in the wrong order. Instead of fixing this issue manually outside of R, we can simply call the `reorder_dictionary` function as a "quick fix" and run the `name_check` function to confirm our update works! 
 
 ```{r reorder_dict}
 DD.dict_updated <- reorder_dictionary(DD.dict.N, DS.data.N)
