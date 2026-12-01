@@ -74,7 +74,7 @@ If you wish to have this vignette installed and accessible within your R help pa
 
 `install_github("lwheinsberg/dbGaPCheckup", build_opts = c("--no-resave-data", "--no-manual"), build_vignettes = TRUE)`
 
-After the `dbGaPCheckup` package has been installed, you can view load the package using this command: 
+After the `dbGaPCheckup` package has been installed, you can load the package using this command: 
 
 ```{r}
 library(dbGaPCheckup)
@@ -138,13 +138,13 @@ Two special data dictionary formatting notes:
 
 (1) The final columns of the data dictionary list all unique values/meanings of all encoded values, one value per cell, of which will vary based on the number of VALUE codes for a specific variable. For example, if your data set contains a variable called `SEX` in which 0 indicates female and 1 indicates male, these columns are designed to communicate `value=meaning` (e.g., 0=female). The `VALUES` header must be the last column header and should appear ONLY in the column above the FIRST encoded value that is listed. The remaining value column header cells should be left blank. (Note that when we read in our example data set with blank column names after `VALUES`, R automatically fills in the column names with the column number (e.g., `...18`, `...19`, etc.). This is acceptable for the package level checks, but not allowable for the files that are submitted to dbGaP.) Note also that, although the package tolerates blank (`""`) names for these columns, blank names cause errors in tidyverse functions (e.g., `dplyr::filter()` fails with "Can't transform a data frame with `NA` or `""` names"). We therefore recommend keeping the `...N` names (the form `readxl::read_xlsx()` creates) while you work in R, and only setting them to blank in the final files you write out for dbGaP submission.
 
-(2) This package requires several fields beyond those required by the dbGaP [formatting requirements](https://www.ncbi.nlm.nih.gov/gap/docs/submissionguide/) to support additional data integrity checks. Specifically, dbGaP requires only that the data dictionary contains the following fields: variable name (`VARNAME`); variable description (`VARDESC`); units (`UNITS`); and variable value and meaning (`VALUE`). Because this package was designed to perform both dbGaP formatting requirement checks, as well as a series of awareness checks to help you ensure data accuracy, this package also requires that the data dictionary contains the following additional fields: logical minimum (`MIN`) and logical maximum (`MAX`) values (allowed to be left blank, but column headers are required) and the data type (e.g., integer, decimal, encoded value, string; `TYPE`) fields. If your data dictionary does not include these additional fields already, you can simply use the `add_missing_fields` function to auto fill them (see below). 
+(2) This package requires several fields beyond those required by the dbGaP [formatting requirements](https://www.ncbi.nlm.nih.gov/gap/docs/submissionguide/) to support additional data integrity checks. Specifically, dbGaP requires that the data dictionary contains the following fields: variable name (`VARNAME`) and variable description (`VARDESC`); units (`UNITS`) and variable value and meaning (`VALUES`) are required only if they apply (e.g., the `UNITS` column may be omitted if none of the variables have units). Because this package was designed to perform both dbGaP formatting requirement checks, as well as a series of awareness checks to help you ensure data accuracy, this package also requires that the data dictionary contains the following additional fields: logical minimum (`MIN`) and logical maximum (`MAX`) values (allowed to be left blank, but column headers are required) and the data type (e.g., integer, decimal, encoded value, string; `TYPE`) fields. If your data dictionary does not include these additional fields already, you can simply use the `add_missing_fields` function to auto fill them (see below). 
 
 # Execution with example runs and interpretation  
 
 ## Check, utility, and awareness functions 
 
-Note that all "check" functions included in our package return an invisible tibble that contains (1) Time (Time stamp); (2) Name (Name of the function); (3) Status (Passed/Failed); (4) Message (A copy of the message the function printed out); and (5) Information (More detailed information about the potential errors identified). This was designed to streamline the complete workflow approach and to return a succinct report back to you via `check_report` (see below). Note that there are some dependencies between checks (e.g., name_check `values_check` is dependent upon `field_check`), so there are pre-checks embedded within many checks. 
+Note that all "check" functions included in our package return an invisible tibble that contains (1) Time (Time stamp); (2) Name (Name of the function); (3) Status (Passed/Failed); (4) Message (A copy of the message the function printed out); and (5) Information (More detailed information about the potential errors identified). This was designed to streamline the complete workflow approach and to return a succinct report back to you via `check_report` (see below). Note that there are some dependencies between checks (e.g., `values_check` is dependent upon `field_check`), so there are pre-checks embedded within many checks. 
 
 ### Example 1
 
@@ -234,7 +234,7 @@ Again, we will start with the `check_report` function.
 e3_report <- check_report(DD.dict.B, DS.data.B)
 ```
 
-In the above chunk, `check_report` determines that all 17 checks were passed! But ALERT --- this is misleading a we forgot to include an important parameter!!!!! Rerunning the check with our missing value codes defined, we now see an issue at `missing_value_check`, which underscores the importance of specifying missing value codes.   
+In the above chunk, `check_report` determines that all 17 checks were passed! But ALERT --- this is misleading as we forgot to include an important parameter!!!!! Rerunning the check with our missing value codes defined, we now see an issue at `missing_value_check`, which underscores the importance of specifying missing value codes.   
 
 ```{r cr6}
 e3_report.v2 <- check_report(DD.dict.B, DS.data.B, non.NA.missing.codes=c(-9999))
@@ -296,7 +296,7 @@ data(ExampleN)
 d5_report <- check_report(DD.dict.N, DS.data.N)
 ```
 
-In this example, dbGaPCheckup informs us several issues --- let's focus first on the `name_check` results. While the variable names match between the data dictionary and the data (in contrast to Example 2), they are in the wrong order. Instead of fixing this issue manually outside of R, we can simply call the `reorder_dictionary` function as a "quick fix" and run the `name_check` function to confirm our update works! 
+In this example, dbGaPCheckup informs us of several issues --- let's focus first on the `name_check` results. While the variable names match between the data dictionary and the data (in contrast to Example 2), they are in the wrong order. Instead of fixing this issue manually outside of R, we can simply call the `reorder_dictionary` function as a "quick fix" and run the `name_check` function to confirm our update works! 
 
 ```{r reorder_dict}
 DD.dict_updated <- reorder_dictionary(DD.dict.N, DS.data.N)
@@ -381,7 +381,7 @@ attributes(DS_labelled_data$SEX)
 labelled::na_values(DS_labelled_data$HX_DEPRESSION)
 ```
 
-Note that the label_data() function applies labelled::set_variable_labels() — it designed for cases where (1) you are working in R with packages that support variable labels (e.g., haven, labelled --- see below) or (2) you plan to export your data to environments like SPSS or SAS that can read and display variable labels. If you are writing the data to a .csv file, you will not see a difference since label metadata are unsupported.
+Note that the label_data() function applies labelled::set_variable_labels() — it is designed for cases where (1) you are working in R with packages that support variable labels (e.g., haven, labelled --- see below) or (2) you plan to export your data to environments like SPSS or SAS that can read and display variable labels. If you are writing the data to a .csv file, you will not see a difference since label metadata are unsupported.
 
 # Appendix: Reporting functions 
 
@@ -409,7 +409,7 @@ This awareness function summarizes the amount of missingness in the data set.
 missingness_summary(DS.data.B, non.NA.missing.codes = c(-9999), threshold = 95)
 ```
 
-Above we that there are 0 variables in our example data set that have a percent missingness >95%. Navigating through the output, we also see a complete summary of missingness in our data set, with `SAMPLE_ID` having the highest % missingness at 16%. Finally we see a histogram plotting missingness across our data set. 
+Above we see that there are 0 variables in our example data set that have a percent missingness >95%. Navigating through the output, we also see a complete summary of missingness in our data set, with `SAMPLE_ID` having the highest % missingness at 16%. Finally we see a histogram plotting missingness across our data set. 
 
 ### Values Missing Tables
 
@@ -475,7 +475,7 @@ table(DS.data.B$HEART_RATE)
 dictionary_search(DD.dict.B, search.term=c("HEART_RATE"), search.column=c("VARNAME"))
 ```
 
-Looking at this more closely, we see a missing value code of -4444, not -9999, is being used for `LENGTH_SMOKING_YEARS`, and `HEART_RATE` is a complete variable with no missing data. -9999 could be removed as a `VALUES` entry for those variables and -4444 should added as a `non.NA.missing.value.code` for this function and example data set. 
+Looking at this more closely, we see a missing value code of -4444, not -9999, is being used for `LENGTH_SMOKING_YEARS`, and `HEART_RATE` is a complete variable with no missing data. -9999 could be removed as a `VALUES` entry for those variables and -4444 should added as a `non.NA.missing.codes` for this function and example data set. 
 
 #### Check C: If the user defines a missing value code that is not defined in a VALUES entry (In Set M and Not in Set V).
 
@@ -570,4 +570,4 @@ Bug reports: https://github.com/lwheinsberg/dbGaPCheckup/issues
 
 This package was developed with partial support from the National Institutes of Health under award numbers R01HL093093, R01HL133040, and K99HD107030. The `eval_function` and `dat_function` functions that form the backbone of the awareness reports were inspired by an elegant 2016 homework answer submitted by Tanbin Rahman in our HUGEN 2070 course ‘Bioinformatics for Human Genetics’. We would also like to thank Nick Moshgat for testing and providing feedback on our package during development.
 
-ChatGPT 4o was used to support changes in v1.2.0.
+ChatGPT 4o and Claude (Anthropic) were used to support changes in v1.2.0; all changes were reviewed and tested by the authors.
