@@ -37,7 +37,7 @@ dbGaP-formatted subject phenotype files. BMC Bioinformatics 24, 77
 | dimension_check | check | Checks that the number of variables match between the data set and data dictionary. |
 | name_check | check | Checks that variable names match between the data set and data dictionary. |
 | id_check | check | Checks that the first column of the data set is the primary ID for each participant labeled as SUBJECT_ID, that values contain no illegal characters or padded zeros, and that each participant has an ID. |
-| duplicate_id_check | check | Checks for duplicated SUBJECT_ID values are present in the dataset (while expected/allowable in longitudinal data, it may indicate an error in cross-sectional submissions) |
+| duplicated_id_check | check | Checks for duplicated SUBJECT_ID values are present in the dataset (while expected/allowable in longitudinal data, it may indicate an error in cross-sectional submissions) |
 | row_check | check | Checks for empty or duplicate rows in the data set and data dictionary. |
 | NA_check | check | Checks for NA values in the data set and, if NA values are present, also checks for an encoded NA value=meaning description. |
 | type_check | check | If a TYPE field exists, this function checks for any TYPE entries that aren’t allowable per dbGaP instructions. |
@@ -49,7 +49,7 @@ dbGaP-formatted subject phenotype files. BMC Bioinformatics 24, 77
 | minmax_check | check | Checks for variables that have values exceeding the listed MIN or MAX. |
 | ascii_check | check | Scans for non-ASCII characters (e.g., with accents) and newline and carriage return characters (e.g., line breaks) |
 | missing_value_check | check | Checks for variables that have non-encoded missing value codes. |
-| complete_check | bulk check | Runs the entire workflow (field_check, pkg_field_check, dimension_check, name_check, id_check, row_check, NA_check, type_check, values_check, integer_check, decimal_check, misc_format_check, description_check, minmax_check, and missing_value_check). |
+| complete_check | bulk check | Runs the entire workflow (field_check, pkg_field_check, dimension_check, name_check, id_check, duplicated_id_check, row_check, NA_check, type_check, values_check, integer_check, decimal_check, misc_format_check, description_check, minmax_check, ascii_check, and missing_value_check). |
 | add_missing_fields | utility | Adds additional fields required by this package including variable type (‘TYPE’), minimum value (‘MIN’), and maximum value (‘MAX’). |
 | name_correct | utility | Updates the data set so variable names match those listed in the data dictionary. |
 | reorder_dictionary | utility | Reorders the data dictionary to match the data set. |
