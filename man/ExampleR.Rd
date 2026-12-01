@@ -34,5 +34,5 @@ save(DD.dict.R, DS.data.R, file="ExampleR.rda")
 data(ExampleR)
 }
 \description{
-Example data set and data dictionary with no errors.
+Example data set and data dictionary with no errors. The column names that follow VALUES in the data dictionary are intentionally set to blank to test that the package tolerates them. Blank names cause errors in tidyverse functions such as dplyr::filter(), so ...N names are recommended in practice.
 }
