@@ -74,7 +74,7 @@ introduction to the package.
 | ascii_check | check | Scans for non-ASCII characters (e.g., with accents) and newline and carriage return characters (e.g., line breaks) |
 | missing_value_check | check | Checks for variables that have non-encoded missing value codes. |
 | complete_check | bulk check | Runs the entire workflow (field_check, pkg_field_check, dimension_check, name_check, id_check, duplicated_id_check, row_check, NA_check, type_check, values_check, integer_check, decimal_check, misc_format_check, description_check, minmax_check, ascii_check, and missing_value_check). |
-| add_missing_fields | utility | Adds additional fields required by this package including variable type (‘TYPE’), minimum value (‘MIN’), and maximum value (‘MAX’). |
+| add_missing_fields | utility | Adds the fields this package needs but that may be missing from a data dictionary: variable type (‘TYPE’), minimum value (‘MIN’), and maximum value (‘MAX’), as well as units (‘UNITS’) and encoded values (‘VALUES’), which dbGaP allows to be omitted when they do not apply. |
 | name_correct | utility | Updates the data set so variable names match those listed in the data dictionary. |
 | reorder_dictionary | utility | Reorders the data dictionary to match the data set. |
 | reorder_data | utility | Reorders the data set to match the data dictionary. |
@@ -121,8 +121,8 @@ help pages, use this command instead:
 
 `install_github("lwheinsberg/dbGaPCheckup", build_opts = c("--no-resave-data", "--no-manual"), build_vignettes = TRUE)`
 
-After the `dbGaPCheckup` package has been installed, you can view load
-the package using this command:
+After the `dbGaPCheckup` package has been installed, you can load the
+package using this command:
 
 ``` r
 library(dbGaPCheckup)
@@ -241,19 +241,21 @@ Two special data dictionary formatting notes:
     dbGaP [formatting
     requirements](https://www.ncbi.nlm.nih.gov/gap/docs/submissionguide/)
     to support additional data integrity checks. Specifically, dbGaP
-    requires only that the data dictionary contains the following
-    fields: variable name (`VARNAME`); variable description (`VARDESC`);
-    units (`UNITS`); and variable value and meaning (`VALUE`). Because
-    this package was designed to perform both dbGaP formatting
-    requirement checks, as well as a series of awareness checks to help
-    you ensure data accuracy, this package also requires that the data
-    dictionary contains the following additional fields: logical minimum
-    (`MIN`) and logical maximum (`MAX`) values (allowed to be left
-    blank, but column headers are required) and the data type (e.g.,
-    integer, decimal, encoded value, string; `TYPE`) fields. If your
-    data dictionary does not include these additional fields already,
-    you can simply use the `add_missing_fields` function to auto fill
-    them (see below).
+    requires that the data dictionary contains the following fields:
+    variable name (`VARNAME`) and variable description (`VARDESC`);
+    units (`UNITS`) and variable value and meaning (`VALUES`) are
+    required only if they apply (e.g., the `UNITS` column may be omitted
+    if none of the variables have units). Because this package was
+    designed to perform both dbGaP formatting requirement checks, as
+    well as a series of awareness checks to help you ensure data
+    accuracy, this package also requires that the data dictionary
+    contains the following additional fields: logical minimum (`MIN`)
+    and logical maximum (`MAX`) values (allowed to be left blank, but
+    column headers are required) and the data type (e.g., integer,
+    decimal, encoded value, string; `TYPE`) fields. If your data
+    dictionary does not include these additional fields already, you can
+    simply use the `add_missing_fields` function to auto fill them (see
+    below).
 
 # 5 Execution with example runs and interpretation
 
@@ -266,9 +268,8 @@ message the function printed out); and (5) Information (More detailed
 information about the potential errors identified). This was designed to
 streamline the complete workflow approach and to return a succinct
 report back to you via `check_report` (see below). Note that there are
-some dependencies between checks (e.g., name_check `values_check` is
-dependent upon `field_check`), so there are pre-checks embedded within
-many checks.
+some dependencies between checks (e.g., `values_check` is dependent upon
+`field_check`), so there are pre-checks embedded within many checks.
 
 ### 5.1.1 Example 1
 
@@ -410,7 +411,7 @@ we can simply use the `add_missing_fields` function to add these in!
 ``` r
 DD.dict_updated <- add_missing_fields(DD.dict.D, DS.data.D)
 #> $Message
-#> [1] "CORRECTED ERROR: not all package-level required fields were present in the data dictionary. The missing fields have now been added! TYPE was inferred from the data, and MIN/MAX have been added as empty fields."
+#> [1] "CORRECTED ERROR: not all required fields were present in the data dictionary. The missing fields (listed below) have now been added! TYPE was inferred from the data, and any missing MIN, MAX, UNITS, or VALUES fields have been added as empty fields."
 #> 
 #> $Missing
 #> [1] "TYPE" "MIN"  "MAX"
@@ -892,7 +893,7 @@ e3_report <- check_report(DD.dict.B, DS.data.B)
 ```
 
 In the above chunk, `check_report` determines that all 17 checks were
-passed! But ALERT — this is misleading a we forgot to include an
+passed! But ALERT — this is misleading as we forgot to include an
 important parameter!!!!! Rerunning the check with our missing value
 codes defined, we now see an issue at `missing_value_check`, which
 underscores the importance of specifying missing value codes.
@@ -1313,7 +1314,7 @@ d5_report <- check_report(DD.dict.N, DS.data.N)
 #> 8 of 17 checks passed (4 failed, 5 not attempted).
 ```
 
-In this example, dbGaPCheckup informs us several issues — let’s focus
+In this example, dbGaPCheckup informs us of several issues — let’s focus
 first on the `name_check` results. While the variable names match
 between the data dictionary and the data (in contrast to Example 2),
 they are in the wrong order. Instead of fixing this issue manually
@@ -1521,7 +1522,7 @@ labelled::na_values(DS_labelled_data$HX_DEPRESSION)
 ```
 
 Note that the label_data() function applies
-labelled::set_variable_labels() — it designed for cases where (1) you
+labelled::set_variable_labels() — it is designed for cases where (1) you
 are working in R with packages that support variable labels (e.g.,
 haven, labelled — see below) or (2) you plan to export your data to
 environments like SPSS or SAS that can read and display variable labels.
@@ -1601,11 +1602,11 @@ missingness_summary(DS.data.B, non.NA.missing.codes = c(-9999), threshold = 95)
     #> PERCEIVED_CONFLICT         0                   0
     #> PERCEIVED_HEALTH           0                   0
 
-Above we that there are 0 variables in our example data set that have a
-percent missingness \>95%. Navigating through the output, we also see a
-complete summary of missingness in our data set, with `SAMPLE_ID` having
-the highest % missingness at 16%. Finally we see a histogram plotting
-missingness across our data set.
+Above we see that there are 0 variables in our example data set that
+have a percent missingness \>95%. Navigating through the output, we also
+see a complete summary of missingness in our data set, with `SAMPLE_ID`
+having the highest % missingness at 16%. Finally we see a histogram
+plotting missingness across our data set.
 
 ### 6.1.2 Values Missing Tables
 
@@ -1754,7 +1755,7 @@ Looking at this more closely, we see a missing value code of -4444, not
 -9999, is being used for `LENGTH_SMOKING_YEARS`, and `HEART_RATE` is a
 complete variable with no missing data. -9999 could be removed as a
 `VALUES` entry for those variables and -4444 should added as a
-`non.NA.missing.value.code` for this function and example data set.
+`non.NA.missing.codes` for this function and example data set.
 
 #### 6.1.2.3 Check C: If the user defines a missing value code that is not defined in a VALUES entry (In Set M and Not in Set V).
 
@@ -1850,6 +1851,15 @@ the purposes of this vignette and ease of interpretation.
 
 ### 6.2.1 Summary and plots
 
+    #> 
+    #> Attaching package: 'dplyr'
+    #> The following objects are masked from 'package:stats':
+    #> 
+    #>     filter, lag
+    #> The following objects are masked from 'package:base':
+    #> 
+    #>     intersect, setdiff, setequal, union
+
 ``` r
 dat_function_selected(DS.data.B, DD.dict.B, sex.split = TRUE, sex.name = "SEX", start = 3, end = 6, dataset.na=dataset.na, h.level=4)
 ```
@@ -1917,4 +1927,5 @@ homework answer submitted by Tanbin Rahman in our HUGEN 2070 course
 Moshgat for testing and providing feedback on our package during
 development.
 
-ChatGPT 4o was used to support changes in v1.2.0.
+ChatGPT 4o and Claude (Anthropic) were used to support changes in
+v1.2.0; all changes were reviewed and tested by the authors.

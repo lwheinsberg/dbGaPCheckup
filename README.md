@@ -50,7 +50,7 @@ dbGaP-formatted subject phenotype files. BMC Bioinformatics 24, 77
 | ascii_check | check | Scans for non-ASCII characters (e.g., with accents) and newline and carriage return characters (e.g., line breaks) |
 | missing_value_check | check | Checks for variables that have non-encoded missing value codes. |
 | complete_check | bulk check | Runs the entire workflow (field_check, pkg_field_check, dimension_check, name_check, id_check, duplicated_id_check, row_check, NA_check, type_check, values_check, integer_check, decimal_check, misc_format_check, description_check, minmax_check, ascii_check, and missing_value_check). |
-| add_missing_fields | utility | Adds additional fields required by this package including variable type (‘TYPE’), minimum value (‘MIN’), and maximum value (‘MAX’). |
+| add_missing_fields | utility | Adds the fields this package needs but that may be missing from a data dictionary: variable type (‘TYPE’), minimum value (‘MIN’), and maximum value (‘MAX’), as well as units (‘UNITS’) and encoded values (‘VALUES’), which dbGaP allows to be omitted when they do not apply. |
 | name_correct | utility | Updates the data set so variable names match those listed in the data dictionary. |
 | reorder_dictionary | utility | Reorders the data dictionary to match the data set. |
 | reorder_data | utility | Reorders the data set to match the data dictionary. |
@@ -98,11 +98,12 @@ Start) vignette documents.
 A special note: As you will see below, this package requires several
 fields beyond those required by the dbGaP [formatting
 requirements](https://www.ncbi.nlm.nih.gov/gap/docs/submissionguide/).
-Specifically, while dbGaP requires that only the `VARNAME`, `VARDESC`,
-`UNITS`, and `VALUES` columns be present in the data dictionary, this
-package requires that `MIN`, `MAX`, and `TYPE` fields are also included.
-If your data dictionary does not include these fields already, you can
-use the `add_missing_fields` function to auto fill them (see below).
+Specifically, while dbGaP requires that the `VARNAME` and `VARDESC`
+columns be present in the data dictionary (and `UNITS` and `VALUES` only
+if they apply), this package requires that `MIN`, `MAX`, and `TYPE`
+fields are also included. If your data dictionary does not include these
+fields already, you can use the `add_missing_fields` function to auto
+fill them (see below).
 
 ``` r
 library(dbGaPCheckup)
@@ -259,7 +260,7 @@ these fields that can be used to get further along in the checks!
 ``` r
 DD.dict.updated <- add_missing_fields(DD.dict, DS.data)
 #> $Message
-#> [1] "CORRECTED ERROR: not all package-level required fields were present in the data dictionary. The missing fields have now been added! TYPE was inferred from the data, and MIN/MAX have been added as empty fields."
+#> [1] "CORRECTED ERROR: not all required fields were present in the data dictionary. The missing fields (listed below) have now been added! TYPE was inferred from the data, and any missing MIN, MAX, UNITS, or VALUES fields have been added as empty fields."
 #> 
 #> $Missing
 #> [1] "TYPE" "MIN"  "MAX"
@@ -358,4 +359,5 @@ testing and providing valuable feedback during package development.
 
 We also thank @pbuendia for thorough testing and for suggesting several
 excellent improvements. Updates in version 1.2.0 were supported in part
-by ChatGPT-4o.
+by ChatGPT-4o and Claude (Anthropic); all changes were reviewed and
+tested by the authors.
