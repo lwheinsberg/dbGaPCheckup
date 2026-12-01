@@ -17,6 +17,7 @@
 - add_missing_fields(): now also adds `UNITS` and `VALUES` (as empty columns, keeping `VALUES` as the last block of columns) when they are missing, since dbGaP treats both as optional when they do not apply; the pre-check it relies on (`short_precheck()`) now requires only `VARNAME` and `VARDESC`, so data dictionaries without a `UNITS` or `VALUES` column no longer stop the workflow (GitHub Issue [#19](https://github.com/lwheinsberg/dbGaPCheckup/issues/19))
 - integer_check(): fixed an error when no variables in the data dictionary are listed as TYPE integer, and the check now also fails when a variable listed as TYPE integer is not numeric (GitHub Issue [#24](https://github.com/lwheinsberg/dbGaPCheckup/issues/24))
 - label_data(): now handles variables of TYPE string with encoded values (previously, labels from the preceding variable could be carried over, causing an error) and data dictionaries with blank column names after VALUES (GitHub Issue [#25](https://github.com/lwheinsberg/dbGaPCheckup/issues/25))
+- Acknowledgments: Claude (Anthropic) was used to support the updates in this version, including bug fixes, documentation, and tests. All changes were reviewed and tested by the authors.
 
 ## dbGaPCheckup version 1.1.1
 
