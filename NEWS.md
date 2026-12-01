@@ -1,4 +1,4 @@
-## dbGaP version 1.2.0
+## dbGaPCheckup version 1.2.0
 
 - New function `duplicated_id_check()` checks for duplicated subject IDs in the data set (returns a warning, as this is allowed in longitudinal studies)
 - New function `ascii_check()` scans both the data dictionary and data set for (1) non-ASCII characters (e.g., é, ñ) and (2) newline (\n) and carriage return (\r) characters
@@ -8,14 +8,19 @@
 - misc_format_check(): now prevents errors when the VALUES column is the last column in the data dictionary (i.e., no columns follow) - this does return a WARNING, however, as this structure is valid but expected to be uncommon
 - integer_check(): resolved a rare error when the TYPE column contains malformed or unexpected values
 - Documentation: Updated to emphasize the importance of reading CSVs using readr::read_csv(..., na = c("", "NA")) or read.csv(..., na.strings = c("", "NA")) to correctly interpret missing cells, particularly in the VALUES column. (See GitHub Issue #16 for discussion)
+- check_report(): in compact mode, details are now printed for every check that did not pass (Warning, Error, and Not attempted, as well as Failed), followed by a summary line (e.g., "16 of 17 checks passed (1 warning)."); the message "All N checks passed." now appears only when every check has passed (GitHub Issue [#20](https://github.com/lwheinsberg/dbGaPCheckup/issues/20))
+- complete_check(): corrected the names of the Information list so that `ascii_check.Info` and `missing_value_check.Info` are assigned to the right checks (GitHub Issue [#21](https://github.com/lwheinsberg/dbGaPCheckup/issues/21))
+- values_check(): corrected the pass message to say "five" VALUES checks
+- Documentation: corrected the GitHub installation path, updated check counts, fixed typos in the vignettes, and corrected the decimal_check() example
 
-## dbGaP version 1.1.1
+
+## dbGaPCheckup version 1.1.1
 
 - minmax_check: adjusted  to return a sorted list of out of range values and polished documentation to be more informative
 - values_check: corrected bug in code that was not detecting leading/trailing zeros in VALUES columns
 - name_correct: when a user runs name_correct when it is not needed a new message informing them of no discrepancies detected will print
 
-## dbGaP version 1.1.0 
+## dbGaPCheckup version 1.1.0 
 
 - added an informative error message when the required VALUES column is missing
 - adjusted values_check to temporarily create dummy names for blank-named columns beyond VALUES to prevent function from dying if column names after VALUES are blank strings
