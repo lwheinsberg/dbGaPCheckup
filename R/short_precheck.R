@@ -12,7 +12,7 @@ short_precheck <- function(dict, data) {
 
   # Check 1: field_check
   # Run first report
-  report <- field_check(dict, verbose=FALSE)
+  report <- short_field_check(dict, verbose=FALSE)
   
   # Check 2: dimension_check
   # Wrapped inside logic statement that there can't be any "Failed" status
