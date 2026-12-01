@@ -44,7 +44,7 @@ install.packages("dbGaPCheckup")
 To install the development version from [GitHub](https://github.com/) use: 
 
 ```
-devtools::install_github("lwheinsberg/dbGaPCheckup/pkg")
+devtools::install_github("lwheinsberg/dbGaPCheckup")
 ```
 
 # Quick start 

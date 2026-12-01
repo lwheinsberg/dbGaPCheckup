@@ -67,12 +67,12 @@ library(devtools)
 2. Install and load the `dbGaPCheckup` by issuing these commands: 
 
 ```
-install_github("lwheinsberg/dbGaPCheckup/pkg")
+install_github("lwheinsberg/dbGaPCheckup")
 ```
 
 If you wish to have this vignette installed and accessible within your R help pages, use this command instead: 
 
-`install_github("lwheinsberg/dbGaPCheckup/pkg", build_opts = c("--no-resave-data", "--no-manual"), build_vignettes = TRUE)`
+`install_github("lwheinsberg/dbGaPCheckup", build_opts = c("--no-resave-data", "--no-manual"), build_vignettes = TRUE)`
 
 After the `dbGaPCheckup` package has been installed, you can view load the package using this command: 
 
