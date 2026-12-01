@@ -15,10 +15,10 @@ add_missing_fields(DD.dict, DS.data)
 A data frame containing the updated data dictionary with missing fields added in, or NULL if any required pre-checks fail.
 }
 \description{
-This function adds additional fields required by this package including variable type (\code{TYPE}), minimum value (\code{MIN}), and maximum value (\code{MAX}).
+This function adds the fields that this package needs but that may be missing from a data dictionary: variable type (\code{TYPE}), minimum value (\code{MIN}), and maximum value (\code{MAX}), as well as units (\code{UNITS}) and encoded values (\code{VALUES}), which dbGaP allows to be omitted when they do not apply.
 }
 \details{
-Even though MIN, MAX, and TYPE are not required by dbGaP, our package was created to use these variables in a series of other checks and awareness functions (e.g., render_report, values_check, etc.). MIN/MAX columns will be added as empty columns as dbGaP instructions state that the MIN and MAX should be the "logical" MIN/MAX for the data, not necessarily the observed MIN/MAX, which would be study and variable specific. TYPE will be inferred from the data set and data dictionary VALUES columns. Note however, that if the VALUES columns are not set up correctly, then this function can't properly infer the data TYPE from the data set and data dictionary.
+Even though MIN, MAX, and TYPE are not required by dbGaP, our package was created to use these variables in a series of other checks and awareness functions (e.g., render_report, values_check, etc.). MIN/MAX columns will be added as empty columns as dbGaP instructions state that the MIN and MAX should be the "logical" MIN/MAX for the data, not necessarily the observed MIN/MAX, which would be study and variable specific. TYPE will be inferred from the data set and data dictionary VALUES columns. Note however, that if the VALUES columns are not set up correctly, then this function can't properly infer the data TYPE from the data set and data dictionary.  If \code{UNITS} or \code{VALUES} is missing, it is added as an empty column (\code{UNITS} is placed before \code{VALUES}, which is kept as the last column of the data dictionary, as dbGaP requires).
 }
 \examples{
 # Example
