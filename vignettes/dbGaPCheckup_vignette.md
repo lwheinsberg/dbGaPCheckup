@@ -2,7 +2,7 @@ dbGaPCheckup Vignette
 ================
 Lacey W. Heinsberg and Daniel E. Weeks
 
-May 01, 2025
+December 01, 2026
 
 - [1 Copyright information](#1-copyright-information)
 - [2 Overview](#2-overview)
@@ -54,41 +54,41 @@ of this R package. A complete table of functions and descriptions is
 shown below. See the Quick Start (`dbGaPCheckup`) vignette for a brief
 introduction to the package.
 
-| Function_Name           | Function_Type         | Function_Description                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-|:------------------------|:----------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| field_check             | check                 | Checks for dbGaP required fields: variable name (VARNAME), variable description (VARDESC), units (UNITS), and variable value and meaning (VALUES).                                                                                                                                                                                                                                                                                                   |
-| pkg_field_check         | check                 | Checks for package-level required fields: variable type (TYPE), minimum value (MIN), and maximum value (MAX).                                                                                                                                                                                                                                                                                                                                        |
-| dimension_check         | check                 | Checks that the number of variables match between the data set and data dictionary.                                                                                                                                                                                                                                                                                                                                                                  |
-| name_check              | check                 | Checks that variable names match between the data set and data dictionary.                                                                                                                                                                                                                                                                                                                                                                           |
-| id_check                | check                 | Checks that the first column of the data set is the primary ID for each participant labeled as SUBJECT_ID, that values contain no illegal characters or padded zeros, and that each participant has an ID.                                                                                                                                                                                                                                           |
-| duplicate_id_check      | check                 | Checks for duplicated SUBJECT_ID values are present in the dataset (while expected/allowable in longitudinal data, it may indicate an error in cross-sectional submissions)                                                                                                                                                                                                                                                                          |
-| row_check               | check                 | Checks for empty or duplicate rows in the data set and data dictionary.                                                                                                                                                                                                                                                                                                                                                                              |
-| NA_check                | check                 | Checks for NA values in the data set and, if NA values are present, also checks for an encoded NA value=meaning description.                                                                                                                                                                                                                                                                                                                         |
-| type_check              | check                 | If a TYPE field exists, this function checks for any TYPE entries that aren’t allowable per dbGaP instructions.                                                                                                                                                                                                                                                                                                                                      |
-| values_check            | check                 | Checks for potential errors in the VALUES columns by ensuring (1) required format of `VALUE=MEANING` (e.g., 0=Yes or 1=No) AND ensuring there is only one equals sign per cell; (2) no leading/trailing spaces near the equals sign; (3) all variables of TYPE encoded have VALUES entries; (4) all variables with VALUES entries are listed as TYPE encoded; and (5) there are no duplicated MEANINGs (e.g., 1=Yes; 2=Yes) within the same variable |
-| integer_check           | check                 | Checks for variables that appear to be incorrectly listed as TYPE integer.                                                                                                                                                                                                                                                                                                                                                                           |
-| decimal_check           | check                 | Checks for variables that appear to be incorrectly listed as TYPE decimal.                                                                                                                                                                                                                                                                                                                                                                           |
-| misc_format_check       | check                 | Checks miscellaneous dbGaP formatting requirements to ensure (1) no empty variable names; (2) no duplicate variable names; (3) variable names do not contain “dbgap”; (4) there are no duplicate column names in the dictionary; and (5) column names falling after `VALUES` column are unnamed.                                                                                                                                                     |
-| description_check       | check                 | Checks for unique and non-missing descriptions (VARDESC) for every variable in the data dictionary.                                                                                                                                                                                                                                                                                                                                                  |
-| minmax_check            | check                 | Checks for variables that have values exceeding the listed MIN or MAX.                                                                                                                                                                                                                                                                                                                                                                               |
-| ascii_check             | check                 | Scans for non-ASCII characters (e.g., with accents) and newline and carriage return characters (e.g., line breaks)                                                                                                                                                                                                                                                                                                                                   |
-| missing_value_check     | check                 | Checks for variables that have non-encoded missing value codes.                                                                                                                                                                                                                                                                                                                                                                                      |
-| complete_check          | bulk check            | Runs the entire workflow (field_check, pkg_field_check, dimension_check, name_check, id_check, row_check, NA_check, type_check, values_check, integer_check, decimal_check, misc_format_check, description_check, minmax_check, and missing_value_check).                                                                                                                                                                                            |
-| add_missing_fields      | utility               | Adds additional fields required by this package including variable type (‘TYPE’), minimum value (‘MIN’), and maximum value (‘MAX’).                                                                                                                                                                                                                                                                                                                  |
-| name_correct            | utility               | Updates the data set so variable names match those listed in the data dictionary.                                                                                                                                                                                                                                                                                                                                                                    |
-| reorder_dictionary      | utility               | Reorders the data dictionary to match the data set.                                                                                                                                                                                                                                                                                                                                                                                                  |
-| reorder_data            | utility               | Reorders the data set to match the data dictionary.                                                                                                                                                                                                                                                                                                                                                                                                  |
-| id_first_data           | utility               | Reorders the data set so that SUBJECT_ID comes first.                                                                                                                                                                                                                                                                                                                                                                                                |
-| id_first_dict           | utility               | Reorders the data dictionary so that SUBJECT_ID comes first.                                                                                                                                                                                                                                                                                                                                                                                         |
-| ascii_cleaner           | utility               | Scans a data frame for common problematic characters and returns a cleaned version by: converting smart quotes (e.g., curved) to ASCII quotes (e.g., ” and ’); replacing accented characters with ASCII equivalents (e.g., e, n); removing newline and carriage return characters (that create line breaks)                                                                                                                                          |
-| label_data              | utility, awareness    | Adds non-missing information from the data dictionary as attributes to the data.                                                                                                                                                                                                                                                                                                                                                                     |
-| value_meaning_table     | utility, awareness    | Generates a value-meaning table by parsing the VALUES fields.                                                                                                                                                                                                                                                                                                                                                                                        |
-| missingness_summary     | awareness             | Summarizes the amount of missingness in the data set.                                                                                                                                                                                                                                                                                                                                                                                                |
-| value_missing_table     | awareness             | Checks for consistent usage of encoded values and missing value codes between the data dictionary and the data set.                                                                                                                                                                                                                                                                                                                                  |
-| dictionary_search       | awareness             | Facilitates searches of the data dictionary.                                                                                                                                                                                                                                                                                                                                                                                                         |
-| check_report            | bulk check, reporting | Generates a user-readable report of the checks run by the complete_check function.                                                                                                                                                                                                                                                                                                                                                                   |
-| create_report           | reporting, awareness  | Generates a textual and graphical report of the selected variables in HTML format.                                                                                                                                                                                                                                                                                                                                                                   |
-| create_awareness_report | reporting, awareness  | Generates an awareness report, calling missingness_summary and value_missing_table functions.                                                                                                                                                                                                                                                                                                                                                        |
+| Function_Name | Function_Type | Function_Description |
+|:---|:---|:---|
+| field_check | check | Checks for dbGaP required fields: variable name (VARNAME), variable description (VARDESC), units (UNITS), and variable value and meaning (VALUES). |
+| pkg_field_check | check | Checks for package-level required fields: variable type (TYPE), minimum value (MIN), and maximum value (MAX). |
+| dimension_check | check | Checks that the number of variables match between the data set and data dictionary. |
+| name_check | check | Checks that variable names match between the data set and data dictionary. |
+| id_check | check | Checks that the first column of the data set is the primary ID for each participant labeled as SUBJECT_ID, that values contain no illegal characters or padded zeros, and that each participant has an ID. |
+| duplicate_id_check | check | Checks for duplicated SUBJECT_ID values are present in the dataset (while expected/allowable in longitudinal data, it may indicate an error in cross-sectional submissions) |
+| row_check | check | Checks for empty or duplicate rows in the data set and data dictionary. |
+| NA_check | check | Checks for NA values in the data set and, if NA values are present, also checks for an encoded NA value=meaning description. |
+| type_check | check | If a TYPE field exists, this function checks for any TYPE entries that aren’t allowable per dbGaP instructions. |
+| values_check | check | Checks for potential errors in the VALUES columns by ensuring (1) required format of `VALUE=MEANING` (e.g., 0=Yes or 1=No) AND ensuring there is only one equals sign per cell; (2) no leading/trailing spaces near the equals sign; (3) all variables of TYPE encoded have VALUES entries; (4) all variables with VALUES entries are listed as TYPE encoded; and (5) there are no duplicated MEANINGs (e.g., 1=Yes; 2=Yes) within the same variable |
+| integer_check | check | Checks for variables that appear to be incorrectly listed as TYPE integer. |
+| decimal_check | check | Checks for variables that appear to be incorrectly listed as TYPE decimal. |
+| misc_format_check | check | Checks miscellaneous dbGaP formatting requirements to ensure (1) no empty variable names; (2) no duplicate variable names; (3) variable names do not contain “dbgap”; (4) there are no duplicate column names in the dictionary; and (5) column names falling after `VALUES` column are unnamed. |
+| description_check | check | Checks for unique and non-missing descriptions (VARDESC) for every variable in the data dictionary. |
+| minmax_check | check | Checks for variables that have values exceeding the listed MIN or MAX. |
+| ascii_check | check | Scans for non-ASCII characters (e.g., with accents) and newline and carriage return characters (e.g., line breaks) |
+| missing_value_check | check | Checks for variables that have non-encoded missing value codes. |
+| complete_check | bulk check | Runs the entire workflow (field_check, pkg_field_check, dimension_check, name_check, id_check, row_check, NA_check, type_check, values_check, integer_check, decimal_check, misc_format_check, description_check, minmax_check, and missing_value_check). |
+| add_missing_fields | utility | Adds additional fields required by this package including variable type (‘TYPE’), minimum value (‘MIN’), and maximum value (‘MAX’). |
+| name_correct | utility | Updates the data set so variable names match those listed in the data dictionary. |
+| reorder_dictionary | utility | Reorders the data dictionary to match the data set. |
+| reorder_data | utility | Reorders the data set to match the data dictionary. |
+| id_first_data | utility | Reorders the data set so that SUBJECT_ID comes first. |
+| id_first_dict | utility | Reorders the data dictionary so that SUBJECT_ID comes first. |
+| ascii_cleaner | utility | Scans a data frame for common problematic characters and returns a cleaned version by: converting smart quotes (e.g., curved) to ASCII quotes (e.g., ” and ’); replacing accented characters with ASCII equivalents (e.g., e, n); removing newline and carriage return characters (that create line breaks) |
+| label_data | utility, awareness | Adds non-missing information from the data dictionary as attributes to the data. |
+| value_meaning_table | utility, awareness | Generates a value-meaning table by parsing the VALUES fields. |
+| missingness_summary | awareness | Summarizes the amount of missingness in the data set. |
+| value_missing_table | awareness | Checks for consistent usage of encoded values and missing value codes between the data dictionary and the data set. |
+| dictionary_search | awareness | Facilitates searches of the data dictionary. |
+| check_report | bulk check, reporting | Generates a user-readable report of the checks run by the complete_check function. |
+| create_report | reporting, awareness | Generates a textual and graphical report of the selected variables in HTML format. |
+| create_awareness_report | reporting, awareness | Generates an awareness report, calling missingness_summary and value_missing_table functions. |
 
 List of function names and types.
 
@@ -173,14 +173,14 @@ sign (#). Columns falling after `SUBJECT_ID` will be unique to a given
 study, but include participant factors such as age, sex, etc. Formatting
 for an example data set is shown below.
 
-| SUBJECT_ID | SAMPLE_ID | AGE | SEX | PREGNANT |     HEIGHT |  WEIGHT |         BMI | OBESITY |    ABD_CIRC |   HIP_CIRC | ABD_SKF | SUP_SKF | RESIST | REACT | CUFFSIZE | BP_SYSTOLIC | BP_DIASTOLIC | HTN | SMOKING_HX | LENGTH_SMOKING_YEARS | HEART_RATE | PHYSICAL_ACTIVITY | HX_DM | HX_STROKE | HX_ANXIETY | HX_DEPRESSION | SOCIAL_SUPPORT | PERCEIVED_CONFLICT | PERCEIVED_HEALTH |
-|-----------:|----------:|----:|----:|---------:|-----------:|--------:|------------:|--------:|------------:|-----------:|--------:|--------:|-------:|------:|---------:|------------:|-------------:|----:|-----------:|---------------------:|-----------:|------------------:|------:|----------:|-----------:|--------------:|---------------:|-------------------:|-----------------:|
-|          1 |      1001 |  33 |   0 |    -4444 |   163.5000 |    54.4 |    20.34995 |       0 |   116.08677 |   119.2750 |      28 |      23 |    340 |    40 |        0 |         120 |           80 |   0 |          0 |              -4444.0 |         50 |               360 |     0 |         0 |          1 |             1 |              1 |                 25 |               10 |
-|          2 |      1002 |  45 |   1 |        0 |   159.3369 |    93.2 |    36.70990 |       1 |   110.39444 |   115.8551 |      24 |      27 |    354 |    45 |        3 |         110 |           60 |   0 |      -9999 |              -4444.0 |         54 |                 0 |     1 |         0 |          0 |             0 |              5 |                 25 |                4 |
-|          3 |      1003 |  34 |   0 |    -4444 |   185.0000 |    95.0 |    27.75749 |       0 |   104.29832 |   104.4375 |      29 |      25 |    358 |    55 |        1 |         106 |           50 |   0 |          1 |                  1.5 |         75 |               100 | -9999 |         0 |      -9999 |         -9999 |              4 |                 24 |                8 |
-|          4 |     -9999 |  55 |   0 |    -4444 |   171.5000 |    85.7 |    29.13752 |       0 |   121.77705 |   118.4763 |      51 |      44 |    389 |    56 |        1 |         158 |           95 |   1 |          0 |              -4444.0 |         90 |               180 |     1 |         0 |          0 |             0 |              2 |                 10 |                5 |
-|          5 |      1005 |  45 |   0 |    -4444 |   180.0000 |   101.4 |    31.29630 |       1 |    84.14132 |   104.6367 |      42 |      25 |    356 |    64 |        2 |         169 |          100 |   1 |          1 |                 14.0 |         85 |             -9999 |     1 |     -9999 |          0 |             0 |              3 |                  5 |                6 |
-|          6 |      1006 |  46 |   1 |        0 | -9999.0000 | -9999.0 | -9999.00000 |   -9999 | -9999.00000 | -9999.0000 |   -9999 |   -9999 |  -9999 | -9999 |        0 |         105 |           40 |   0 |          1 |                 25.0 |         72 |               180 |     0 |         0 |          0 |             0 |              4 |                  1 |                7 |
+| SUBJECT_ID | SAMPLE_ID | AGE | SEX | PREGNANT | HEIGHT | WEIGHT | BMI | OBESITY | ABD_CIRC | HIP_CIRC | ABD_SKF | SUP_SKF | RESIST | REACT | CUFFSIZE | BP_SYSTOLIC | BP_DIASTOLIC | HTN | SMOKING_HX | LENGTH_SMOKING_YEARS | HEART_RATE | PHYSICAL_ACTIVITY | HX_DM | HX_STROKE | HX_ANXIETY | HX_DEPRESSION | SOCIAL_SUPPORT | PERCEIVED_CONFLICT | PERCEIVED_HEALTH |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1001 | 33 | 0 | -4444 | 163.5000 | 54.4 | 20.34995 | 0 | 116.08677 | 119.2750 | 28 | 23 | 340 | 40 | 0 | 120 | 80 | 0 | 0 | -4444.0 | 50 | 360 | 0 | 0 | 1 | 1 | 1 | 25 | 10 |
+| 2 | 1002 | 45 | 1 | 0 | 159.3369 | 93.2 | 36.70990 | 1 | 110.39444 | 115.8551 | 24 | 27 | 354 | 45 | 3 | 110 | 60 | 0 | -9999 | -4444.0 | 54 | 0 | 1 | 0 | 0 | 0 | 5 | 25 | 4 |
+| 3 | 1003 | 34 | 0 | -4444 | 185.0000 | 95.0 | 27.75749 | 0 | 104.29832 | 104.4375 | 29 | 25 | 358 | 55 | 1 | 106 | 50 | 0 | 1 | 1.5 | 75 | 100 | -9999 | 0 | -9999 | -9999 | 4 | 24 | 8 |
+| 4 | -9999 | 55 | 0 | -4444 | 171.5000 | 85.7 | 29.13752 | 0 | 121.77705 | 118.4763 | 51 | 44 | 389 | 56 | 1 | 158 | 95 | 1 | 0 | -4444.0 | 90 | 180 | 1 | 0 | 0 | 0 | 2 | 10 | 5 |
+| 5 | 1005 | 45 | 0 | -4444 | 180.0000 | 101.4 | 31.29630 | 1 | 84.14132 | 104.6367 | 42 | 25 | 356 | 64 | 2 | 169 | 100 | 1 | 1 | 14.0 | 85 | -9999 | 1 | -9999 | 0 | 0 | 3 | 5 | 6 |
+| 6 | 1006 | 46 | 1 | 0 | -9999.0000 | -9999.0 | -9999.00000 | -9999 | -9999.00000 | -9999.0000 | -9999 | -9999 | -9999 | -9999 | 0 | 105 | 40 | 0 | 1 | 25.0 | 72 | 180 | 0 | 0 | 0 | 0 | 4 | 1 | 7 |
 
 First six lines of an example dbGaP data set.
 
@@ -203,14 +203,14 @@ Specifications”, which includes a table of required and suggested column
 headers and descriptions, as well as an example file called
 “6b_SampleAttributes_DD.xlsx”.
 
-| VARNAME    | VARDESC                        | DOCFILE | TYPE                   | UNITS | MIN | MAX | RESOLUTION | COMMENT1 | COMMENT2 | VARIABLE_SOURCE | SOURCE_VARIABLE_ID | VARIABLE_MAPPING | UNIQUEKEY | COLLINTERVAL | ORDER | VALUES              | …18      | …19                 | …20                                                      | …21 | …22 |
-|:-----------|:-------------------------------|:--------|:-----------------------|:------|----:|----:|:-----------|:---------|:---------|:----------------|:-------------------|:-----------------|:----------|:-------------|:------|:--------------------|:---------|:--------------------|:---------------------------------------------------------|:----|:----|
-| SUBJECT_ID | Participant ID                 | NA      | integer                | NA    |  NA |  NA | NA         | NA       | NA       | NA              | NA                 | NA               | NA        | NA           | NA    | NA                  | NA       | NA                  | NA                                                       | NA  | NA  |
-| SAMPLE_ID  | Sample ID                      | NA      | integer, encoded value | NA    |  NA |  NA | NA         | NA       | NA       | NA              | NA                 | NA               | NA        | NA           | NA    | -9999=missing value | NA       | NA                  | NA                                                       | NA  | NA  |
-| AGE        | Age at enrollment              | NA      | integer                | years |  NA |  NA | NA         | NA       | NA       | NA              | NA                 | NA               | NA        | NA           | NA    | NA                  | NA       | NA                  | NA                                                       | NA  | NA  |
-| SEX        | Sex assigned at birth          | NA      | integer, encoded value | NA    |   0 |   1 | NA         | NA       | NA       | NA              | NA                 | NA               | NA        | NA           | NA    | 0=male              | 1=female | NA                  | NA                                                       | NA  | NA  |
-| PREGNANT   | Pregnancy status at enrollment | NA      | integer, encoded value | NA    |   0 |   1 | NA         | NA       | NA       | NA              | NA                 | NA               | NA        | NA           | NA    | 0=no                | 1=yes    | -9999=missing value | -4444=not applicable, participant assigned male at birth | NA  | NA  |
-| HEIGHT     | Height of participant          | NA      | decimal, encoded value | cm    |  NA |  NA | NA         | NA       | NA       | NA              | NA                 | NA               | NA        | NA           | NA    | -9999=missing value | NA       | NA                  | NA                                                       | NA  | NA  |
+| VARNAME | VARDESC | DOCFILE | TYPE | UNITS | MIN | MAX | RESOLUTION | COMMENT1 | COMMENT2 | VARIABLE_SOURCE | SOURCE_VARIABLE_ID | VARIABLE_MAPPING | UNIQUEKEY | COLLINTERVAL | ORDER | VALUES | …18 | …19 | …20 | …21 | …22 |
+|:---|:---|:---|:---|:---|---:|---:|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| SUBJECT_ID | Participant ID | NA | integer | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA |
+| SAMPLE_ID | Sample ID | NA | integer, encoded value | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | -9999=missing value | NA | NA | NA | NA | NA |
+| AGE | Age at enrollment | NA | integer | years | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA |
+| SEX | Sex assigned at birth | NA | integer, encoded value | NA | 0 | 1 | NA | NA | NA | NA | NA | NA | NA | NA | NA | 0=male | 1=female | NA | NA | NA | NA |
+| PREGNANT | Pregnancy status at enrollment | NA | integer, encoded value | NA | 0 | 1 | NA | NA | NA | NA | NA | NA | NA | NA | NA | 0=no | 1=yes | -9999=missing value | -4444=not applicable, participant assigned male at birth | NA | NA |
+| HEIGHT | Height of participant | NA | decimal, encoded value | cm | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | -9999=missing value | NA | NA | NA | NA | NA |
 
 First six lines of an example dbGaP data dictionary.
 
@@ -271,32 +271,32 @@ data(ExampleD)
 ```
 
 We recommend starting with the `check_report` function, which includes
-15 embedded checks. Note that for all functions, you need to first
+17 embedded checks. Note that for all functions, you need to first
 specify the name of the data dictionary, followed by the name of the
 data set.
 
 ``` r
 e1_report <- check_report(DD.dict.D, DS.data.D, non.NA.missing.codes=c(-4444, -9999))
 #> # A tibble: 17 × 3
-#>    Function            Status        Message                                                                                                        
-#>    <chr>               <chr>         <chr>                                                                                                          
-#>  1 field_check         Passed        Passed: required fields VARNAME, VARDESC, UNITS, and VALUES present in the data dictionary.                    
-#>  2 pkg_field_check     Failed        ERROR: not all package-level required fields are present in the data dictionary. Consider using the add_missin…
-#>  3 dimension_check     Passed        Passed: the variable count matches between the data dictionary and the data.                                   
-#>  4 name_check          Passed        Passed: the variable names match between the data dictionary and the data.                                     
-#>  5 id_check            Passed        Passed: all ID variable checks passed.                                                                         
-#>  6 duplicated_id_check Passed        Passed: no duplicated SUBJECT_ID values found.                                                                 
-#>  7 row_check           Passed        Passed: no blank or duplicate rows detected in data set or data dictionary.                                    
-#>  8 NA_check            Not attempted ERROR: Required pre-check pkg_field_check failed.                                                              
-#>  9 type_check          Failed        ERROR: TYPE column not found. Consider using the add_missing_fields function to autofill TYPE.                 
-#> 10 values_check        Not attempted ERROR: Required pre-check type_check failed.                                                                   
-#> 11 integer_check       Not attempted ERROR: Required pre-check pkg_field_check failed.                                                              
-#> 12 decimal_check       Not attempted ERROR: Required pre-check pkg_field_check failed.                                                              
-#> 13 misc_format_check   Passed        Passed: no check-specific formatting issues identified.                                                        
-#> 14 description_check   Failed        ERROR: missing and duplicate descriptions found in data dictionary.                                            
-#> 15 minmax_check        Not attempted ERROR: Required pre-check pkg_field_check failed.                                                              
-#> 16 ascii_check         Passed        Passed: no non-ASCII characters detected in data dictionary or data set.                                       
-#> 17 missing_value_check Not attempted ERROR: Required pre-check pkg_field_check failed.                                                              
+#>    Function            Status        Message                                                  
+#>    <chr>               <chr>         <chr>                                                    
+#>  1 field_check         Passed        Passed: required fields VARNAME, VARDESC, UNITS, and VAL…
+#>  2 pkg_field_check     Failed        ERROR: not all package-level required fields are present…
+#>  3 dimension_check     Passed        Passed: the variable count matches between the data dict…
+#>  4 name_check          Passed        Passed: the variable names match between the data dictio…
+#>  5 id_check            Passed        Passed: all ID variable checks passed.                   
+#>  6 duplicated_id_check Passed        Passed: no duplicated SUBJECT_ID values found.           
+#>  7 row_check           Passed        Passed: no blank or duplicate rows detected in data set …
+#>  8 NA_check            Not attempted ERROR: Required pre-check pkg_field_check failed.        
+#>  9 type_check          Failed        ERROR: TYPE column not found. Consider using the add_mis…
+#> 10 values_check        Not attempted ERROR: Required pre-check type_check failed.             
+#> 11 integer_check       Not attempted ERROR: Required pre-check pkg_field_check failed.        
+#> 12 decimal_check       Not attempted ERROR: Required pre-check pkg_field_check failed.        
+#> 13 misc_format_check   Passed        Passed: no check-specific formatting issues identified.  
+#> 14 description_check   Failed        ERROR: missing and duplicate descriptions found in data …
+#> 15 minmax_check        Not attempted ERROR: Required pre-check pkg_field_check failed.        
+#> 16 ascii_check         Passed        Passed: no non-ASCII characters detected in data diction…
+#> 17 missing_value_check Not attempted ERROR: Required pre-check pkg_field_check failed.        
 #> --------------------
 #> pkg_field_check: Failed 
 #> ERROR: not all package-level required fields are present in the data dictionary. Consider using the add_missing_fields function to auto fill these fields. 
@@ -305,10 +305,45 @@ e1_report <- check_report(DD.dict.D, DS.data.D, non.NA.missing.codes=c(-4444, -9
 #> FALSE FALSE FALSE 
 #> 
 #> --------------------
+#> NA_check: Not attempted 
+#> ERROR: Required pre-check pkg_field_check failed. 
+#> $NA_check.Info
+#> $NA_check.Info$Information
+#>  TYPE   MIN   MAX 
+#> FALSE FALSE FALSE 
+#> 
+#> 
+#> --------------------
 #> type_check: Failed 
 #> ERROR: TYPE column not found. Consider using the add_missing_fields function to autofill TYPE. 
 #> $type_check.Info
 #> [1] "ERROR: TYPE column not found."
+#> 
+#> --------------------
+#> values_check: Not attempted 
+#> ERROR: Required pre-check type_check failed. 
+#> $values_check.Info
+#> $values_check.Info$Information
+#> [1] "ERROR: TYPE column not found."
+#> 
+#> 
+#> --------------------
+#> integer_check: Not attempted 
+#> ERROR: Required pre-check pkg_field_check failed. 
+#> $integer_check.Info
+#> $integer_check.Info$Information
+#>  TYPE   MIN   MAX 
+#> FALSE FALSE FALSE 
+#> 
+#> 
+#> --------------------
+#> decimal_check: Not attempted 
+#> ERROR: Required pre-check pkg_field_check failed. 
+#> $decimal_check.Info
+#> $decimal_check.Info$Information
+#>  TYPE   MIN   MAX 
+#> FALSE FALSE FALSE 
+#> 
 #> 
 #> --------------------
 #> description_check: Failed 
@@ -323,6 +358,25 @@ e1_report <- check_report(DD.dict.D, DS.data.D, non.NA.missing.codes=c(-4444, -9
 #> 4 WEIGHT   Height of participant
 #> 
 #> --------------------
+#> minmax_check: Not attempted 
+#> ERROR: Required pre-check pkg_field_check failed. 
+#> $minmax_check.Info
+#> $minmax_check.Info$Information
+#>  TYPE   MIN   MAX 
+#> FALSE FALSE FALSE 
+#> 
+#> 
+#> --------------------
+#> missing_value_check: Not attempted 
+#> ERROR: Required pre-check pkg_field_check failed. 
+#> $missing_value_check.Info
+#> $missing_value_check.Info$Information
+#>  TYPE   MIN   MAX 
+#> FALSE FALSE FALSE 
+#> 
+#> 
+#> --------------------
+#> 8 of 17 checks passed (3 failed, 6 not attempted).
 ```
 
 In this check, we see that several checks passed (e.g., `field_check`),
@@ -365,25 +419,25 @@ data dictionary here!
 e1_report.v2 <- check_report(DD.dict_updated, DS.data.D, 
                 non.NA.missing.codes=c(-4444, -9999)) 
 #> # A tibble: 17 × 3
-#>    Function            Status Message                                                                                    
-#>    <chr>               <chr>  <chr>                                                                                      
-#>  1 field_check         Passed Passed: required fields VARNAME, VARDESC, UNITS, and VALUES present in the data dictionary.
-#>  2 pkg_field_check     Passed Passed: package-level required fields TYPE, MIN, and MAX present in the data dictionary.   
-#>  3 dimension_check     Passed Passed: the variable count matches between the data dictionary and the data.               
-#>  4 name_check          Passed Passed: the variable names match between the data dictionary and the data.                 
-#>  5 id_check            Passed Passed: all ID variable checks passed.                                                     
-#>  6 duplicated_id_check Passed Passed: no duplicated SUBJECT_ID values found.                                             
-#>  7 row_check           Passed Passed: no blank or duplicate rows detected in data set or data dictionary.                
-#>  8 NA_check            Passed Passed: no NA values detected in data set.                                                 
-#>  9 type_check          Passed Passed: all TYPE entries found are accepted by dbGaP per submission instructions.          
-#> 10 values_check        Passed Passed: all four VALUES checks look good.                                                  
-#> 11 integer_check       Passed Passed: all variables listed as TYPE integer appear to be integers.                        
-#> 12 decimal_check       Passed Passed: all variables listed as TYPE decimal appear to be decimals.                        
-#> 13 misc_format_check   Passed Passed: no check-specific formatting issues identified.                                    
-#> 14 description_check   Failed ERROR: missing and duplicate descriptions found in data dictionary.                        
-#> 15 minmax_check        Passed Passed: when provided, all variables are within the MIN to MAX range.                      
-#> 16 ascii_check         Passed Passed: no non-ASCII characters detected in data dictionary or data set.                   
-#> 17 missing_value_check Failed ERROR: some variables have non-encoded missing value codes.                                
+#>    Function            Status Message                                                         
+#>    <chr>               <chr>  <chr>                                                           
+#>  1 field_check         Passed Passed: required fields VARNAME, VARDESC, UNITS, and VALUES pre…
+#>  2 pkg_field_check     Passed Passed: package-level required fields TYPE, MIN, and MAX presen…
+#>  3 dimension_check     Passed Passed: the variable count matches between the data dictionary …
+#>  4 name_check          Passed Passed: the variable names match between the data dictionary an…
+#>  5 id_check            Passed Passed: all ID variable checks passed.                          
+#>  6 duplicated_id_check Passed Passed: no duplicated SUBJECT_ID values found.                  
+#>  7 row_check           Passed Passed: no blank or duplicate rows detected in data set or data…
+#>  8 NA_check            Passed Passed: no NA values detected in data set.                      
+#>  9 type_check          Passed Passed: all TYPE entries found are accepted by dbGaP per submis…
+#> 10 values_check        Passed Passed: all five VALUES checks look good.                       
+#> 11 integer_check       Passed Passed: all variables listed as TYPE integer appear to be integ…
+#> 12 decimal_check       Passed Passed: all variables listed as TYPE decimal appear to be decim…
+#> 13 misc_format_check   Passed Passed: no check-specific formatting issues identified.         
+#> 14 description_check   Failed ERROR: missing and duplicate descriptions found in data diction…
+#> 15 minmax_check        Passed Passed: when provided, all variables are within the MIN to MAX …
+#> 16 ascii_check         Passed Passed: no non-ASCII characters detected in data dictionary or …
+#> 17 missing_value_check Failed ERROR: some variables have non-encoded missing value codes.     
 #> --------------------
 #> description_check: Failed 
 #> ERROR: missing and duplicate descriptions found in data dictionary. 
@@ -399,14 +453,15 @@ e1_report.v2 <- check_report(DD.dict_updated, DS.data.D,
 #> --------------------
 #> missing_value_check: Failed 
 #> ERROR: some variables have non-encoded missing value codes. 
-#> $Information
+#> $missing_value_check.Info
 #>     VARNAME VALUE MEANING  PASS
 #> 16 CUFFSIZE -9999    <NA> FALSE
 #> 
 #> --------------------
+#> 15 of 17 checks passed (2 failed).
 ```
 
-As you can see, now 13 out of 15 checks pass, but the workflow fails at
+As you can see, now 15 out of 17 checks pass, but the workflow fails at
 `description_check` and `missing_value_check`. Specifically, in
 `description_check` we see that variables `PREGNANT` and `REACT` were
 identified as having missing variable descriptions (`VARDESC`), and
@@ -429,25 +484,25 @@ data(ExampleL)
 ``` r
 e2_report <- check_report(DD.dict.L, DS.data.L) 
 #> # A tibble: 17 × 3
-#>    Function            Status        Message                                                                                                        
-#>    <chr>               <chr>         <chr>                                                                                                          
-#>  1 field_check         Passed        Passed: required fields VARNAME, VARDESC, UNITS, and VALUES present in the data dictionary.                    
-#>  2 pkg_field_check     Passed        Passed: package-level required fields TYPE, MIN, and MAX present in the data dictionary.                       
-#>  3 dimension_check     Passed        Passed: the variable count matches between the data dictionary and the data.                                   
-#>  4 name_check          Failed        ERROR: the variable names DO NOT match between the data dictionary and the data. If the intention behind the v…
-#>  5 id_check            Passed        Passed: all ID variable checks passed.                                                                         
-#>  6 duplicated_id_check Passed        Passed: no duplicated SUBJECT_ID values found.                                                                 
-#>  7 row_check           Passed        Passed: no blank or duplicate rows detected in data set or data dictionary.                                    
-#>  8 NA_check            Not attempted ERROR: Required pre-check name_check failed.                                                                   
-#>  9 type_check          Passed        Passed: all TYPE entries found are accepted by dbGaP per submission instructions.                              
-#> 10 values_check        Failed        ERROR: at least one VALUES check flagged potentials issues. See Information for more details.                  
-#> 11 integer_check       Not attempted ERROR: Required pre-check name_check failed.                                                                   
-#> 12 decimal_check       Not attempted ERROR: Required pre-check name_check failed.                                                                   
-#> 13 misc_format_check   Failed        ERROR: at least one check failed.                                                                              
-#> 14 description_check   Failed        ERROR: missing and duplicate descriptions found in data dictionary.                                            
-#> 15 minmax_check        Not attempted ERROR: Required pre-check name_check failed.                                                                   
-#> 16 ascii_check         Passed        Passed: no non-ASCII characters detected in data dictionary or data set.                                       
-#> 17 missing_value_check Not attempted ERROR: Required pre-check name_check failed.                                                                   
+#>    Function            Status        Message                                                  
+#>    <chr>               <chr>         <chr>                                                    
+#>  1 field_check         Passed        Passed: required fields VARNAME, VARDESC, UNITS, and VAL…
+#>  2 pkg_field_check     Passed        Passed: package-level required fields TYPE, MIN, and MAX…
+#>  3 dimension_check     Passed        Passed: the variable count matches between the data dict…
+#>  4 name_check          Failed        ERROR: the variable names DO NOT match between the data …
+#>  5 id_check            Passed        Passed: all ID variable checks passed.                   
+#>  6 duplicated_id_check Passed        Passed: no duplicated SUBJECT_ID values found.           
+#>  7 row_check           Passed        Passed: no blank or duplicate rows detected in data set …
+#>  8 NA_check            Not attempted ERROR: Required pre-check name_check failed.             
+#>  9 type_check          Passed        Passed: all TYPE entries found are accepted by dbGaP per…
+#> 10 values_check        Failed        ERROR: at least one VALUES check flagged potentials issu…
+#> 11 integer_check       Not attempted ERROR: Required pre-check name_check failed.             
+#> 12 decimal_check       Not attempted ERROR: Required pre-check name_check failed.             
+#> 13 misc_format_check   Failed        ERROR: at least one check failed.                        
+#> 14 description_check   Failed        ERROR: missing and duplicate descriptions found in data …
+#> 15 minmax_check        Not attempted ERROR: Required pre-check name_check failed.             
+#> 16 ascii_check         Passed        Passed: no non-ASCII characters detected in data diction…
+#> 17 missing_value_check Not attempted ERROR: Required pre-check name_check failed.             
 #> --------------------
 #> name_check: Failed 
 #> ERROR: the variable names DO NOT match between the data dictionary and the data. If the intention behind the variable names is correct, consider using the name_correct function to automatically rename variables to match. 
@@ -459,42 +514,98 @@ e2_report <- check_report(DD.dict.L, DS.data.L)
 #> 2 Data: HX_DEPRESSION Dict: DEPRESSION_HX  
 #> 
 #> --------------------
+#> NA_check: Not attempted 
+#> ERROR: Required pre-check name_check failed. 
+#> $NA_check.Info
+#> $NA_check.Info$Information
+#> # A tibble: 2 × 2
+#>   Data                Dict                 
+#>   <chr>               <chr>                
+#> 1 Data: SMOKING_HX    Dict: SMOKING_HISTORY
+#> 2 Data: HX_DEPRESSION Dict: DEPRESSION_HX  
+#> 
+#> 
+#> --------------------
 #> values_check: Failed 
 #> ERROR: at least one VALUES check flagged potentials issues. See Information for more details. 
 #> $values_check.Info
-#>    column_name values.check            vname                   type                                                problematic_description
-#> 4      VALUES3        FALSE         CUFFSIZE integer, encoded value                                                          2 means large
-#> 6       VALUES        FALSE              HTN integer, encoded value                                                         0 indicates no
-#> 7       VALUES        FALSE PERCEIVED_HEALTH integer, encoded value Between 1 and 10 with higher values indicating better perceived health
-#> 9      VALUES5        FALSE               28 integer, encoded value                                                       5 = a great deal
-#> 10     VALUES4        FALSE               28 integer, encoded value                                                        4 = quite a bit
-#> 12     VALUES2        FALSE               16 integer, encoded value                                                              1 =medium
-#> 14      VALUES        FALSE           RESIST integer, encoded value                                                                   <NA>
-#> 15      VALUES        FALSE        SAMPLE_ID                integer                                                    -9999=missing value
-#> 16      VALUES        FALSE              SEX                integer                                                                 0=male
-#>                                                                         check duplicated_meanings
-#> 4                     Check 1: Does each VALUES cell contain exactly one '='?                <NA>
-#> 6                     Check 1: Does each VALUES cell contain exactly one '='?                <NA>
-#> 7                     Check 1: Does each VALUES cell contain exactly one '='?                <NA>
-#> 9  Check 2: Are there any leading/trailing spaces near the first equals sign?                <NA>
-#> 10 Check 2: Are there any leading/trailing spaces near the first equals sign?                <NA>
-#> 12 Check 2: Are there any leading/trailing spaces near the first equals sign?                <NA>
-#> 14  Check 3: Do all variables of TYPE encoded have at least one VALUES entry?                <NA>
-#> 15            Check 4: Are all variables with VALUES entries of TYPE encoded?                <NA>
-#> 16            Check 4: Are all variables with VALUES entries of TYPE encoded?                <NA>
+#>    column_name values.check            vname                   type
+#> 4      VALUES3        FALSE         CUFFSIZE integer, encoded value
+#> 6       VALUES        FALSE              HTN integer, encoded value
+#> 7       VALUES        FALSE PERCEIVED_HEALTH integer, encoded value
+#> 9      VALUES5        FALSE               28 integer, encoded value
+#> 10     VALUES4        FALSE               28 integer, encoded value
+#> 12     VALUES2        FALSE               16 integer, encoded value
+#> 14      VALUES        FALSE           RESIST integer, encoded value
+#> 15      VALUES        FALSE        SAMPLE_ID                integer
+#> 16      VALUES        FALSE              SEX                integer
+#>                                                   problematic_description
+#> 4                                                           2 means large
+#> 6                                                          0 indicates no
+#> 7  Between 1 and 10 with higher values indicating better perceived health
+#> 9                                                        5 = a great deal
+#> 10                                                        4 = quite a bit
+#> 12                                                              1 =medium
+#> 14                                                                   <NA>
+#> 15                                                    -9999=missing value
+#> 16                                                                 0=male
+#>                                                                         check
+#> 4                     Check 1: Does each VALUES cell contain exactly one '='?
+#> 6                     Check 1: Does each VALUES cell contain exactly one '='?
+#> 7                     Check 1: Does each VALUES cell contain exactly one '='?
+#> 9  Check 2: Are there any leading/trailing spaces near the first equals sign?
+#> 10 Check 2: Are there any leading/trailing spaces near the first equals sign?
+#> 12 Check 2: Are there any leading/trailing spaces near the first equals sign?
+#> 14  Check 3: Do all variables of TYPE encoded have at least one VALUES entry?
+#> 15            Check 4: Are all variables with VALUES entries of TYPE encoded?
+#> 16            Check 4: Are all variables with VALUES entries of TYPE encoded?
+#>    duplicated_meanings
+#> 4                 <NA>
+#> 6                 <NA>
+#> 7                 <NA>
+#> 9                 <NA>
+#> 10                <NA>
+#> 12                <NA>
+#> 14                <NA>
+#> 15                <NA>
+#> 16                <NA>
+#> 
+#> --------------------
+#> integer_check: Not attempted 
+#> ERROR: Required pre-check name_check failed. 
+#> $integer_check.Info
+#> $integer_check.Info$Information
+#> # A tibble: 2 × 2
+#>   Data                Dict                 
+#>   <chr>               <chr>                
+#> 1 Data: SMOKING_HX    Dict: SMOKING_HISTORY
+#> 2 Data: HX_DEPRESSION Dict: DEPRESSION_HX  
+#> 
+#> 
+#> --------------------
+#> decimal_check: Not attempted 
+#> ERROR: Required pre-check name_check failed. 
+#> $decimal_check.Info
+#> $decimal_check.Info$Information
+#> # A tibble: 2 × 2
+#>   Data                Dict                 
+#>   <chr>               <chr>                
+#> 1 Data: SMOKING_HX    Dict: SMOKING_HISTORY
+#> 2 Data: HX_DEPRESSION Dict: DEPRESSION_HX  
+#> 
 #> 
 #> --------------------
 #> misc_format_check: Failed 
 #> ERROR: at least one check failed. 
 #> $misc_formatting_check.Info
 #> # A tibble: 5 × 4
-#>   check.name check.description                                    check.status details                                                            
-#>   <chr>      <chr>                                                <chr>        <chr>                                                              
-#> 1 Check 1    Empty variable name check                            Passed       <NA>                                                               
-#> 2 Check 2    Duplicate variable name check                        Passed       <NA>                                                               
-#> 3 Check 3    Check for use of `dbgap` in variable names           Passed       <NA>                                                               
-#> 4 Check 4    Duplicate dictionary column name check               Passed       <NA>                                                               
-#> 5 Check 5    Column names after `VALUES` should be blank or '...' Failed       Invalid column name(s): VALUES2, VALUES3, VALUES4, VALUES5, VALUES6
+#>   check.name check.description                                    check.status details        
+#>   <chr>      <chr>                                                <chr>        <chr>          
+#> 1 Check 1    Empty variable name check                            Passed       <NA>           
+#> 2 Check 2    Duplicate variable name check                        Passed       <NA>           
+#> 3 Check 3    Check for use of `dbgap` in variable names           Passed       <NA>           
+#> 4 Check 4    Duplicate dictionary column name check               Passed       <NA>           
+#> 5 Check 5    Column names after `VALUES` should be blank or '...' Failed       Invalid column…
 #> 
 #> --------------------
 #> description_check: Failed 
@@ -507,6 +618,31 @@ e2_report <- check_report(DD.dict.L, DS.data.L)
 #> 2 REACT    <NA>   
 #> 
 #> --------------------
+#> minmax_check: Not attempted 
+#> ERROR: Required pre-check name_check failed. 
+#> $minmax_check.Info
+#> $minmax_check.Info$Information
+#> # A tibble: 2 × 2
+#>   Data                Dict                 
+#>   <chr>               <chr>                
+#> 1 Data: SMOKING_HX    Dict: SMOKING_HISTORY
+#> 2 Data: HX_DEPRESSION Dict: DEPRESSION_HX  
+#> 
+#> 
+#> --------------------
+#> missing_value_check: Not attempted 
+#> ERROR: Required pre-check name_check failed. 
+#> $missing_value_check.Info
+#> $missing_value_check.Info$Information
+#> # A tibble: 2 × 2
+#>   Data                Dict                 
+#>   <chr>               <chr>                
+#> 1 Data: SMOKING_HX    Dict: SMOKING_HISTORY
+#> 2 Data: HX_DEPRESSION Dict: DEPRESSION_HX  
+#> 
+#> 
+#> --------------------
+#> 8 of 17 checks passed (4 failed, 5 not attempted).
 ```
 
 In example 2, we see that the first three checks (`field_check`,
@@ -568,10 +704,10 @@ DS.data_updated <- name_correct(DD.dict.L, DS.data.L)
 #> 
 #> $Information
 #> # A tibble: 2 × 3
-#>   Data                              Dict                             New.Data                     
-#>   <chr>                             <chr>                            <chr>                        
-#> 1 Original data name: SMOKING_HX    Dictionary name: SMOKING_HISTORY New data name:SMOKING_HISTORY
-#> 2 Original data name: HX_DEPRESSION Dictionary name: DEPRESSION_HX   New data name:DEPRESSION_HX
+#>   Data                              Dict                             New.Data                 
+#>   <chr>                             <chr>                            <chr>                    
+#> 1 Original data name: SMOKING_HX    Dictionary name: SMOKING_HISTORY New data name:SMOKING_HI…
+#> 2 Original data name: HX_DEPRESSION Dictionary name: DEPRESSION_HX   New data name:DEPRESSION…
 ```
 
 Now that our error has been corrected, let’s return to `check_report`.
@@ -585,49 +721,69 @@ e2_report.v2 <- check_report(DD.dict.L, DS.data_updated,
 #> Warning: Expected 2 pieces. Missing pieces filled with `NA` in 1 rows [1].
 #> Expected 2 pieces. Missing pieces filled with `NA` in 1 rows [1].
 #> # A tibble: 17 × 3
-#>    Function            Status Message                                                                                      
-#>    <chr>               <chr>  <chr>                                                                                        
-#>  1 field_check         Passed Passed: required fields VARNAME, VARDESC, UNITS, and VALUES present in the data dictionary.  
-#>  2 pkg_field_check     Passed Passed: package-level required fields TYPE, MIN, and MAX present in the data dictionary.     
-#>  3 dimension_check     Passed Passed: the variable count matches between the data dictionary and the data.                 
-#>  4 name_check          Passed Passed: the variable names match between the data dictionary and the data.                   
-#>  5 id_check            Passed Passed: all ID variable checks passed.                                                       
-#>  6 duplicated_id_check Passed Passed: no duplicated SUBJECT_ID values found.                                               
-#>  7 row_check           Passed Passed: no blank or duplicate rows detected in data set or data dictionary.                  
-#>  8 NA_check            Passed Passed: no NA values detected in data set.                                                   
-#>  9 type_check          Passed Passed: all TYPE entries found are accepted by dbGaP per submission instructions.            
-#> 10 values_check        Failed ERROR: at least one VALUES check flagged potentials issues. See Information for more details.
-#> 11 integer_check       Failed ERROR: some variables listed as TYPE integer do not appear to be integers.                   
-#> 12 decimal_check       Failed ERROR: some variables listed as TYPE decimal do not appear to be decimals.                   
-#> 13 misc_format_check   Failed ERROR: at least one check failed.                                                            
-#> 14 description_check   Failed ERROR: missing and duplicate descriptions found in data dictionary.                          
-#> 15 minmax_check        Failed ERROR: some variables have values outside of the MIN to MAX range.                           
-#> 16 ascii_check         Passed Passed: no non-ASCII characters detected in data dictionary or data set.                     
-#> 17 missing_value_check Failed ERROR: some variables have non-encoded missing value codes.                                  
+#>    Function            Status Message                                                         
+#>    <chr>               <chr>  <chr>                                                           
+#>  1 field_check         Passed Passed: required fields VARNAME, VARDESC, UNITS, and VALUES pre…
+#>  2 pkg_field_check     Passed Passed: package-level required fields TYPE, MIN, and MAX presen…
+#>  3 dimension_check     Passed Passed: the variable count matches between the data dictionary …
+#>  4 name_check          Passed Passed: the variable names match between the data dictionary an…
+#>  5 id_check            Passed Passed: all ID variable checks passed.                          
+#>  6 duplicated_id_check Passed Passed: no duplicated SUBJECT_ID values found.                  
+#>  7 row_check           Passed Passed: no blank or duplicate rows detected in data set or data…
+#>  8 NA_check            Passed Passed: no NA values detected in data set.                      
+#>  9 type_check          Passed Passed: all TYPE entries found are accepted by dbGaP per submis…
+#> 10 values_check        Failed ERROR: at least one VALUES check flagged potentials issues. See…
+#> 11 integer_check       Failed ERROR: some variables listed as TYPE integer do not appear to b…
+#> 12 decimal_check       Failed ERROR: some variables listed as TYPE decimal do not appear to b…
+#> 13 misc_format_check   Failed ERROR: at least one check failed.                               
+#> 14 description_check   Failed ERROR: missing and duplicate descriptions found in data diction…
+#> 15 minmax_check        Failed ERROR: some variables have values outside of the MIN to MAX ran…
+#> 16 ascii_check         Passed Passed: no non-ASCII characters detected in data dictionary or …
+#> 17 missing_value_check Failed ERROR: some variables have non-encoded missing value codes.     
 #> --------------------
 #> values_check: Failed 
 #> ERROR: at least one VALUES check flagged potentials issues. See Information for more details. 
 #> $values_check.Info
-#>    column_name values.check            vname                   type                                                problematic_description
-#> 4      VALUES3        FALSE         CUFFSIZE integer, encoded value                                                          2 means large
-#> 6       VALUES        FALSE              HTN integer, encoded value                                                         0 indicates no
-#> 7       VALUES        FALSE PERCEIVED_HEALTH integer, encoded value Between 1 and 10 with higher values indicating better perceived health
-#> 9      VALUES5        FALSE               28 integer, encoded value                                                       5 = a great deal
-#> 10     VALUES4        FALSE               28 integer, encoded value                                                        4 = quite a bit
-#> 12     VALUES2        FALSE               16 integer, encoded value                                                              1 =medium
-#> 14      VALUES        FALSE           RESIST integer, encoded value                                                                   <NA>
-#> 15      VALUES        FALSE        SAMPLE_ID                integer                                                    -9999=missing value
-#> 16      VALUES        FALSE              SEX                integer                                                                 0=male
-#>                                                                         check duplicated_meanings
-#> 4                     Check 1: Does each VALUES cell contain exactly one '='?                <NA>
-#> 6                     Check 1: Does each VALUES cell contain exactly one '='?                <NA>
-#> 7                     Check 1: Does each VALUES cell contain exactly one '='?                <NA>
-#> 9  Check 2: Are there any leading/trailing spaces near the first equals sign?                <NA>
-#> 10 Check 2: Are there any leading/trailing spaces near the first equals sign?                <NA>
-#> 12 Check 2: Are there any leading/trailing spaces near the first equals sign?                <NA>
-#> 14  Check 3: Do all variables of TYPE encoded have at least one VALUES entry?                <NA>
-#> 15            Check 4: Are all variables with VALUES entries of TYPE encoded?                <NA>
-#> 16            Check 4: Are all variables with VALUES entries of TYPE encoded?                <NA>
+#>    column_name values.check            vname                   type
+#> 4      VALUES3        FALSE         CUFFSIZE integer, encoded value
+#> 6       VALUES        FALSE              HTN integer, encoded value
+#> 7       VALUES        FALSE PERCEIVED_HEALTH integer, encoded value
+#> 9      VALUES5        FALSE               28 integer, encoded value
+#> 10     VALUES4        FALSE               28 integer, encoded value
+#> 12     VALUES2        FALSE               16 integer, encoded value
+#> 14      VALUES        FALSE           RESIST integer, encoded value
+#> 15      VALUES        FALSE        SAMPLE_ID                integer
+#> 16      VALUES        FALSE              SEX                integer
+#>                                                   problematic_description
+#> 4                                                           2 means large
+#> 6                                                          0 indicates no
+#> 7  Between 1 and 10 with higher values indicating better perceived health
+#> 9                                                        5 = a great deal
+#> 10                                                        4 = quite a bit
+#> 12                                                              1 =medium
+#> 14                                                                   <NA>
+#> 15                                                    -9999=missing value
+#> 16                                                                 0=male
+#>                                                                         check
+#> 4                     Check 1: Does each VALUES cell contain exactly one '='?
+#> 6                     Check 1: Does each VALUES cell contain exactly one '='?
+#> 7                     Check 1: Does each VALUES cell contain exactly one '='?
+#> 9  Check 2: Are there any leading/trailing spaces near the first equals sign?
+#> 10 Check 2: Are there any leading/trailing spaces near the first equals sign?
+#> 12 Check 2: Are there any leading/trailing spaces near the first equals sign?
+#> 14  Check 3: Do all variables of TYPE encoded have at least one VALUES entry?
+#> 15            Check 4: Are all variables with VALUES entries of TYPE encoded?
+#> 16            Check 4: Are all variables with VALUES entries of TYPE encoded?
+#>    duplicated_meanings
+#> 4                 <NA>
+#> 6                 <NA>
+#> 7                 <NA>
+#> 9                 <NA>
+#> 10                <NA>
+#> 12                <NA>
+#> 14                <NA>
+#> 15                <NA>
+#> 16                <NA>
 #> 
 #> --------------------
 #> integer_check: Failed 
@@ -646,13 +802,13 @@ e2_report.v2 <- check_report(DD.dict.L, DS.data_updated,
 #> ERROR: at least one check failed. 
 #> $misc_formatting_check.Info
 #> # A tibble: 5 × 4
-#>   check.name check.description                                    check.status details                                                            
-#>   <chr>      <chr>                                                <chr>        <chr>                                                              
-#> 1 Check 1    Empty variable name check                            Passed       <NA>                                                               
-#> 2 Check 2    Duplicate variable name check                        Passed       <NA>                                                               
-#> 3 Check 3    Check for use of `dbgap` in variable names           Passed       <NA>                                                               
-#> 4 Check 4    Duplicate dictionary column name check               Passed       <NA>                                                               
-#> 5 Check 5    Column names after `VALUES` should be blank or '...' Failed       Invalid column name(s): VALUES2, VALUES3, VALUES4, VALUES5, VALUES6
+#>   check.name check.description                                    check.status details        
+#>   <chr>      <chr>                                                <chr>        <chr>          
+#> 1 Check 1    Empty variable name check                            Passed       <NA>           
+#> 2 Check 2    Duplicate variable name check                        Passed       <NA>           
+#> 3 Check 3    Check for use of `dbgap` in variable names           Passed       <NA>           
+#> 4 Check 4    Duplicate dictionary column name check               Passed       <NA>           
+#> 5 Check 5    Column names after `VALUES` should be blank or '...' Failed       Invalid column…
 #> 
 #> --------------------
 #> description_check: Failed 
@@ -676,12 +832,13 @@ e2_report.v2 <- check_report(DD.dict.L, DS.data_updated,
 #> --------------------
 #> missing_value_check: Failed 
 #> ERROR: some variables have non-encoded missing value codes. 
-#> $Information
+#> $missing_value_check.Info
 #>     VARNAME VALUE MEANING  PASS
 #> 14   RESIST -9999    <NA> FALSE
 #> 16 CUFFSIZE -9999    <NA> FALSE
 #> 
 #> --------------------
+#> 10 of 17 checks passed (7 failed).
 ```
 
 We now see that `name_check` now passes, along with several other
@@ -706,29 +863,29 @@ Again, we will start with the `check_report` function.
 ``` r
 e3_report <- check_report(DD.dict.B, DS.data.B)
 #> # A tibble: 17 × 3
-#>    Function            Status Message                                                                                    
-#>    <chr>               <chr>  <chr>                                                                                      
-#>  1 field_check         Passed Passed: required fields VARNAME, VARDESC, UNITS, and VALUES present in the data dictionary.
-#>  2 pkg_field_check     Passed Passed: package-level required fields TYPE, MIN, and MAX present in the data dictionary.   
-#>  3 dimension_check     Passed Passed: the variable count matches between the data dictionary and the data.               
-#>  4 name_check          Passed Passed: the variable names match between the data dictionary and the data.                 
-#>  5 id_check            Passed Passed: all ID variable checks passed.                                                     
-#>  6 duplicated_id_check Passed Passed: no duplicated SUBJECT_ID values found.                                             
-#>  7 row_check           Passed Passed: no blank or duplicate rows detected in data set or data dictionary.                
-#>  8 NA_check            Passed Passed: no NA values detected in data set.                                                 
-#>  9 type_check          Passed Passed: all TYPE entries found are accepted by dbGaP per submission instructions.          
-#> 10 values_check        Passed Passed: all four VALUES checks look good.                                                  
-#> 11 integer_check       Passed Passed: all variables listed as TYPE integer appear to be integers.                        
-#> 12 decimal_check       Passed Passed: all variables listed as TYPE decimal appear to be decimals.                        
-#> 13 misc_format_check   Passed Passed: no check-specific formatting issues identified.                                    
-#> 14 description_check   Passed Passed: unique description present for all variables in the data dictionary.               
-#> 15 minmax_check        Passed Passed: when provided, all variables are within the MIN to MAX range.                      
-#> 16 ascii_check         Passed Passed: no non-ASCII characters detected in data dictionary or data set.                   
-#> 17 missing_value_check Passed Passed: all missing value codes have a corresponding VALUES entry.                         
+#>    Function            Status Message                                                         
+#>    <chr>               <chr>  <chr>                                                           
+#>  1 field_check         Passed Passed: required fields VARNAME, VARDESC, UNITS, and VALUES pre…
+#>  2 pkg_field_check     Passed Passed: package-level required fields TYPE, MIN, and MAX presen…
+#>  3 dimension_check     Passed Passed: the variable count matches between the data dictionary …
+#>  4 name_check          Passed Passed: the variable names match between the data dictionary an…
+#>  5 id_check            Passed Passed: all ID variable checks passed.                          
+#>  6 duplicated_id_check Passed Passed: no duplicated SUBJECT_ID values found.                  
+#>  7 row_check           Passed Passed: no blank or duplicate rows detected in data set or data…
+#>  8 NA_check            Passed Passed: no NA values detected in data set.                      
+#>  9 type_check          Passed Passed: all TYPE entries found are accepted by dbGaP per submis…
+#> 10 values_check        Passed Passed: all five VALUES checks look good.                       
+#> 11 integer_check       Passed Passed: all variables listed as TYPE integer appear to be integ…
+#> 12 decimal_check       Passed Passed: all variables listed as TYPE decimal appear to be decim…
+#> 13 misc_format_check   Passed Passed: no check-specific formatting issues identified.         
+#> 14 description_check   Passed Passed: unique description present for all variables in the dat…
+#> 15 minmax_check        Passed Passed: when provided, all variables are within the MIN to MAX …
+#> 16 ascii_check         Passed Passed: no non-ASCII characters detected in data dictionary or …
+#> 17 missing_value_check Passed Passed: all missing value codes have a corresponding VALUES ent…
 #> [1] "All 17 checks passed."
 ```
 
-In the above chunk, `check_report` determines that all 15 checks were
+In the above chunk, `check_report` determines that all 17 checks were
 passed! But ALERT — this is misleading a we forgot to include an
 important parameter!!!!! Rerunning the check with our missing value
 codes defined, we now see an issue at `missing_value_check`, which
@@ -737,33 +894,34 @@ underscores the importance of specifying missing value codes.
 ``` r
 e3_report.v2 <- check_report(DD.dict.B, DS.data.B, non.NA.missing.codes=c(-9999))
 #> # A tibble: 17 × 3
-#>    Function            Status Message                                                                                    
-#>    <chr>               <chr>  <chr>                                                                                      
-#>  1 field_check         Passed Passed: required fields VARNAME, VARDESC, UNITS, and VALUES present in the data dictionary.
-#>  2 pkg_field_check     Passed Passed: package-level required fields TYPE, MIN, and MAX present in the data dictionary.   
-#>  3 dimension_check     Passed Passed: the variable count matches between the data dictionary and the data.               
-#>  4 name_check          Passed Passed: the variable names match between the data dictionary and the data.                 
-#>  5 id_check            Passed Passed: all ID variable checks passed.                                                     
-#>  6 duplicated_id_check Passed Passed: no duplicated SUBJECT_ID values found.                                             
-#>  7 row_check           Passed Passed: no blank or duplicate rows detected in data set or data dictionary.                
-#>  8 NA_check            Passed Passed: no NA values detected in data set.                                                 
-#>  9 type_check          Passed Passed: all TYPE entries found are accepted by dbGaP per submission instructions.          
-#> 10 values_check        Passed Passed: all four VALUES checks look good.                                                  
-#> 11 integer_check       Passed Passed: all variables listed as TYPE integer appear to be integers.                        
-#> 12 decimal_check       Passed Passed: all variables listed as TYPE decimal appear to be decimals.                        
-#> 13 misc_format_check   Passed Passed: no check-specific formatting issues identified.                                    
-#> 14 description_check   Passed Passed: unique description present for all variables in the data dictionary.               
-#> 15 minmax_check        Passed Passed: when provided, all variables are within the MIN to MAX range.                      
-#> 16 ascii_check         Passed Passed: no non-ASCII characters detected in data dictionary or data set.                   
-#> 17 missing_value_check Failed ERROR: some variables have non-encoded missing value codes.                                
+#>    Function            Status Message                                                         
+#>    <chr>               <chr>  <chr>                                                           
+#>  1 field_check         Passed Passed: required fields VARNAME, VARDESC, UNITS, and VALUES pre…
+#>  2 pkg_field_check     Passed Passed: package-level required fields TYPE, MIN, and MAX presen…
+#>  3 dimension_check     Passed Passed: the variable count matches between the data dictionary …
+#>  4 name_check          Passed Passed: the variable names match between the data dictionary an…
+#>  5 id_check            Passed Passed: all ID variable checks passed.                          
+#>  6 duplicated_id_check Passed Passed: no duplicated SUBJECT_ID values found.                  
+#>  7 row_check           Passed Passed: no blank or duplicate rows detected in data set or data…
+#>  8 NA_check            Passed Passed: no NA values detected in data set.                      
+#>  9 type_check          Passed Passed: all TYPE entries found are accepted by dbGaP per submis…
+#> 10 values_check        Passed Passed: all five VALUES checks look good.                       
+#> 11 integer_check       Passed Passed: all variables listed as TYPE integer appear to be integ…
+#> 12 decimal_check       Passed Passed: all variables listed as TYPE decimal appear to be decim…
+#> 13 misc_format_check   Passed Passed: no check-specific formatting issues identified.         
+#> 14 description_check   Passed Passed: unique description present for all variables in the dat…
+#> 15 minmax_check        Passed Passed: when provided, all variables are within the MIN to MAX …
+#> 16 ascii_check         Passed Passed: no non-ASCII characters detected in data dictionary or …
+#> 17 missing_value_check Failed ERROR: some variables have non-encoded missing value codes.     
 #> --------------------
 #> missing_value_check: Failed 
 #> ERROR: some variables have non-encoded missing value codes. 
-#> $Information
+#> $missing_value_check.Info
 #>     VARNAME VALUE MEANING  PASS
 #> 13 CUFFSIZE -9999    <NA> FALSE
 #> 
 #> --------------------
+#> 16 of 17 checks passed (1 failed).
 ```
 
 If you are not immediately sure what your missing value codes are, you
@@ -838,25 +996,25 @@ data(ExampleH)
 ``` r
 e4_report <- check_report(DD.dict.H, DS.data.H, non.NA.missing.codes=c(-4444, -9999))
 #> # A tibble: 17 × 3
-#>    Function            Status Message                                                                                    
-#>    <chr>               <chr>  <chr>                                                                                      
-#>  1 field_check         Passed Passed: required fields VARNAME, VARDESC, UNITS, and VALUES present in the data dictionary.
-#>  2 pkg_field_check     Passed Passed: package-level required fields TYPE, MIN, and MAX present in the data dictionary.   
-#>  3 dimension_check     Passed Passed: the variable count matches between the data dictionary and the data.               
-#>  4 name_check          Passed Passed: the variable names match between the data dictionary and the data.                 
-#>  5 id_check            Passed Passed: all ID variable checks passed.                                                     
-#>  6 duplicated_id_check Passed Passed: no duplicated SUBJECT_ID values found.                                             
-#>  7 row_check           Passed Passed: no blank or duplicate rows detected in data set or data dictionary.                
-#>  8 NA_check            Passed Passed: no NA values detected in data set.                                                 
-#>  9 type_check          Passed Passed: all TYPE entries found are accepted by dbGaP per submission instructions.          
-#> 10 values_check        Passed Passed: all four VALUES checks look good.                                                  
-#> 11 integer_check       Failed ERROR: some variables listed as TYPE integer do not appear to be integers.                 
-#> 12 decimal_check       Passed Passed: all variables listed as TYPE decimal appear to be decimals.                        
-#> 13 misc_format_check   Passed Passed: no check-specific formatting issues identified.                                    
-#> 14 description_check   Passed Passed: unique description present for all variables in the data dictionary.               
-#> 15 minmax_check        Passed Passed: when provided, all variables are within the MIN to MAX range.                      
-#> 16 ascii_check         Passed Passed: no non-ASCII characters detected in data dictionary or data set.                   
-#> 17 missing_value_check Passed Passed: all missing value codes have a corresponding VALUES entry.                         
+#>    Function            Status Message                                                         
+#>    <chr>               <chr>  <chr>                                                           
+#>  1 field_check         Passed Passed: required fields VARNAME, VARDESC, UNITS, and VALUES pre…
+#>  2 pkg_field_check     Passed Passed: package-level required fields TYPE, MIN, and MAX presen…
+#>  3 dimension_check     Passed Passed: the variable count matches between the data dictionary …
+#>  4 name_check          Passed Passed: the variable names match between the data dictionary an…
+#>  5 id_check            Passed Passed: all ID variable checks passed.                          
+#>  6 duplicated_id_check Passed Passed: no duplicated SUBJECT_ID values found.                  
+#>  7 row_check           Passed Passed: no blank or duplicate rows detected in data set or data…
+#>  8 NA_check            Passed Passed: no NA values detected in data set.                      
+#>  9 type_check          Passed Passed: all TYPE entries found are accepted by dbGaP per submis…
+#> 10 values_check        Passed Passed: all five VALUES checks look good.                       
+#> 11 integer_check       Failed ERROR: some variables listed as TYPE integer do not appear to b…
+#> 12 decimal_check       Passed Passed: all variables listed as TYPE decimal appear to be decim…
+#> 13 misc_format_check   Passed Passed: no check-specific formatting issues identified.         
+#> 14 description_check   Passed Passed: unique description present for all variables in the dat…
+#> 15 minmax_check        Passed Passed: when provided, all variables are within the MIN to MAX …
+#> 16 ascii_check         Passed Passed: no non-ASCII characters detected in data dictionary or …
+#> 17 missing_value_check Passed Passed: all missing value codes have a corresponding VALUES ent…
 #> --------------------
 #> integer_check: Failed 
 #> ERROR: some variables listed as TYPE integer do not appear to be integers. 
@@ -864,6 +1022,7 @@ e4_report <- check_report(DD.dict.H, DS.data.H, non.NA.missing.codes=c(-4444, -9
 #> [1] "SUP_SKF"
 #> 
 #> --------------------
+#> 16 of 17 checks passed (1 failed).
 ```
 
 Note that in this example, we see an error at `integer_check`. Let’s
@@ -875,10 +1034,12 @@ for this variable name in the dictionary.
 ``` r
 dictionary_search(DD.dict.H, search.term=c("SUP_SKF"), search.column=c("VARNAME"))
 #> # A tibble: 1 × 22
-#>   VARNAME VARDESC         DOCFILE TYPE  UNITS   MIN   MAX RESOLUTION COMMENT1 COMMENT2 VARIABLE_SOURCE SOURCE_VARIABLE_ID VARIABLE_MAPPING UNIQUEKEY
-#>   <chr>   <chr>           <lgl>   <chr> <chr> <dbl> <dbl> <lgl>      <lgl>    <lgl>    <lgl>           <lgl>              <lgl>            <lgl>    
-#> 1 SUP_SKF Suprailiac ski… NA      inte… mm       NA    NA NA         NA       NA       NA              NA                 NA               NA       
-#> # ℹ 8 more variables: COLLINTERVAL <lgl>, ORDER <lgl>, VALUES <chr>, ...18 <chr>, ...19 <chr>, ...20 <chr>, ...21 <chr>, ...22 <chr>
+#>   VARNAME VARDESC DOCFILE TYPE  UNITS   MIN   MAX RESOLUTION COMMENT1 COMMENT2 VARIABLE_SOURCE
+#>   <chr>   <chr>   <lgl>   <chr> <chr> <dbl> <dbl> <lgl>      <lgl>    <lgl>    <lgl>          
+#> 1 SUP_SKF Suprai… NA      inte… mm       NA    NA NA         NA       NA       NA             
+#> # ℹ 11 more variables: SOURCE_VARIABLE_ID <lgl>, VARIABLE_MAPPING <lgl>, UNIQUEKEY <lgl>,
+#> #   COLLINTERVAL <lgl>, ORDER <lgl>, VALUES <chr>, ...18 <chr>, ...19 <chr>, ...20 <chr>,
+#> #   ...21 <chr>, ...22 <chr>
 ```
 
 We can also look at the values in the data set to see that, in fact,
@@ -888,10 +1049,10 @@ suggests).
 ``` r
 table(DS.data.H$SUP_SKF)
 #> 
-#>  -9999     12     22 23.888     24     25     26     27     28 28.254     29     34     35     36     37     38     39  39.12     40     42     44 
-#>      3      2      4      1      4     11      4      6      2      1      1      4      7      3      2      3      6      1      9      2      6 
-#>     45     46     48     51     52 
-#>      3      4      3      2      6
+#>  -9999     12     22 23.888     24     25     26     27     28 28.254     29     34     35 
+#>      3      2      4      1      4     11      4      6      2      1      1      4      7 
+#>     36     37     38     39  39.12     40     42     44     45     46     48     51     52 
+#>      3      2      3      6      1      9      2      6      3      4      3      2      6
 ```
 
 We can also use this awareness function to grep any variables that are
@@ -901,11 +1062,13 @@ variables.
 ``` r
 dictionary_search(DD.dict.H, search.term=c("skinfold"))
 #> # A tibble: 2 × 22
-#>   VARNAME VARDESC         DOCFILE TYPE  UNITS   MIN   MAX RESOLUTION COMMENT1 COMMENT2 VARIABLE_SOURCE SOURCE_VARIABLE_ID VARIABLE_MAPPING UNIQUEKEY
-#>   <chr>   <chr>           <lgl>   <chr> <chr> <dbl> <dbl> <lgl>      <lgl>    <lgl>    <lgl>           <lgl>              <lgl>            <lgl>    
-#> 1 ABD_SKF Abdominal skin… NA      inte… mm       NA    NA NA         NA       NA       NA              NA                 NA               NA       
-#> 2 SUP_SKF Suprailiac ski… NA      inte… mm       NA    NA NA         NA       NA       NA              NA                 NA               NA       
-#> # ℹ 8 more variables: COLLINTERVAL <lgl>, ORDER <lgl>, VALUES <chr>, ...18 <chr>, ...19 <chr>, ...20 <chr>, ...21 <chr>, ...22 <chr>
+#>   VARNAME VARDESC DOCFILE TYPE  UNITS   MIN   MAX RESOLUTION COMMENT1 COMMENT2 VARIABLE_SOURCE
+#>   <chr>   <chr>   <lgl>   <chr> <chr> <dbl> <dbl> <lgl>      <lgl>    <lgl>    <lgl>          
+#> 1 ABD_SKF Abdomi… NA      inte… mm       NA    NA NA         NA       NA       NA             
+#> 2 SUP_SKF Suprai… NA      inte… mm       NA    NA NA         NA       NA       NA             
+#> # ℹ 11 more variables: SOURCE_VARIABLE_ID <lgl>, VARIABLE_MAPPING <lgl>, UNIQUEKEY <lgl>,
+#> #   COLLINTERVAL <lgl>, ORDER <lgl>, VALUES <chr>, ...18 <chr>, ...19 <chr>, ...20 <chr>,
+#> #   ...21 <chr>, ...22 <chr>
 ```
 
 Above we see that both abdominal and suprailiac skinfold thickness are
@@ -915,10 +1078,10 @@ measured to the nearest mm.
 ``` r
 table(DS.data.H$ABD_SKF)
 #> 
-#> -9999    14    18    21    22    23    24    25    26    27    28    29    30    31    32    34    35    36    38    39    40    41    42    45 
-#>     3     1     2     2     1     4    11    22     4     1     6     4     2     3     2     5     4     5     6     2     1     1     1     1 
-#>    51    54    61    65    68 
-#>     1     1     2     1     1
+#> -9999    14    18    21    22    23    24    25    26    27    28    29    30    31    32 
+#>     3     1     2     2     1     4    11    22     4     1     6     4     2     3     2 
+#>    34    35    36    38    39    40    41    42    45    51    54    61    65    68 
+#>     5     4     5     6     2     1     1     1     1     1     1     2     1     1
 ```
 
 While `ABD_SKF` appears to be a true integer, `SUP_SKF` appears to have
@@ -935,25 +1098,25 @@ data(ExampleN)
 ``` r
 d5_report <- check_report(DD.dict.N, DS.data.N)
 #> # A tibble: 17 × 3
-#>    Function            Status        Message                                                                                                        
-#>    <chr>               <chr>         <chr>                                                                                                          
-#>  1 field_check         Passed        Passed: required fields VARNAME, VARDESC, UNITS, and VALUES present in the data dictionary.                    
-#>  2 pkg_field_check     Passed        Passed: package-level required fields TYPE, MIN, and MAX present in the data dictionary.                       
-#>  3 dimension_check     Passed        Passed: the variable count matches between the data dictionary and the data.                                   
-#>  4 name_check          Failed        ERROR: the variable names match between the data dictionary and the data, but they are in the wrong order. Con…
-#>  5 id_check            Passed        Passed: all ID variable checks passed.                                                                         
-#>  6 duplicated_id_check Passed        Passed: no duplicated SUBJECT_ID values found.                                                                 
-#>  7 row_check           Passed        Passed: no blank or duplicate rows detected in data set or data dictionary.                                    
-#>  8 NA_check            Not attempted ERROR: Required pre-check name_check failed.                                                                   
-#>  9 type_check          Passed        Passed: all TYPE entries found are accepted by dbGaP per submission instructions.                              
-#> 10 values_check        Failed        ERROR: at least one VALUES check flagged potentials issues. See Information for more details.                  
-#> 11 integer_check       Not attempted ERROR: Required pre-check name_check failed.                                                                   
-#> 12 decimal_check       Not attempted ERROR: Required pre-check name_check failed.                                                                   
-#> 13 misc_format_check   Failed        ERROR: at least one check failed.                                                                              
-#> 14 description_check   Failed        ERROR: missing and duplicate descriptions found in data dictionary.                                            
-#> 15 minmax_check        Not attempted ERROR: Required pre-check name_check failed.                                                                   
-#> 16 ascii_check         Passed        Passed: no non-ASCII characters detected in data dictionary or data set.                                       
-#> 17 missing_value_check Not attempted ERROR: Required pre-check name_check failed.                                                                   
+#>    Function            Status        Message                                                  
+#>    <chr>               <chr>         <chr>                                                    
+#>  1 field_check         Passed        Passed: required fields VARNAME, VARDESC, UNITS, and VAL…
+#>  2 pkg_field_check     Passed        Passed: package-level required fields TYPE, MIN, and MAX…
+#>  3 dimension_check     Passed        Passed: the variable count matches between the data dict…
+#>  4 name_check          Failed        ERROR: the variable names match between the data diction…
+#>  5 id_check            Passed        Passed: all ID variable checks passed.                   
+#>  6 duplicated_id_check Passed        Passed: no duplicated SUBJECT_ID values found.           
+#>  7 row_check           Passed        Passed: no blank or duplicate rows detected in data set …
+#>  8 NA_check            Not attempted ERROR: Required pre-check name_check failed.             
+#>  9 type_check          Passed        Passed: all TYPE entries found are accepted by dbGaP per…
+#> 10 values_check        Failed        ERROR: at least one VALUES check flagged potentials issu…
+#> 11 integer_check       Not attempted ERROR: Required pre-check name_check failed.             
+#> 12 decimal_check       Not attempted ERROR: Required pre-check name_check failed.             
+#> 13 misc_format_check   Failed        ERROR: at least one check failed.                        
+#> 14 description_check   Failed        ERROR: missing and duplicate descriptions found in data …
+#> 15 minmax_check        Not attempted ERROR: Required pre-check name_check failed.             
+#> 16 ascii_check         Passed        Passed: no non-ASCII characters detected in data diction…
+#> 17 missing_value_check Not attempted ERROR: Required pre-check name_check failed.             
 #> --------------------
 #> name_check: Failed 
 #> ERROR: the variable names match between the data dictionary and the data, but they are in the wrong order. Consider using reorder_dictionary function to automatically reorder the dictionary so that you can continue working through the checks. 
@@ -973,42 +1136,122 @@ d5_report <- check_report(DD.dict.N, DS.data.N)
 #> 10 Data: PHYSICAL_ACTIVITY    Dict: BP_DIASTOLIC        
 #> 
 #> --------------------
+#> NA_check: Not attempted 
+#> ERROR: Required pre-check name_check failed. 
+#> $NA_check.Info
+#> $NA_check.Info$Information
+#> # A tibble: 10 × 2
+#>    Data                       Dict                      
+#>    <chr>                      <chr>                     
+#>  1 Data: ABD_CIRC             Dict: HIP_CIRC            
+#>  2 Data: HIP_CIRC             Dict: ABD_SKF             
+#>  3 Data: ABD_SKF              Dict: SUP_SKF             
+#>  4 Data: SUP_SKF              Dict: ABD_CIRC            
+#>  5 Data: BP_DIASTOLIC         Dict: HTN                 
+#>  6 Data: HTN                  Dict: SMOKING_HX          
+#>  7 Data: SMOKING_HX           Dict: LENGTH_SMOKING_YEARS
+#>  8 Data: LENGTH_SMOKING_YEARS Dict: HEART_RATE          
+#>  9 Data: HEART_RATE           Dict: PHYSICAL_ACTIVITY   
+#> 10 Data: PHYSICAL_ACTIVITY    Dict: BP_DIASTOLIC        
+#> 
+#> 
+#> --------------------
 #> values_check: Failed 
 #> ERROR: at least one VALUES check flagged potentials issues. See Information for more details. 
 #> $values_check.Info
-#>    column_name values.check            vname                   type                                                problematic_description
-#> 4      VALUES3        FALSE         CUFFSIZE integer, encoded value                                                          2 means large
-#> 6       VALUES        FALSE              HTN integer, encoded value                                                         0 indicates no
-#> 7       VALUES        FALSE PERCEIVED_HEALTH integer, encoded value Between 1 and 10 with higher values indicating better perceived health
-#> 9      VALUES5        FALSE               28 integer, encoded value                                                       5 = a great deal
-#> 10     VALUES4        FALSE               28 integer, encoded value                                                        4 = quite a bit
-#> 12     VALUES2        FALSE               16 integer, encoded value                                                              1 =medium
-#> 14      VALUES        FALSE           RESIST integer, encoded value                                                                   <NA>
-#> 15      VALUES        FALSE        SAMPLE_ID                integer                                                    -9999=missing value
-#> 16      VALUES        FALSE              SEX                integer                                                                 0=male
-#>                                                                         check duplicated_meanings
-#> 4                     Check 1: Does each VALUES cell contain exactly one '='?                <NA>
-#> 6                     Check 1: Does each VALUES cell contain exactly one '='?                <NA>
-#> 7                     Check 1: Does each VALUES cell contain exactly one '='?                <NA>
-#> 9  Check 2: Are there any leading/trailing spaces near the first equals sign?                <NA>
-#> 10 Check 2: Are there any leading/trailing spaces near the first equals sign?                <NA>
-#> 12 Check 2: Are there any leading/trailing spaces near the first equals sign?                <NA>
-#> 14  Check 3: Do all variables of TYPE encoded have at least one VALUES entry?                <NA>
-#> 15            Check 4: Are all variables with VALUES entries of TYPE encoded?                <NA>
-#> 16            Check 4: Are all variables with VALUES entries of TYPE encoded?                <NA>
+#>    column_name values.check            vname                   type
+#> 4      VALUES3        FALSE         CUFFSIZE integer, encoded value
+#> 6       VALUES        FALSE              HTN integer, encoded value
+#> 7       VALUES        FALSE PERCEIVED_HEALTH integer, encoded value
+#> 9      VALUES5        FALSE               28 integer, encoded value
+#> 10     VALUES4        FALSE               28 integer, encoded value
+#> 12     VALUES2        FALSE               16 integer, encoded value
+#> 14      VALUES        FALSE           RESIST integer, encoded value
+#> 15      VALUES        FALSE        SAMPLE_ID                integer
+#> 16      VALUES        FALSE              SEX                integer
+#>                                                   problematic_description
+#> 4                                                           2 means large
+#> 6                                                          0 indicates no
+#> 7  Between 1 and 10 with higher values indicating better perceived health
+#> 9                                                        5 = a great deal
+#> 10                                                        4 = quite a bit
+#> 12                                                              1 =medium
+#> 14                                                                   <NA>
+#> 15                                                    -9999=missing value
+#> 16                                                                 0=male
+#>                                                                         check
+#> 4                     Check 1: Does each VALUES cell contain exactly one '='?
+#> 6                     Check 1: Does each VALUES cell contain exactly one '='?
+#> 7                     Check 1: Does each VALUES cell contain exactly one '='?
+#> 9  Check 2: Are there any leading/trailing spaces near the first equals sign?
+#> 10 Check 2: Are there any leading/trailing spaces near the first equals sign?
+#> 12 Check 2: Are there any leading/trailing spaces near the first equals sign?
+#> 14  Check 3: Do all variables of TYPE encoded have at least one VALUES entry?
+#> 15            Check 4: Are all variables with VALUES entries of TYPE encoded?
+#> 16            Check 4: Are all variables with VALUES entries of TYPE encoded?
+#>    duplicated_meanings
+#> 4                 <NA>
+#> 6                 <NA>
+#> 7                 <NA>
+#> 9                 <NA>
+#> 10                <NA>
+#> 12                <NA>
+#> 14                <NA>
+#> 15                <NA>
+#> 16                <NA>
+#> 
+#> --------------------
+#> integer_check: Not attempted 
+#> ERROR: Required pre-check name_check failed. 
+#> $integer_check.Info
+#> $integer_check.Info$Information
+#> # A tibble: 10 × 2
+#>    Data                       Dict                      
+#>    <chr>                      <chr>                     
+#>  1 Data: ABD_CIRC             Dict: HIP_CIRC            
+#>  2 Data: HIP_CIRC             Dict: ABD_SKF             
+#>  3 Data: ABD_SKF              Dict: SUP_SKF             
+#>  4 Data: SUP_SKF              Dict: ABD_CIRC            
+#>  5 Data: BP_DIASTOLIC         Dict: HTN                 
+#>  6 Data: HTN                  Dict: SMOKING_HX          
+#>  7 Data: SMOKING_HX           Dict: LENGTH_SMOKING_YEARS
+#>  8 Data: LENGTH_SMOKING_YEARS Dict: HEART_RATE          
+#>  9 Data: HEART_RATE           Dict: PHYSICAL_ACTIVITY   
+#> 10 Data: PHYSICAL_ACTIVITY    Dict: BP_DIASTOLIC        
+#> 
+#> 
+#> --------------------
+#> decimal_check: Not attempted 
+#> ERROR: Required pre-check name_check failed. 
+#> $decimal_check.Info
+#> $decimal_check.Info$Information
+#> # A tibble: 10 × 2
+#>    Data                       Dict                      
+#>    <chr>                      <chr>                     
+#>  1 Data: ABD_CIRC             Dict: HIP_CIRC            
+#>  2 Data: HIP_CIRC             Dict: ABD_SKF             
+#>  3 Data: ABD_SKF              Dict: SUP_SKF             
+#>  4 Data: SUP_SKF              Dict: ABD_CIRC            
+#>  5 Data: BP_DIASTOLIC         Dict: HTN                 
+#>  6 Data: HTN                  Dict: SMOKING_HX          
+#>  7 Data: SMOKING_HX           Dict: LENGTH_SMOKING_YEARS
+#>  8 Data: LENGTH_SMOKING_YEARS Dict: HEART_RATE          
+#>  9 Data: HEART_RATE           Dict: PHYSICAL_ACTIVITY   
+#> 10 Data: PHYSICAL_ACTIVITY    Dict: BP_DIASTOLIC        
+#> 
 #> 
 #> --------------------
 #> misc_format_check: Failed 
 #> ERROR: at least one check failed. 
 #> $misc_formatting_check.Info
 #> # A tibble: 5 × 4
-#>   check.name check.description                                    check.status details                                                            
-#>   <chr>      <chr>                                                <chr>        <chr>                                                              
-#> 1 Check 1    Empty variable name check                            Passed       <NA>                                                               
-#> 2 Check 2    Duplicate variable name check                        Passed       <NA>                                                               
-#> 3 Check 3    Check for use of `dbgap` in variable names           Passed       <NA>                                                               
-#> 4 Check 4    Duplicate dictionary column name check               Passed       <NA>                                                               
-#> 5 Check 5    Column names after `VALUES` should be blank or '...' Failed       Invalid column name(s): VALUES2, VALUES3, VALUES4, VALUES5, VALUES6
+#>   check.name check.description                                    check.status details        
+#>   <chr>      <chr>                                                <chr>        <chr>          
+#> 1 Check 1    Empty variable name check                            Passed       <NA>           
+#> 2 Check 2    Duplicate variable name check                        Passed       <NA>           
+#> 3 Check 3    Check for use of `dbgap` in variable names           Passed       <NA>           
+#> 4 Check 4    Duplicate dictionary column name check               Passed       <NA>           
+#> 5 Check 5    Column names after `VALUES` should be blank or '...' Failed       Invalid column…
 #> 
 #> --------------------
 #> description_check: Failed 
@@ -1021,6 +1264,47 @@ d5_report <- check_report(DD.dict.N, DS.data.N)
 #> 2 REACT    <NA>   
 #> 
 #> --------------------
+#> minmax_check: Not attempted 
+#> ERROR: Required pre-check name_check failed. 
+#> $minmax_check.Info
+#> $minmax_check.Info$Information
+#> # A tibble: 10 × 2
+#>    Data                       Dict                      
+#>    <chr>                      <chr>                     
+#>  1 Data: ABD_CIRC             Dict: HIP_CIRC            
+#>  2 Data: HIP_CIRC             Dict: ABD_SKF             
+#>  3 Data: ABD_SKF              Dict: SUP_SKF             
+#>  4 Data: SUP_SKF              Dict: ABD_CIRC            
+#>  5 Data: BP_DIASTOLIC         Dict: HTN                 
+#>  6 Data: HTN                  Dict: SMOKING_HX          
+#>  7 Data: SMOKING_HX           Dict: LENGTH_SMOKING_YEARS
+#>  8 Data: LENGTH_SMOKING_YEARS Dict: HEART_RATE          
+#>  9 Data: HEART_RATE           Dict: PHYSICAL_ACTIVITY   
+#> 10 Data: PHYSICAL_ACTIVITY    Dict: BP_DIASTOLIC        
+#> 
+#> 
+#> --------------------
+#> missing_value_check: Not attempted 
+#> ERROR: Required pre-check name_check failed. 
+#> $missing_value_check.Info
+#> $missing_value_check.Info$Information
+#> # A tibble: 10 × 2
+#>    Data                       Dict                      
+#>    <chr>                      <chr>                     
+#>  1 Data: ABD_CIRC             Dict: HIP_CIRC            
+#>  2 Data: HIP_CIRC             Dict: ABD_SKF             
+#>  3 Data: ABD_SKF              Dict: SUP_SKF             
+#>  4 Data: SUP_SKF              Dict: ABD_CIRC            
+#>  5 Data: BP_DIASTOLIC         Dict: HTN                 
+#>  6 Data: HTN                  Dict: SMOKING_HX          
+#>  7 Data: SMOKING_HX           Dict: LENGTH_SMOKING_YEARS
+#>  8 Data: LENGTH_SMOKING_YEARS Dict: HEART_RATE          
+#>  9 Data: HEART_RATE           Dict: PHYSICAL_ACTIVITY   
+#> 10 Data: PHYSICAL_ACTIVITY    Dict: BP_DIASTOLIC        
+#> 
+#> 
+#> --------------------
+#> 8 of 17 checks passed (4 failed, 5 not attempted).
 ```
 
 In this example, dbGaPCheckup informs us several issues — let’s focus
@@ -1085,13 +1369,13 @@ id_check(DS.data.A)
 #> 
 #> $Information
 #> # A tibble: 5 × 4
-#>   check.name check.description                                 check.status details                                        
-#>   <chr>      <chr>                                             <chr>        <chr>                                          
-#> 1 Check 1    Column 1 is labeled as 'SUBJECT_ID'.              Passed       The first column name is SUBJECT_ID.           
-#> 2 Check 2    'SUBJECT_ID' is a column name in the data set.    Passed       'SUBJECT_ID' is the name of column 1.          
-#> 3 Check 3    'SUBJECT_ID' is a column name in the data set.    Passed       No illegal characters detected in 'SUBJECT_ID'.
-#> 4 Check 4    No leading zeros detected in 'SUBJECT_ID' column. Passed       No leading zeros detected in 'SUBJECT_ID'.     
-#> 5 Check 5    No missing values for 'SUBJECT_ID'.               Passed       No missing values detected for 'SUBJECT_ID'.
+#>   check.name check.description                                 check.status details           
+#>   <chr>      <chr>                                             <chr>        <chr>             
+#> 1 Check 1    Column 1 is labeled as 'SUBJECT_ID'.              Passed       The first column …
+#> 2 Check 2    'SUBJECT_ID' is a column name in the data set.    Passed       'SUBJECT_ID' is t…
+#> 3 Check 3    'SUBJECT_ID' is a column name in the data set.    Passed       No illegal charac…
+#> 4 Check 4    No leading zeros detected in 'SUBJECT_ID' column. Passed       No leading zeros …
+#> 5 Check 5    No missing values for 'SUBJECT_ID'.               Passed       No missing values…
 ```
 
 ``` r
@@ -1338,15 +1622,15 @@ results.list <- value_missing_table(DD.dict.B, DS.data.B, non.NA.missing.codes =
 #> 
 #> $Information
 #> # A tibble: 7 × 4
-#>   check.name                     check.description                                                    check.status details          
-#>   <chr>                          <chr>                                                                <chr>        <named list>     
-#> 1 Check A: In M, Not in D        "All missing value codes are in the data"                            Flag         <tibble [6 × 7]> 
-#> 2 Check B: In V, Not in D        "All value codes are in the data"                                    Flag         <tibble [2 × 6]> 
-#> 3 Check C: In M, Not in V        "All missing value codes are in the VALUES"                          Flag         <tibble [5 × 6]> 
-#> 4 Check D: In M & in D, not in V "All missing value codes are in the data and in values"              Flag         <tibble [1 × 3]> 
-#> 5 Check E: V NOT in M, NOT in D  "All value codes no defined as a missing value code are in the data" Passed       <chr [1]>        
-#> 6 Awareness: NsetD vs. NsetV     "Size of Set D vs size of set V"                                     Info         <tibble [18 × 5]>
-#> 7 Awareness: N_DnotM vs. N_VnotM "Size of Set D\\M vs size of set V\\M"                               Info         <tibble [17 × 6]>
+#>   check.name                     check.description                       check.status details 
+#>   <chr>                          <chr>                                   <chr>        <named >
+#> 1 Check A: In M, Not in D        "All missing value codes are in the da… Flag         <tibble>
+#> 2 Check B: In V, Not in D        "All value codes are in the data"       Flag         <tibble>
+#> 3 Check C: In M, Not in V        "All missing value codes are in the VA… Flag         <tibble>
+#> 4 Check D: In M & in D, not in V "All missing value codes are in the da… Flag         <tibble>
+#> 5 Check E: V NOT in M, NOT in D  "All value codes no defined as a missi… Passed       <chr>   
+#> 6 Awareness: NsetD vs. NsetV     "Size of Set D vs size of set V"        Info         <tibble>
+#> 7 Awareness: N_DnotM vs. N_VnotM "Size of Set D\\M vs size of set V\\M"  Info         <tibble>
 results <- results.list$report
 ```
 
@@ -1436,24 +1720,28 @@ table(DS.data.B$LENGTH_SMOKING_YEARS)
 #>    84     1     1     1     1     1     3     2     2     1     2     1
 dictionary_search(DD.dict.B, search.term=c("LENGTH_SMOKING_YEARS"), search.column=c("VARNAME"))
 #> # A tibble: 1 × 21
-#>   VARNAME         VARDESC DOCFILE TYPE  UNITS   MIN   MAX RESOLUTION COMMENT1 COMMENT2 VARIABLE_SOURCE SOURCE_VARIABLE_ID VARIABLE_MAPPING UNIQUEKEY
-#>   <chr>           <chr>   <lgl>   <chr> <chr> <dbl> <dbl> <lgl>      <lgl>    <lgl>    <lgl>           <lgl>              <lgl>            <lgl>    
-#> 1 LENGTH_SMOKING… How ma… NA      deci… years    NA    NA NA         NA       NA       NA              NA                 NA               NA       
-#> # ℹ 7 more variables: COLLINTERVAL <lgl>, ORDER <lgl>, VALUES <chr>, ...18 <chr>, ...19 <chr>, ...20 <chr>, ...21 <chr>
+#>   VARNAME VARDESC DOCFILE TYPE  UNITS   MIN   MAX RESOLUTION COMMENT1 COMMENT2 VARIABLE_SOURCE
+#>   <chr>   <chr>   <lgl>   <chr> <chr> <dbl> <dbl> <lgl>      <lgl>    <lgl>    <lgl>          
+#> 1 LENGTH… How ma… NA      deci… years    NA    NA NA         NA       NA       NA             
+#> # ℹ 10 more variables: SOURCE_VARIABLE_ID <lgl>, VARIABLE_MAPPING <lgl>, UNIQUEKEY <lgl>,
+#> #   COLLINTERVAL <lgl>, ORDER <lgl>, VALUES <chr>, ...18 <chr>, ...19 <chr>, ...20 <chr>,
+#> #   ...21 <chr>
 
 # Heart rate 
 table(DS.data.B$HEART_RATE)
 #> 
-#>  38  45  46  47  48  49  50  52  54  55  56  57  58  59  60  64  65  67  68  72  73  74  75  76  78  79  82  83  85  86  90  91  95  96  98 100 105 
-#>   1   5   1   1   2   1   1   2   2   1   3   1   5   1   1   1   8   1   2   2   1   1   9   3   1   1   1   1   9   2   2   1  13   1   1   1   1 
-#> 107 110 113 114 115 125 135 
-#>   1   3   1   1   1   1   1
+#>  38  45  46  47  48  49  50  52  54  55  56  57  58  59  60  64  65  67  68  72  73  74  75 
+#>   1   5   1   1   2   1   1   2   2   1   3   1   5   1   1   1   8   1   2   2   1   1   9 
+#>  76  78  79  82  83  85  86  90  91  95  96  98 100 105 107 110 113 114 115 125 135 
+#>   3   1   1   1   1   9   2   2   1  13   1   1   1   1   1   3   1   1   1   1   1
 dictionary_search(DD.dict.B, search.term=c("HEART_RATE"), search.column=c("VARNAME"))
 #> # A tibble: 1 × 21
-#>   VARNAME    VARDESC      DOCFILE TYPE  UNITS   MIN   MAX RESOLUTION COMMENT1 COMMENT2 VARIABLE_SOURCE SOURCE_VARIABLE_ID VARIABLE_MAPPING UNIQUEKEY
-#>   <chr>      <chr>        <lgl>   <chr> <chr> <dbl> <dbl> <lgl>      <lgl>    <lgl>    <lgl>           <lgl>              <lgl>            <lgl>    
-#> 1 HEART_RATE Heart rate … NA      inte… beat…    NA    NA NA         NA       NA       NA              NA                 NA               NA       
-#> # ℹ 7 more variables: COLLINTERVAL <lgl>, ORDER <lgl>, VALUES <chr>, ...18 <chr>, ...19 <chr>, ...20 <chr>, ...21 <chr>
+#>   VARNAME VARDESC DOCFILE TYPE  UNITS   MIN   MAX RESOLUTION COMMENT1 COMMENT2 VARIABLE_SOURCE
+#>   <chr>   <chr>   <lgl>   <chr> <chr> <dbl> <dbl> <lgl>      <lgl>    <lgl>    <lgl>          
+#> 1 HEART_… Heart … NA      inte… beat…    NA    NA NA         NA       NA       NA             
+#> # ℹ 10 more variables: SOURCE_VARIABLE_ID <lgl>, VARIABLE_MAPPING <lgl>, UNIQUEKEY <lgl>,
+#> #   COLLINTERVAL <lgl>, ORDER <lgl>, VALUES <chr>, ...18 <chr>, ...19 <chr>, ...20 <chr>,
+#> #   ...21 <chr>
 ```
 
 Looking at this more closely, we see a missing value code of -4444, not
@@ -1555,6 +1843,15 @@ the purposes of this vignette and ease of interpretation.
        output.path= tempdir(), open.html=TRUE)
 
 ### 6.2.1 Summary and plots
+
+    #> 
+    #> Attaching package: 'dplyr'
+    #> The following objects are masked from 'package:stats':
+    #> 
+    #>     filter, lag
+    #> The following objects are masked from 'package:base':
+    #> 
+    #>     intersect, setdiff, setequal, union
 
 ``` r
 dat_function_selected(DS.data.B, DD.dict.B, sex.split = TRUE, sex.name = "SEX", start = 3, end = 6, dataset.na=dataset.na, h.level=4)

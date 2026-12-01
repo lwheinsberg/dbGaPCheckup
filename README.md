@@ -6,6 +6,7 @@ dbGaPCheckup
 # 1 Overview
 
 <!-- badges: start -->
+
 <!-- badges: end -->
 
 *I want to make the data sing, but it is torturing me instead. Will the
@@ -29,41 +30,41 @@ Heinsberg, L.W., Weeks, D.E. dbGaPCheckup: pre-submission checks of
 dbGaP-formatted subject phenotype files. BMC Bioinformatics 24, 77
 (2023). <https://doi.org/10.1186/s12859-023-05200-8>
 
-| Function_Name           | Function_Type         | Function_Description                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-|:------------------------|:----------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| field_check             | check                 | Checks for dbGaP required fields: variable name (VARNAME), variable description (VARDESC), units (UNITS), and variable value and meaning (VALUES).                                                                                                                                                                                                                                                                                                   |
-| pkg_field_check         | check                 | Checks for package-level required fields: variable type (TYPE), minimum value (MIN), and maximum value (MAX).                                                                                                                                                                                                                                                                                                                                        |
-| dimension_check         | check                 | Checks that the number of variables match between the data set and data dictionary.                                                                                                                                                                                                                                                                                                                                                                  |
-| name_check              | check                 | Checks that variable names match between the data set and data dictionary.                                                                                                                                                                                                                                                                                                                                                                           |
-| id_check                | check                 | Checks that the first column of the data set is the primary ID for each participant labeled as SUBJECT_ID, that values contain no illegal characters or padded zeros, and that each participant has an ID.                                                                                                                                                                                                                                           |
-| duplicate_id_check      | check                 | Checks for duplicated SUBJECT_ID values are present in the dataset (while expected/allowable in longitudinal data, it may indicate an error in cross-sectional submissions)                                                                                                                                                                                                                                                                          |
-| row_check               | check                 | Checks for empty or duplicate rows in the data set and data dictionary.                                                                                                                                                                                                                                                                                                                                                                              |
-| NA_check                | check                 | Checks for NA values in the data set and, if NA values are present, also checks for an encoded NA value=meaning description.                                                                                                                                                                                                                                                                                                                         |
-| type_check              | check                 | If a TYPE field exists, this function checks for any TYPE entries that aren’t allowable per dbGaP instructions.                                                                                                                                                                                                                                                                                                                                      |
-| values_check            | check                 | Checks for potential errors in the VALUES columns by ensuring (1) required format of `VALUE=MEANING` (e.g., 0=Yes or 1=No) AND ensuring there is only one equals sign per cell; (2) no leading/trailing spaces near the equals sign; (3) all variables of TYPE encoded have VALUES entries; (4) all variables with VALUES entries are listed as TYPE encoded; and (5) there are no duplicated MEANINGs (e.g., 1=Yes; 2=Yes) within the same variable |
-| integer_check           | check                 | Checks for variables that appear to be incorrectly listed as TYPE integer.                                                                                                                                                                                                                                                                                                                                                                           |
-| decimal_check           | check                 | Checks for variables that appear to be incorrectly listed as TYPE decimal.                                                                                                                                                                                                                                                                                                                                                                           |
-| misc_format_check       | check                 | Checks miscellaneous dbGaP formatting requirements to ensure (1) no empty variable names; (2) no duplicate variable names; (3) variable names do not contain “dbgap”; (4) there are no duplicate column names in the dictionary; and (5) column names falling after `VALUES` column are unnamed.                                                                                                                                                     |
-| description_check       | check                 | Checks for unique and non-missing descriptions (VARDESC) for every variable in the data dictionary.                                                                                                                                                                                                                                                                                                                                                  |
-| minmax_check            | check                 | Checks for variables that have values exceeding the listed MIN or MAX.                                                                                                                                                                                                                                                                                                                                                                               |
-| ascii_check             | check                 | Scans for non-ASCII characters (e.g., with accents) and newline and carriage return characters (e.g., line breaks)                                                                                                                                                                                                                                                                                                                                   |
-| missing_value_check     | check                 | Checks for variables that have non-encoded missing value codes.                                                                                                                                                                                                                                                                                                                                                                                      |
-| complete_check          | bulk check            | Runs the entire workflow (field_check, pkg_field_check, dimension_check, name_check, id_check, row_check, NA_check, type_check, values_check, integer_check, decimal_check, misc_format_check, description_check, minmax_check, and missing_value_check).                                                                                                                                                                                            |
-| add_missing_fields      | utility               | Adds additional fields required by this package including variable type (‘TYPE’), minimum value (‘MIN’), and maximum value (‘MAX’).                                                                                                                                                                                                                                                                                                                  |
-| name_correct            | utility               | Updates the data set so variable names match those listed in the data dictionary.                                                                                                                                                                                                                                                                                                                                                                    |
-| reorder_dictionary      | utility               | Reorders the data dictionary to match the data set.                                                                                                                                                                                                                                                                                                                                                                                                  |
-| reorder_data            | utility               | Reorders the data set to match the data dictionary.                                                                                                                                                                                                                                                                                                                                                                                                  |
-| id_first_data           | utility               | Reorders the data set so that SUBJECT_ID comes first.                                                                                                                                                                                                                                                                                                                                                                                                |
-| id_first_dict           | utility               | Reorders the data dictionary so that SUBJECT_ID comes first.                                                                                                                                                                                                                                                                                                                                                                                         |
-| ascii_cleaner           | utility               | Scans a data frame for common problematic characters and returns a cleaned version by: converting smart quotes (e.g., curved) to ASCII quotes (e.g., ” and ’); replacing accented characters with ASCII equivalents (e.g., e, n); removing newline and carriage return characters (that create line breaks)                                                                                                                                          |
-| label_data              | utility, awareness    | Adds non-missing information from the data dictionary as attributes to the data.                                                                                                                                                                                                                                                                                                                                                                     |
-| value_meaning_table     | utility, awareness    | Generates a value-meaning table by parsing the VALUES fields.                                                                                                                                                                                                                                                                                                                                                                                        |
-| missingness_summary     | awareness             | Summarizes the amount of missingness in the data set.                                                                                                                                                                                                                                                                                                                                                                                                |
-| value_missing_table     | awareness             | Checks for consistent usage of encoded values and missing value codes between the data dictionary and the data set.                                                                                                                                                                                                                                                                                                                                  |
-| dictionary_search       | awareness             | Facilitates searches of the data dictionary.                                                                                                                                                                                                                                                                                                                                                                                                         |
-| check_report            | bulk check, reporting | Generates a user-readable report of the checks run by the complete_check function.                                                                                                                                                                                                                                                                                                                                                                   |
-| create_report           | reporting, awareness  | Generates a textual and graphical report of the selected variables in HTML format.                                                                                                                                                                                                                                                                                                                                                                   |
-| create_awareness_report | reporting, awareness  | Generates an awareness report, calling missingness_summary and value_missing_table functions.                                                                                                                                                                                                                                                                                                                                                        |
+| Function_Name | Function_Type | Function_Description |
+|:---|:---|:---|
+| field_check | check | Checks for dbGaP required fields: variable name (VARNAME), variable description (VARDESC), units (UNITS), and variable value and meaning (VALUES). |
+| pkg_field_check | check | Checks for package-level required fields: variable type (TYPE), minimum value (MIN), and maximum value (MAX). |
+| dimension_check | check | Checks that the number of variables match between the data set and data dictionary. |
+| name_check | check | Checks that variable names match between the data set and data dictionary. |
+| id_check | check | Checks that the first column of the data set is the primary ID for each participant labeled as SUBJECT_ID, that values contain no illegal characters or padded zeros, and that each participant has an ID. |
+| duplicate_id_check | check | Checks for duplicated SUBJECT_ID values are present in the dataset (while expected/allowable in longitudinal data, it may indicate an error in cross-sectional submissions) |
+| row_check | check | Checks for empty or duplicate rows in the data set and data dictionary. |
+| NA_check | check | Checks for NA values in the data set and, if NA values are present, also checks for an encoded NA value=meaning description. |
+| type_check | check | If a TYPE field exists, this function checks for any TYPE entries that aren’t allowable per dbGaP instructions. |
+| values_check | check | Checks for potential errors in the VALUES columns by ensuring (1) required format of `VALUE=MEANING` (e.g., 0=Yes or 1=No) AND ensuring there is only one equals sign per cell; (2) no leading/trailing spaces near the equals sign; (3) all variables of TYPE encoded have VALUES entries; (4) all variables with VALUES entries are listed as TYPE encoded; and (5) there are no duplicated MEANINGs (e.g., 1=Yes; 2=Yes) within the same variable |
+| integer_check | check | Checks for variables that appear to be incorrectly listed as TYPE integer. |
+| decimal_check | check | Checks for variables that appear to be incorrectly listed as TYPE decimal. |
+| misc_format_check | check | Checks miscellaneous dbGaP formatting requirements to ensure (1) no empty variable names; (2) no duplicate variable names; (3) variable names do not contain “dbgap”; (4) there are no duplicate column names in the dictionary; and (5) column names falling after `VALUES` column are unnamed. |
+| description_check | check | Checks for unique and non-missing descriptions (VARDESC) for every variable in the data dictionary. |
+| minmax_check | check | Checks for variables that have values exceeding the listed MIN or MAX. |
+| ascii_check | check | Scans for non-ASCII characters (e.g., with accents) and newline and carriage return characters (e.g., line breaks) |
+| missing_value_check | check | Checks for variables that have non-encoded missing value codes. |
+| complete_check | bulk check | Runs the entire workflow (field_check, pkg_field_check, dimension_check, name_check, id_check, row_check, NA_check, type_check, values_check, integer_check, decimal_check, misc_format_check, description_check, minmax_check, and missing_value_check). |
+| add_missing_fields | utility | Adds additional fields required by this package including variable type (‘TYPE’), minimum value (‘MIN’), and maximum value (‘MAX’). |
+| name_correct | utility | Updates the data set so variable names match those listed in the data dictionary. |
+| reorder_dictionary | utility | Reorders the data dictionary to match the data set. |
+| reorder_data | utility | Reorders the data set to match the data dictionary. |
+| id_first_data | utility | Reorders the data set so that SUBJECT_ID comes first. |
+| id_first_dict | utility | Reorders the data dictionary so that SUBJECT_ID comes first. |
+| ascii_cleaner | utility | Scans a data frame for common problematic characters and returns a cleaned version by: converting smart quotes (e.g., curved) to ASCII quotes (e.g., ” and ’); replacing accented characters with ASCII equivalents (e.g., e, n); removing newline and carriage return characters (that create line breaks) |
+| label_data | utility, awareness | Adds non-missing information from the data dictionary as attributes to the data. |
+| value_meaning_table | utility, awareness | Generates a value-meaning table by parsing the VALUES fields. |
+| missingness_summary | awareness | Summarizes the amount of missingness in the data set. |
+| value_missing_table | awareness | Checks for consistent usage of encoded values and missing value codes between the data dictionary and the data set. |
+| dictionary_search | awareness | Facilitates searches of the data dictionary. |
+| check_report | bulk check, reporting | Generates a user-readable report of the checks run by the complete_check function. |
+| create_report | reporting, awareness | Generates a textual and graphical report of the selected variables in HTML format. |
+| create_awareness_report | reporting, awareness | Generates an awareness report, calling missingness_summary and value_missing_table functions. |
 
 List of function names and types.
 
@@ -172,10 +173,45 @@ report <- check_report(DD.dict = DD.dict, DS.data = DS.data, non.NA.missing.code
 #> FALSE FALSE FALSE 
 #> 
 #> --------------------
+#> NA_check: Not attempted 
+#> ERROR: Required pre-check pkg_field_check failed. 
+#> $NA_check.Info
+#> $NA_check.Info$Information
+#>  TYPE   MIN   MAX 
+#> FALSE FALSE FALSE 
+#> 
+#> 
+#> --------------------
 #> type_check: Failed 
 #> ERROR: TYPE column not found. Consider using the add_missing_fields function to autofill TYPE. 
 #> $type_check.Info
 #> [1] "ERROR: TYPE column not found."
+#> 
+#> --------------------
+#> values_check: Not attempted 
+#> ERROR: Required pre-check type_check failed. 
+#> $values_check.Info
+#> $values_check.Info$Information
+#> [1] "ERROR: TYPE column not found."
+#> 
+#> 
+#> --------------------
+#> integer_check: Not attempted 
+#> ERROR: Required pre-check pkg_field_check failed. 
+#> $integer_check.Info
+#> $integer_check.Info$Information
+#>  TYPE   MIN   MAX 
+#> FALSE FALSE FALSE 
+#> 
+#> 
+#> --------------------
+#> decimal_check: Not attempted 
+#> ERROR: Required pre-check pkg_field_check failed. 
+#> $decimal_check.Info
+#> $decimal_check.Info$Information
+#>  TYPE   MIN   MAX 
+#> FALSE FALSE FALSE 
+#> 
 #> 
 #> --------------------
 #> description_check: Failed 
@@ -190,6 +226,25 @@ report <- check_report(DD.dict = DD.dict, DS.data = DS.data, non.NA.missing.code
 #> 4 WEIGHT   Height of participant
 #> 
 #> --------------------
+#> minmax_check: Not attempted 
+#> ERROR: Required pre-check pkg_field_check failed. 
+#> $minmax_check.Info
+#> $minmax_check.Info$Information
+#>  TYPE   MIN   MAX 
+#> FALSE FALSE FALSE 
+#> 
+#> 
+#> --------------------
+#> missing_value_check: Not attempted 
+#> ERROR: Required pre-check pkg_field_check failed. 
+#> $missing_value_check.Info
+#> $missing_value_check.Info$Information
+#>  TYPE   MIN   MAX 
+#> FALSE FALSE FALSE 
+#> 
+#> 
+#> --------------------
+#> 8 of 17 checks passed (3 failed, 6 not attempted).
 ```
 
 As described in more detail in the `dbGaPCheckup_vignette` vignette,
@@ -227,7 +282,7 @@ report.v2 <- check_report(DD.dict = DD.dict.updated , DS.data = DS.data, non.NA.
 #>  7 row_check           Passed Passed: no blank or duplicate rows detected in da…
 #>  8 NA_check            Passed Passed: no NA values detected in data set.        
 #>  9 type_check          Passed Passed: all TYPE entries found are accepted by db…
-#> 10 values_check        Passed Passed: all four VALUES checks look good.         
+#> 10 values_check        Passed Passed: all five VALUES checks look good.         
 #> 11 integer_check       Passed Passed: all variables listed as TYPE integer appe…
 #> 12 decimal_check       Passed Passed: all variables listed as TYPE decimal appe…
 #> 13 misc_format_check   Passed Passed: no check-specific formatting issues ident…
@@ -250,14 +305,15 @@ report.v2 <- check_report(DD.dict = DD.dict.updated , DS.data = DS.data, non.NA.
 #> --------------------
 #> missing_value_check: Failed 
 #> ERROR: some variables have non-encoded missing value codes. 
-#> $Information
+#> $missing_value_check.Info
 #>     VARNAME VALUE MEANING  PASS
 #> 16 CUFFSIZE -9999    <NA> FALSE
 #> 
 #> --------------------
+#> 15 of 17 checks passed (2 failed).
 ```
 
-Now we see that 13 out of 15 checks pass, but the workflow fails at
+Now we see that 15 out of 17 checks pass, but the workflow fails at
 `description_check` and `missing_value_check`. Specifically, in
 `description_check` we see that variables `PREGNANT` and `REACT` were
 identified as having missing variable descriptions (`VARDESC`), and
