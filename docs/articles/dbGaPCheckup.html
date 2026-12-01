@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>dbGaPCheckup Quick Start • dbGaPCheckup</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.4.2/css/all.min.css" rel="stylesheet">
-<link href="../deps/font-awesome-6.4.2/css/v4-shims.min.css" rel="stylesheet">
+<link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="dbGaPCheckup Quick Start">
 </head>
 <body>
@@ -60,7 +60,7 @@
 <p>Lacey W.
 Heinsberg and Daniel E. Weeks</p>
             
-            <h4 data-toc-skip class="date">May 01, 2025</h4>
+            <h4 data-toc-skip class="date">December 01, 2026</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/lwheinsberg/dbGaPCheckup/blob/HEAD/vignettes/dbGaPCheckup.Rmd" class="external-link"><code>vignettes/dbGaPCheckup.Rmd</code></a></small>
       <div class="d-none name"><code>dbGaPCheckup.Rmd</code></div>
@@ -84,14 +84,14 @@ License: <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html" cla
 use:</p>
 <pre><code><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"dbGaPCheckup"</span><span class="op">)</span></span></code></pre>
 <p>To install the development version from <a href="https://github.com/" class="external-link">GitHub</a> use:</p>
-<pre><code><span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"lwheinsberg/dbGaPCheckup/pkg"</span><span class="op">)</span></span></code></pre>
+<pre><code><span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/install-deprecated.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"lwheinsberg/dbGaPCheckup"</span><span class="op">)</span></span></code></pre>
 </div>
 <div class="section level2" number="3">
 <h2 id="quick-start">
 <span class="header-section-number">3</span> Quick start<a class="anchor" aria-label="anchor" href="#quick-start"></a>
 </h2>
 <p>This document is designed to provide “quick start” guidance for using
-the <code>dbGaPCheckUp</code> R package. Please see the table below and
+the <code>dbGaPCheckup</code> R package. Please see the table below and
 <code>dbGaPCheckup_vignette</code> for more detailed information.</p>
 <table class="table">
 <caption>List of function names and types.</caption>
@@ -140,7 +140,7 @@ contain no illegal characters or padded zeros, and that each participant
 has an ID.</td>
 </tr>
 <tr class="even">
-<td align="left">duplicate_id_check</td>
+<td align="left">duplicated_id_check</td>
 <td align="left">check</td>
 <td align="left">Checks for duplicated SUBJECT_ID values are present in
 the dataset (while expected/allowable in longitudinal data, it may
@@ -225,16 +225,19 @@ value codes.</td>
 <td align="left">complete_check</td>
 <td align="left">bulk check</td>
 <td align="left">Runs the entire workflow (field_check, pkg_field_check,
-dimension_check, name_check, id_check, row_check, NA_check, type_check,
-values_check, integer_check, decimal_check, misc_format_check,
-description_check, minmax_check, and missing_value_check).</td>
+dimension_check, name_check, id_check, duplicated_id_check, row_check,
+NA_check, type_check, values_check, integer_check, decimal_check,
+misc_format_check, description_check, minmax_check, ascii_check, and
+missing_value_check).</td>
 </tr>
 <tr class="odd">
 <td align="left">add_missing_fields</td>
 <td align="left">utility</td>
-<td align="left">Adds additional fields required by this package
-including variable type (‘TYPE’), minimum value (‘MIN’), and maximum
-value (‘MAX’).</td>
+<td align="left">Adds the fields this package needs but that may be
+missing from a data dictionary: variable type (‘TYPE’), minimum value
+(‘MIN’), and maximum value (‘MAX’), as well as units (‘UNITS’) and
+encoded values (‘VALUES’), which dbGaP allows to be omitted when they do
+not apply.</td>
 </tr>
 <tr class="even">
 <td align="left">name_correct</td>
@@ -432,10 +435,45 @@ important for accurate results.</p>
 <span><span class="co">#&gt; FALSE FALSE FALSE </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; NA_check: Not attempted </span></span>
+<span><span class="co">#&gt; ERROR: Required pre-check pkg_field_check failed. </span></span>
+<span><span class="co">#&gt; $NA_check.Info</span></span>
+<span><span class="co">#&gt; $NA_check.Info$Information</span></span>
+<span><span class="co">#&gt;  TYPE   MIN   MAX </span></span>
+<span><span class="co">#&gt; FALSE FALSE FALSE </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; --------------------</span></span>
 <span><span class="co">#&gt; type_check: Failed </span></span>
 <span><span class="co">#&gt; ERROR: TYPE column not found. Consider using the add_missing_fields function to autofill TYPE. </span></span>
 <span><span class="co">#&gt; $type_check.Info</span></span>
 <span><span class="co">#&gt; [1] "ERROR: TYPE column not found."</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; values_check: Not attempted </span></span>
+<span><span class="co">#&gt; ERROR: Required pre-check type_check failed. </span></span>
+<span><span class="co">#&gt; $values_check.Info</span></span>
+<span><span class="co">#&gt; $values_check.Info$Information</span></span>
+<span><span class="co">#&gt; [1] "ERROR: TYPE column not found."</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; integer_check: Not attempted </span></span>
+<span><span class="co">#&gt; ERROR: Required pre-check pkg_field_check failed. </span></span>
+<span><span class="co">#&gt; $integer_check.Info</span></span>
+<span><span class="co">#&gt; $integer_check.Info$Information</span></span>
+<span><span class="co">#&gt;  TYPE   MIN   MAX </span></span>
+<span><span class="co">#&gt; FALSE FALSE FALSE </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; decimal_check: Not attempted </span></span>
+<span><span class="co">#&gt; ERROR: Required pre-check pkg_field_check failed. </span></span>
+<span><span class="co">#&gt; $decimal_check.Info</span></span>
+<span><span class="co">#&gt; $decimal_check.Info$Information</span></span>
+<span><span class="co">#&gt;  TYPE   MIN   MAX </span></span>
+<span><span class="co">#&gt; FALSE FALSE FALSE </span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; --------------------</span></span>
 <span><span class="co">#&gt; description_check: Failed </span></span>
@@ -449,7 +487,26 @@ important for accurate results.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> HEIGHT   Height of participant</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> WEIGHT   Height of participant</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; --------------------</span></span></code></pre></div>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; minmax_check: Not attempted </span></span>
+<span><span class="co">#&gt; ERROR: Required pre-check pkg_field_check failed. </span></span>
+<span><span class="co">#&gt; $minmax_check.Info</span></span>
+<span><span class="co">#&gt; $minmax_check.Info$Information</span></span>
+<span><span class="co">#&gt;  TYPE   MIN   MAX </span></span>
+<span><span class="co">#&gt; FALSE FALSE FALSE </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; missing_value_check: Not attempted </span></span>
+<span><span class="co">#&gt; ERROR: Required pre-check pkg_field_check failed. </span></span>
+<span><span class="co">#&gt; $missing_value_check.Info</span></span>
+<span><span class="co">#&gt; $missing_value_check.Info$Information</span></span>
+<span><span class="co">#&gt;  TYPE   MIN   MAX </span></span>
+<span><span class="co">#&gt; FALSE FALSE FALSE </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; 8 of 17 checks passed (3 failed, 6 not attempted).</span></span></code></pre></div>
 <div class="section level4" number="5.4.1">
 <h4 id="if-needed-run-the-function-add_missing_fields-and-repeat-check_report">
 <span class="header-section-number">5.4.1</span> If needed, run the
@@ -458,7 +515,7 @@ function <code>add_missing_fields</code> and repeat
 </h4>
 <p>As described in more detail in the <code>dbGaPCheckup_vignette</code>
 vignette, some checks contain embedded “pre-checks” that must be passed
-before the check can be run. For example, As mentioned above, this
+before the check can be run. For example, as mentioned above, this
 package requires <code>MIN</code>, <code>MAX</code>, and
 <code>TYPE</code> fields in the data dictionary. We have created a
 function to auto fill these fields that can be used to get further along
@@ -466,7 +523,7 @@ in the checks.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">DD.dict.updated</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/add_missing_fields.html">add_missing_fields</a></span><span class="op">(</span><span class="va">DD.dict</span>, <span class="va">DS.data</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $Message</span></span>
-<span><span class="co">#&gt; [1] "CORRECTED ERROR: not all package-level required fields were present in the data dictionary. The missing fields have now been added! TYPE was inferred from the data, and MIN/MAX have been added as empty fields."</span></span>
+<span><span class="co">#&gt; [1] "CORRECTED ERROR: not all required fields were present in the data dictionary. The missing fields (listed below) have now been added! TYPE was inferred from the data, and any missing MIN, MAX, UNITS, or VALUES fields have been added as empty fields."</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $Missing</span></span>
 <span><span class="co">#&gt; [1] "TYPE" "MIN"  "MAX"</span></span></code></pre></div>
@@ -485,7 +542,7 @@ in the checks.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> row_check           Passed Passed: no blank or duplicate rows detected in da…</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> NA_check            Passed Passed: no NA values detected in data set.        </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> type_check          Passed Passed: all TYPE entries found are accepted by db…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> values_check        Passed Passed: all four VALUES checks look good.         </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> values_check        Passed Passed: all five VALUES checks look good.         </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> integer_check       Passed Passed: all variables listed as TYPE integer appe…</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span> decimal_check       Passed Passed: all variables listed as TYPE decimal appe…</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">13</span> misc_format_check   Passed Passed: no check-specific formatting issues ident…</span></span>
@@ -508,12 +565,13 @@ in the checks.</p>
 <span><span class="co">#&gt; --------------------</span></span>
 <span><span class="co">#&gt; missing_value_check: Failed </span></span>
 <span><span class="co">#&gt; ERROR: some variables have non-encoded missing value codes. </span></span>
-<span><span class="co">#&gt; $Information</span></span>
+<span><span class="co">#&gt; $missing_value_check.Info</span></span>
 <span><span class="co">#&gt;     VARNAME VALUE MEANING  PASS</span></span>
 <span><span class="co">#&gt; 16 CUFFSIZE -9999    &lt;NA&gt; FALSE</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; --------------------</span></span></code></pre></div>
-<p>Now we see that 13 out of 15 checks pass, but the workflow fails at
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; 15 of 17 checks passed (2 failed).</span></span></code></pre></div>
+<p>Now we see that 15 out of 17 checks pass, but the workflow fails at
 <code>description_check</code> and <code>missing_value_check</code>.
 Specifically, in <code>description_check</code> we see that variables
 <code>PREGNANT</code> and <code>REACT</code> were identified as having
@@ -585,7 +643,7 @@ for future use!</p>
 <span><span class="co">#&gt; missing value </span></span>
 <span><span class="co">#&gt;         -9999</span></span></code></pre></div>
 <p>Note that the label_data() function applies
-labelled::set_variable_labels() — it designed for cases where (1) you
+labelled::set_variable_labels() — it is designed for cases where (1) you
 are working in R with packages that support variable labels (e.g.,
 haven, labelled — see below) or (2) you plan to export your data to
 environments like SPSS or SAS that can read and display variable labels.
@@ -616,7 +674,8 @@ awareness reports were inspired by an elegant 2016 homework answer
 submitted by Tanbin Rahman in our HUGEN 2070 course ‘Bioinformatics for
 Human Genetics’. We would also like to thank Nick Moshgat for testing
 and providing feedback on our package during development.</p>
-<p>ChatGPT 4o was used to support changes in v1.2.0</p>
+<p>ChatGPT 4o and Claude (Anthropic) were used to support changes in
+v1.2.0; all changes were reviewed and tested by the authors.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
@@ -629,7 +688,7 @@ and providing feedback on our package during development.</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.1.1.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer>

@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>dbGaPCheckup Vignette • dbGaPCheckup</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.4.2/css/all.min.css" rel="stylesheet">
-<link href="../deps/font-awesome-6.4.2/css/v4-shims.min.css" rel="stylesheet">
+<link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="dbGaPCheckup Vignette">
 </head>
 <body>
@@ -60,7 +60,7 @@
 <p>Lacey W.
 Heinsberg and Daniel E. Weeks</p>
             
-            <h4 data-toc-skip class="date">May 01, 2025</h4>
+            <h4 data-toc-skip class="date">December 01, 2026</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/lwheinsberg/dbGaPCheckup/blob/HEAD/vignettes/dbGaPCheckup_vignette.Rmd" class="external-link"><code>vignettes/dbGaPCheckup_vignette.Rmd</code></a></small>
       <div class="d-none name"><code>dbGaPCheckup_vignette.Rmd</code></div>
@@ -137,7 +137,7 @@ contain no illegal characters or padded zeros, and that each participant
 has an ID.</td>
 </tr>
 <tr class="even">
-<td align="left">duplicate_id_check</td>
+<td align="left">duplicated_id_check</td>
 <td align="left">check</td>
 <td align="left">Checks for duplicated SUBJECT_ID values are present in
 the dataset (while expected/allowable in longitudinal data, it may
@@ -222,16 +222,19 @@ value codes.</td>
 <td align="left">complete_check</td>
 <td align="left">bulk check</td>
 <td align="left">Runs the entire workflow (field_check, pkg_field_check,
-dimension_check, name_check, id_check, row_check, NA_check, type_check,
-values_check, integer_check, decimal_check, misc_format_check,
-description_check, minmax_check, and missing_value_check).</td>
+dimension_check, name_check, id_check, duplicated_id_check, row_check,
+NA_check, type_check, values_check, integer_check, decimal_check,
+misc_format_check, description_check, minmax_check, ascii_check, and
+missing_value_check).</td>
 </tr>
 <tr class="odd">
 <td align="left">add_missing_fields</td>
 <td align="left">utility</td>
-<td align="left">Adds additional fields required by this package
-including variable type (‘TYPE’), minimum value (‘MIN’), and maximum
-value (‘MAX’).</td>
+<td align="left">Adds the fields this package needs but that may be
+missing from a data dictionary: variable type (‘TYPE’), minimum value
+(‘MIN’), and maximum value (‘MAX’), as well as units (‘UNITS’) and
+encoded values (‘VALUES’), which dbGaP allows to be omitted when they do
+not apply.</td>
 </tr>
 <tr class="even">
 <td align="left">name_correct</td>
@@ -341,12 +344,12 @@ commands:</li>
 <li>Install and load the <code>dbGaPCheckup</code> by issuing these
 commands:</li>
 </ol>
-<pre><code><span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"lwheinsberg/dbGaPCheckup/pkg"</span><span class="op">)</span></span></code></pre>
+<pre><code><span><span class="fu"><a href="https://devtools.r-lib.org/reference/install-deprecated.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"lwheinsberg/dbGaPCheckup"</span><span class="op">)</span></span></code></pre>
 <p>If you wish to have this vignette installed and accessible within
 your R help pages, use this command instead:</p>
-<p><code>install_github("lwheinsberg/dbGaPCheckup/pkg", build_opts = c("--no-resave-data", "--no-manual"), build_vignettes = TRUE)</code></p>
+<p><code>install_github("lwheinsberg/dbGaPCheckup", build_opts = c("--no-resave-data", "--no-manual"), build_vignettes = TRUE)</code></p>
 <p>After the <code>dbGaPCheckup</code> package has been installed, you
-can view load the package using this command:</p>
+can load the package using this command:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://lwheinsberg.github.io/dbGaPCheckup/">dbGaPCheckup</a></span><span class="op">)</span></span></code></pre></div>
 <p>and view this vignette using:</p>
@@ -890,24 +893,33 @@ when we read in our example data set with blank column names after
 <code>VALUES</code>, R automatically fills in the column names with the
 column number (e.g., <code>...18</code>, <code>...19</code>, etc.). This
 is acceptable for the package level checks, but not allowable for the
-files that are submitted to dbGaP.)</p></li>
+files that are submitted to dbGaP.) Note also that, although the package
+tolerates blank (<code>""</code>) names for these columns, blank names
+cause errors in tidyverse functions (e.g., <code><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">dplyr::filter()</a></code>
+fails with “Can’t transform a data frame with <code>NA</code> or
+<code>""</code> names”). We therefore recommend keeping the
+<code>...N</code> names (the form <code><a href="https://readxl.tidyverse.org/reference/read_excel.html" class="external-link">readxl::read_xlsx()</a></code>
+creates) while you work in R, and only setting them to blank in the
+final files you write out for dbGaP submission.</p></li>
 <li><p>This package requires several fields beyond those required by the
 dbGaP <a href="https://www.ncbi.nlm.nih.gov/gap/docs/submissionguide/" class="external-link">formatting
 requirements</a> to support additional data integrity checks.
-Specifically, dbGaP requires only that the data dictionary contains the
-following fields: variable name (<code>VARNAME</code>); variable
-description (<code>VARDESC</code>); units (<code>UNITS</code>); and
-variable value and meaning (<code>VALUE</code>). Because this package
-was designed to perform both dbGaP formatting requirement checks, as
-well as a series of awareness checks to help you ensure data accuracy,
-this package also requires that the data dictionary contains the
-following additional fields: logical minimum (<code>MIN</code>) and
-logical maximum (<code>MAX</code>) values (allowed to be left blank, but
-column headers are required) and the data type (e.g., integer, decimal,
-encoded value, string; <code>TYPE</code>) fields. If your data
-dictionary does not include these additional fields already, you can
-simply use the <code>add_missing_fields</code> function to auto fill
-them (see below).</p></li>
+Specifically, dbGaP requires that the data dictionary contains the
+following fields: variable name (<code>VARNAME</code>) and variable
+description (<code>VARDESC</code>); units (<code>UNITS</code>) and
+variable value and meaning (<code>VALUES</code>) are required only if
+they apply (e.g., the <code>UNITS</code> column may be omitted if none
+of the variables have units). Because this package was designed to
+perform both dbGaP formatting requirement checks, as well as a series of
+awareness checks to help you ensure data accuracy, this package also
+requires that the data dictionary contains the following additional
+fields: logical minimum (<code>MIN</code>) and logical maximum
+(<code>MAX</code>) values (allowed to be left blank, but column headers
+are required) and the data type (e.g., integer, decimal, encoded value,
+string; <code>TYPE</code>) fields. If your data dictionary does not
+include these additional fields already, you can simply use the
+<code>add_missing_fields</code> function to auto fill them (see
+below).</p></li>
 </ol>
 </div>
 </div>
@@ -928,7 +940,7 @@ message the function printed out); and (5) Information (More detailed
 information about the potential errors identified). This was designed to
 streamline the complete workflow approach and to return a succinct
 report back to you via <code>check_report</code> (see below). Note that
-there are some dependencies between checks (e.g., name_check
+there are some dependencies between checks (e.g.,
 <code>values_check</code> is dependent upon <code>field_check</code>),
 so there are pre-checks embedded within many checks.</p>
 <div class="section level4" number="5.1.1">
@@ -938,7 +950,7 @@ so there are pre-checks embedded within many checks.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">ExampleD</span><span class="op">)</span></span></code></pre></div>
 <p>We recommend starting with the <code>check_report</code> function,
-which includes 15 embedded checks. Note that for all functions, you need
+which includes 17 embedded checks. Note that for all functions, you need
 to first specify the name of the data dictionary, followed by the name
 of the data set.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
@@ -971,10 +983,45 @@ of the data set.</p>
 <span><span class="co">#&gt; FALSE FALSE FALSE </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; NA_check: Not attempted </span></span>
+<span><span class="co">#&gt; ERROR: Required pre-check pkg_field_check failed. </span></span>
+<span><span class="co">#&gt; $NA_check.Info</span></span>
+<span><span class="co">#&gt; $NA_check.Info$Information</span></span>
+<span><span class="co">#&gt;  TYPE   MIN   MAX </span></span>
+<span><span class="co">#&gt; FALSE FALSE FALSE </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; --------------------</span></span>
 <span><span class="co">#&gt; type_check: Failed </span></span>
 <span><span class="co">#&gt; ERROR: TYPE column not found. Consider using the add_missing_fields function to autofill TYPE. </span></span>
 <span><span class="co">#&gt; $type_check.Info</span></span>
 <span><span class="co">#&gt; [1] "ERROR: TYPE column not found."</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; values_check: Not attempted </span></span>
+<span><span class="co">#&gt; ERROR: Required pre-check type_check failed. </span></span>
+<span><span class="co">#&gt; $values_check.Info</span></span>
+<span><span class="co">#&gt; $values_check.Info$Information</span></span>
+<span><span class="co">#&gt; [1] "ERROR: TYPE column not found."</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; integer_check: Not attempted </span></span>
+<span><span class="co">#&gt; ERROR: Required pre-check pkg_field_check failed. </span></span>
+<span><span class="co">#&gt; $integer_check.Info</span></span>
+<span><span class="co">#&gt; $integer_check.Info$Information</span></span>
+<span><span class="co">#&gt;  TYPE   MIN   MAX </span></span>
+<span><span class="co">#&gt; FALSE FALSE FALSE </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; decimal_check: Not attempted </span></span>
+<span><span class="co">#&gt; ERROR: Required pre-check pkg_field_check failed. </span></span>
+<span><span class="co">#&gt; $decimal_check.Info</span></span>
+<span><span class="co">#&gt; $decimal_check.Info$Information</span></span>
+<span><span class="co">#&gt;  TYPE   MIN   MAX </span></span>
+<span><span class="co">#&gt; FALSE FALSE FALSE </span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; --------------------</span></span>
 <span><span class="co">#&gt; description_check: Failed </span></span>
@@ -988,7 +1035,26 @@ of the data set.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> HEIGHT   Height of participant</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> WEIGHT   Height of participant</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; --------------------</span></span></code></pre></div>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; minmax_check: Not attempted </span></span>
+<span><span class="co">#&gt; ERROR: Required pre-check pkg_field_check failed. </span></span>
+<span><span class="co">#&gt; $minmax_check.Info</span></span>
+<span><span class="co">#&gt; $minmax_check.Info$Information</span></span>
+<span><span class="co">#&gt;  TYPE   MIN   MAX </span></span>
+<span><span class="co">#&gt; FALSE FALSE FALSE </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; missing_value_check: Not attempted </span></span>
+<span><span class="co">#&gt; ERROR: Required pre-check pkg_field_check failed. </span></span>
+<span><span class="co">#&gt; $missing_value_check.Info</span></span>
+<span><span class="co">#&gt; $missing_value_check.Info$Information</span></span>
+<span><span class="co">#&gt;  TYPE   MIN   MAX </span></span>
+<span><span class="co">#&gt; FALSE FALSE FALSE </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; 8 of 17 checks passed (3 failed, 6 not attempted).</span></span></code></pre></div>
 <p>In this check, we see that several checks passed (e.g.,
 <code>field_check</code>), some failed (e.g., <code>type_check</code>),
 and some could not be attempted because a pre-check in the function
@@ -1010,7 +1076,7 @@ this package are missing. But never fear - we can simply use the
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">DD.dict_updated</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/add_missing_fields.html">add_missing_fields</a></span><span class="op">(</span><span class="va">DD.dict.D</span>, <span class="va">DS.data.D</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $Message</span></span>
-<span><span class="co">#&gt; [1] "CORRECTED ERROR: not all package-level required fields were present in the data dictionary. The missing fields have now been added! TYPE was inferred from the data, and MIN/MAX have been added as empty fields."</span></span>
+<span><span class="co">#&gt; [1] "CORRECTED ERROR: not all required fields were present in the data dictionary. The missing fields (listed below) have now been added! TYPE was inferred from the data, and any missing MIN, MAX, UNITS, or VALUES fields have been added as empty fields."</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $Missing</span></span>
 <span><span class="co">#&gt; [1] "TYPE" "MIN"  "MAX"</span></span></code></pre></div>
@@ -1033,7 +1099,7 @@ in the updated version of the data dictionary here!</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> row_check           Passed Passed: no blank or duplicate rows detected in da…</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> NA_check            Passed Passed: no NA values detected in data set.        </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> type_check          Passed Passed: all TYPE entries found are accepted by db…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> values_check        Passed Passed: all four VALUES checks look good.         </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> values_check        Passed Passed: all five VALUES checks look good.         </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> integer_check       Passed Passed: all variables listed as TYPE integer appe…</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span> decimal_check       Passed Passed: all variables listed as TYPE decimal appe…</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">13</span> misc_format_check   Passed Passed: no check-specific formatting issues ident…</span></span>
@@ -1056,12 +1122,13 @@ in the updated version of the data dictionary here!</p>
 <span><span class="co">#&gt; --------------------</span></span>
 <span><span class="co">#&gt; missing_value_check: Failed </span></span>
 <span><span class="co">#&gt; ERROR: some variables have non-encoded missing value codes. </span></span>
-<span><span class="co">#&gt; $Information</span></span>
+<span><span class="co">#&gt; $missing_value_check.Info</span></span>
 <span><span class="co">#&gt;     VARNAME VALUE MEANING  PASS</span></span>
 <span><span class="co">#&gt; 16 CUFFSIZE -9999    &lt;NA&gt; FALSE</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; --------------------</span></span></code></pre></div>
-<p>As you can see, now 13 out of 15 checks pass, but the workflow fails
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; 15 of 17 checks passed (2 failed).</span></span></code></pre></div>
+<p>As you can see, now 15 out of 17 checks pass, but the workflow fails
 at <code>description_check</code> and <code>missing_value_check</code>.
 Specifically, in <code>description_check</code> we see that variables
 <code>PREGNANT</code> and <code>REACT</code> were identified as having
@@ -1117,6 +1184,18 @@ now, we will leave this example and move on to the next one!</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Data: HX_DEPRESSION Dict: DEPRESSION_HX  </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; NA_check: Not attempted </span></span>
+<span><span class="co">#&gt; ERROR: Required pre-check name_check failed. </span></span>
+<span><span class="co">#&gt; $NA_check.Info</span></span>
+<span><span class="co">#&gt; $NA_check.Info$Information</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 2</span></span></span>
+<span><span class="co">#&gt;   Data                Dict                 </span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Data: SMOKING_HX    Dict: SMOKING_HISTORY</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Data: HX_DEPRESSION Dict: DEPRESSION_HX  </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; --------------------</span></span>
 <span><span class="co">#&gt; values_check: Failed </span></span>
 <span><span class="co">#&gt; ERROR: at least one VALUES check flagged potentials issues. See Information for more details. </span></span>
 <span><span class="co">#&gt; $values_check.Info</span></span>
@@ -1162,6 +1241,30 @@ now, we will leave this example and move on to the next one!</p>
 <span><span class="co">#&gt; 16                &lt;NA&gt;</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; integer_check: Not attempted </span></span>
+<span><span class="co">#&gt; ERROR: Required pre-check name_check failed. </span></span>
+<span><span class="co">#&gt; $integer_check.Info</span></span>
+<span><span class="co">#&gt; $integer_check.Info$Information</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 2</span></span></span>
+<span><span class="co">#&gt;   Data                Dict                 </span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Data: SMOKING_HX    Dict: SMOKING_HISTORY</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Data: HX_DEPRESSION Dict: DEPRESSION_HX  </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; decimal_check: Not attempted </span></span>
+<span><span class="co">#&gt; ERROR: Required pre-check name_check failed. </span></span>
+<span><span class="co">#&gt; $decimal_check.Info</span></span>
+<span><span class="co">#&gt; $decimal_check.Info$Information</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 2</span></span></span>
+<span><span class="co">#&gt;   Data                Dict                 </span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Data: SMOKING_HX    Dict: SMOKING_HISTORY</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Data: HX_DEPRESSION Dict: DEPRESSION_HX  </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; --------------------</span></span>
 <span><span class="co">#&gt; misc_format_check: Failed </span></span>
 <span><span class="co">#&gt; ERROR: at least one check failed. </span></span>
 <span><span class="co">#&gt; $misc_formatting_check.Info</span></span>
@@ -1184,7 +1287,32 @@ now, we will leave this example and move on to the next one!</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> PREGNANT <span style="color: #BB0000;">NA</span>     </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> REACT    <span style="color: #BB0000;">NA</span>     </span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; --------------------</span></span></code></pre></div>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; minmax_check: Not attempted </span></span>
+<span><span class="co">#&gt; ERROR: Required pre-check name_check failed. </span></span>
+<span><span class="co">#&gt; $minmax_check.Info</span></span>
+<span><span class="co">#&gt; $minmax_check.Info$Information</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 2</span></span></span>
+<span><span class="co">#&gt;   Data                Dict                 </span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Data: SMOKING_HX    Dict: SMOKING_HISTORY</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Data: HX_DEPRESSION Dict: DEPRESSION_HX  </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; missing_value_check: Not attempted </span></span>
+<span><span class="co">#&gt; ERROR: Required pre-check name_check failed. </span></span>
+<span><span class="co">#&gt; $missing_value_check.Info</span></span>
+<span><span class="co">#&gt; $missing_value_check.Info$Information</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 2</span></span></span>
+<span><span class="co">#&gt;   Data                Dict                 </span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Data: SMOKING_HX    Dict: SMOKING_HISTORY</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Data: HX_DEPRESSION Dict: DEPRESSION_HX  </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; 8 of 17 checks passed (4 failed, 5 not attempted).</span></span></code></pre></div>
 <p>In example 2, we see that the first three checks
 (<code>field_check</code>, <code>pkg_field_check</code>, and
 <code>dimension_check</code>) and several others further down the
@@ -1368,12 +1496,13 @@ updated data set!</p>
 <span><span class="co">#&gt; --------------------</span></span>
 <span><span class="co">#&gt; missing_value_check: Failed </span></span>
 <span><span class="co">#&gt; ERROR: some variables have non-encoded missing value codes. </span></span>
-<span><span class="co">#&gt; $Information</span></span>
+<span><span class="co">#&gt; $missing_value_check.Info</span></span>
 <span><span class="co">#&gt;     VARNAME VALUE MEANING  PASS</span></span>
 <span><span class="co">#&gt; 14   RESIST -9999    &lt;NA&gt; FALSE</span></span>
 <span><span class="co">#&gt; 16 CUFFSIZE -9999    &lt;NA&gt; FALSE</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; --------------------</span></span></code></pre></div>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; 10 of 17 checks passed (7 failed).</span></span></code></pre></div>
 <p>We now see that <code>name_check</code> now passes, along with
 several other functions in the workflow, but we have failed on
 <code>values_check</code> and several others.</p>
@@ -1406,7 +1535,7 @@ we would correct this issue and return again to
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> row_check           Passed Passed: no blank or duplicate rows detected in da…</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> NA_check            Passed Passed: no NA values detected in data set.        </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> type_check          Passed Passed: all TYPE entries found are accepted by db…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> values_check        Passed Passed: all four VALUES checks look good.         </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> values_check        Passed Passed: all five VALUES checks look good.         </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> integer_check       Passed Passed: all variables listed as TYPE integer appe…</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span> decimal_check       Passed Passed: all variables listed as TYPE decimal appe…</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">13</span> misc_format_check   Passed Passed: no check-specific formatting issues ident…</span></span>
@@ -1415,8 +1544,8 @@ we would correct this issue and return again to
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">16</span> ascii_check         Passed Passed: no non-ASCII characters detected in data …</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">17</span> missing_value_check Passed Passed: all missing value codes have a correspond…</span></span>
 <span><span class="co">#&gt; [1] "All 17 checks passed."</span></span></code></pre></div>
-<p>In the above chunk, <code>check_report</code> determines that all 15
-checks were passed! But ALERT — this is misleading a we forgot to
+<p>In the above chunk, <code>check_report</code> determines that all 17
+checks were passed! But ALERT — this is misleading as we forgot to
 include an important parameter!!!!! Rerunning the check with our missing
 value codes defined, we now see an issue at
 <code>missing_value_check</code>, which underscores the importance of
@@ -1435,7 +1564,7 @@ specifying missing value codes.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> row_check           Passed Passed: no blank or duplicate rows detected in da…</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> NA_check            Passed Passed: no NA values detected in data set.        </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> type_check          Passed Passed: all TYPE entries found are accepted by db…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> values_check        Passed Passed: all four VALUES checks look good.         </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> values_check        Passed Passed: all five VALUES checks look good.         </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> integer_check       Passed Passed: all variables listed as TYPE integer appe…</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span> decimal_check       Passed Passed: all variables listed as TYPE decimal appe…</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">13</span> misc_format_check   Passed Passed: no check-specific formatting issues ident…</span></span>
@@ -1446,11 +1575,12 @@ specifying missing value codes.</p>
 <span><span class="co">#&gt; --------------------</span></span>
 <span><span class="co">#&gt; missing_value_check: Failed </span></span>
 <span><span class="co">#&gt; ERROR: some variables have non-encoded missing value codes. </span></span>
-<span><span class="co">#&gt; $Information</span></span>
+<span><span class="co">#&gt; $missing_value_check.Info</span></span>
 <span><span class="co">#&gt;     VARNAME VALUE MEANING  PASS</span></span>
 <span><span class="co">#&gt; 13 CUFFSIZE -9999    &lt;NA&gt; FALSE</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; --------------------</span></span></code></pre></div>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; 16 of 17 checks passed (1 failed).</span></span></code></pre></div>
 <p>If you are not immediately sure what your missing value codes are,
 you can use our <code>value_meaning_table</code> utility/awareness
 function.</p>
@@ -1585,7 +1715,7 @@ example.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> row_check           Passed Passed: no blank or duplicate rows detected in da…</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> NA_check            Passed Passed: no NA values detected in data set.        </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> type_check          Passed Passed: all TYPE entries found are accepted by db…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> values_check        Passed Passed: all four VALUES checks look good.         </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> values_check        Passed Passed: all five VALUES checks look good.         </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> integer_check       Failed ERROR: some variables listed as TYPE integer do n…</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span> decimal_check       Passed Passed: all variables listed as TYPE decimal appe…</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">13</span> misc_format_check   Passed Passed: no check-specific formatting issues ident…</span></span>
@@ -1599,7 +1729,8 @@ example.</p>
 <span><span class="co">#&gt; $integer_check.Info</span></span>
 <span><span class="co">#&gt; [1] "SUP_SKF"</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; --------------------</span></span></code></pre></div>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; 16 of 17 checks passed (1 failed).</span></span></code></pre></div>
 <p>Note that in this example, we see an error at
 <code>integer_check</code>. Let’s investigate this further.</p>
 <p>Specifically, we can use the awareness function to grep (i.e.,
@@ -1705,6 +1836,26 @@ measurement/recording error.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> Data: PHYSICAL_ACTIVITY    Dict: BP_DIASTOLIC        </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; NA_check: Not attempted </span></span>
+<span><span class="co">#&gt; ERROR: Required pre-check name_check failed. </span></span>
+<span><span class="co">#&gt; $NA_check.Info</span></span>
+<span><span class="co">#&gt; $NA_check.Info$Information</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 10 × 2</span></span></span>
+<span><span class="co">#&gt;    Data                       Dict                      </span></span>
+<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                     </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> Data: ABD_CIRC             Dict: HIP_CIRC            </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> Data: HIP_CIRC             Dict: ABD_SKF             </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> Data: ABD_SKF              Dict: SUP_SKF             </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> Data: SUP_SKF              Dict: ABD_CIRC            </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> Data: BP_DIASTOLIC         Dict: HTN                 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> Data: HTN                  Dict: SMOKING_HX          </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> Data: SMOKING_HX           Dict: LENGTH_SMOKING_YEARS</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> Data: LENGTH_SMOKING_YEARS Dict: HEART_RATE          </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> Data: HEART_RATE           Dict: PHYSICAL_ACTIVITY   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> Data: PHYSICAL_ACTIVITY    Dict: BP_DIASTOLIC        </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; --------------------</span></span>
 <span><span class="co">#&gt; values_check: Failed </span></span>
 <span><span class="co">#&gt; ERROR: at least one VALUES check flagged potentials issues. See Information for more details. </span></span>
 <span><span class="co">#&gt; $values_check.Info</span></span>
@@ -1750,6 +1901,46 @@ measurement/recording error.</p>
 <span><span class="co">#&gt; 16                &lt;NA&gt;</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; integer_check: Not attempted </span></span>
+<span><span class="co">#&gt; ERROR: Required pre-check name_check failed. </span></span>
+<span><span class="co">#&gt; $integer_check.Info</span></span>
+<span><span class="co">#&gt; $integer_check.Info$Information</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 10 × 2</span></span></span>
+<span><span class="co">#&gt;    Data                       Dict                      </span></span>
+<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                     </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> Data: ABD_CIRC             Dict: HIP_CIRC            </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> Data: HIP_CIRC             Dict: ABD_SKF             </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> Data: ABD_SKF              Dict: SUP_SKF             </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> Data: SUP_SKF              Dict: ABD_CIRC            </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> Data: BP_DIASTOLIC         Dict: HTN                 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> Data: HTN                  Dict: SMOKING_HX          </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> Data: SMOKING_HX           Dict: LENGTH_SMOKING_YEARS</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> Data: LENGTH_SMOKING_YEARS Dict: HEART_RATE          </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> Data: HEART_RATE           Dict: PHYSICAL_ACTIVITY   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> Data: PHYSICAL_ACTIVITY    Dict: BP_DIASTOLIC        </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; decimal_check: Not attempted </span></span>
+<span><span class="co">#&gt; ERROR: Required pre-check name_check failed. </span></span>
+<span><span class="co">#&gt; $decimal_check.Info</span></span>
+<span><span class="co">#&gt; $decimal_check.Info$Information</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 10 × 2</span></span></span>
+<span><span class="co">#&gt;    Data                       Dict                      </span></span>
+<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                     </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> Data: ABD_CIRC             Dict: HIP_CIRC            </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> Data: HIP_CIRC             Dict: ABD_SKF             </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> Data: ABD_SKF              Dict: SUP_SKF             </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> Data: SUP_SKF              Dict: ABD_CIRC            </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> Data: BP_DIASTOLIC         Dict: HTN                 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> Data: HTN                  Dict: SMOKING_HX          </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> Data: SMOKING_HX           Dict: LENGTH_SMOKING_YEARS</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> Data: LENGTH_SMOKING_YEARS Dict: HEART_RATE          </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> Data: HEART_RATE           Dict: PHYSICAL_ACTIVITY   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> Data: PHYSICAL_ACTIVITY    Dict: BP_DIASTOLIC        </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; --------------------</span></span>
 <span><span class="co">#&gt; misc_format_check: Failed </span></span>
 <span><span class="co">#&gt; ERROR: at least one check failed. </span></span>
 <span><span class="co">#&gt; $misc_formatting_check.Info</span></span>
@@ -1772,14 +1963,55 @@ measurement/recording error.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> PREGNANT <span style="color: #BB0000;">NA</span>     </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> REACT    <span style="color: #BB0000;">NA</span>     </span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; --------------------</span></span></code></pre></div>
-<p>In this example, dbGaPCheckup informs us several issues — let’s focus
-first on the <code>name_check</code> results. While the variable names
-match between the data dictionary and the data (in contrast to Example
-2), they are in the wrong order. Instead of fixing this issue manually
-outside of R, we can simply call the <code>reoder_dictionary</code>
-function as a “quick fix” and run the <code>name_report</code> function
-to confirm our update works!</p>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; minmax_check: Not attempted </span></span>
+<span><span class="co">#&gt; ERROR: Required pre-check name_check failed. </span></span>
+<span><span class="co">#&gt; $minmax_check.Info</span></span>
+<span><span class="co">#&gt; $minmax_check.Info$Information</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 10 × 2</span></span></span>
+<span><span class="co">#&gt;    Data                       Dict                      </span></span>
+<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                     </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> Data: ABD_CIRC             Dict: HIP_CIRC            </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> Data: HIP_CIRC             Dict: ABD_SKF             </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> Data: ABD_SKF              Dict: SUP_SKF             </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> Data: SUP_SKF              Dict: ABD_CIRC            </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> Data: BP_DIASTOLIC         Dict: HTN                 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> Data: HTN                  Dict: SMOKING_HX          </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> Data: SMOKING_HX           Dict: LENGTH_SMOKING_YEARS</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> Data: LENGTH_SMOKING_YEARS Dict: HEART_RATE          </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> Data: HEART_RATE           Dict: PHYSICAL_ACTIVITY   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> Data: PHYSICAL_ACTIVITY    Dict: BP_DIASTOLIC        </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; missing_value_check: Not attempted </span></span>
+<span><span class="co">#&gt; ERROR: Required pre-check name_check failed. </span></span>
+<span><span class="co">#&gt; $missing_value_check.Info</span></span>
+<span><span class="co">#&gt; $missing_value_check.Info$Information</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 10 × 2</span></span></span>
+<span><span class="co">#&gt;    Data                       Dict                      </span></span>
+<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                     </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> Data: ABD_CIRC             Dict: HIP_CIRC            </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> Data: HIP_CIRC             Dict: ABD_SKF             </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> Data: ABD_SKF              Dict: SUP_SKF             </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> Data: SUP_SKF              Dict: ABD_CIRC            </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> Data: BP_DIASTOLIC         Dict: HTN                 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> Data: HTN                  Dict: SMOKING_HX          </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> Data: SMOKING_HX           Dict: LENGTH_SMOKING_YEARS</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> Data: LENGTH_SMOKING_YEARS Dict: HEART_RATE          </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> Data: HEART_RATE           Dict: PHYSICAL_ACTIVITY   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> Data: PHYSICAL_ACTIVITY    Dict: BP_DIASTOLIC        </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; 8 of 17 checks passed (4 failed, 5 not attempted).</span></span></code></pre></div>
+<p>In this example, dbGaPCheckup informs us of several issues — let’s
+focus first on the <code>name_check</code> results. While the variable
+names match between the data dictionary and the data (in contrast to
+Example 2), they are in the wrong order. Instead of fixing this issue
+manually outside of R, we can simply call the
+<code>reorder_dictionary</code> function as a “quick fix” and run the
+<code>name_check</code> function to confirm our update works!</p>
 <div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">DD.dict_updated</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/reorder_dictionary.html">reorder_dictionary</a></span><span class="op">(</span><span class="va">DD.dict.N</span>, <span class="va">DS.data.N</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $Message</span></span>
@@ -1966,7 +2198,7 @@ data dictionary as attributes to the data.</p>
 <span><span class="co">#&gt; missing value </span></span>
 <span><span class="co">#&gt;         -9999</span></span></code></pre></div>
 <p>Note that the label_data() function applies
-labelled::set_variable_labels() — it designed for cases where (1) you
+labelled::set_variable_labels() — it is designed for cases where (1) you
 are working in R with packages that support variable labels (e.g.,
 haven, labelled — see below) or (2) you plan to export your data to
 environments like SPSS or SAS that can read and display variable labels.
@@ -2047,9 +2279,9 @@ data set.</p>
 <span><span class="co">#&gt; SOCIAL_SUPPORT             0                   0</span></span>
 <span><span class="co">#&gt; PERCEIVED_CONFLICT         0                   0</span></span>
 <span><span class="co">#&gt; PERCEIVED_HEALTH           0                   0</span></span></code></pre>
-<p>Above we that there are 0 variables in our example data set that have
-a percent missingness &gt;95%. Navigating through the output, we also
-see a complete summary of missingness in our data set, with
+<p>Above we see that there are 0 variables in our example data set that
+have a percent missingness &gt;95%. Navigating through the output, we
+also see a complete summary of missingness in our data set, with
 <code>SAMPLE_ID</code> having the highest % missingness at 16%. Finally
 we see a histogram plotting missingness across our data set.</p>
 </div>
@@ -2302,9 +2534,8 @@ code is not detected in the data itself.</p>
 not -9999, is being used for <code>LENGTH_SMOKING_YEARS</code>, and
 <code>HEART_RATE</code> is a complete variable with no missing data.
 -9999 could be removed as a <code>VALUES</code> entry for those
-variables and -4444 should added as a
-<code>non.NA.missing.value.code</code> for this function and example
-data set.</p>
+variables and -4444 should added as a <code>non.NA.missing.codes</code>
+for this function and example data set.</p>
 </div>
 <div class="section level5" number="6.1.2.3">
 <h5 id="check-c-if-the-user-defines-a-missing-value-code-that-is-not-defined-in-a-values-entry-in-set-m-and-not-in-set-v-">
@@ -2574,7 +2805,8 @@ awareness reports were inspired by an elegant 2016 homework answer
 submitted by Tanbin Rahman in our HUGEN 2070 course ‘Bioinformatics for
 Human Genetics’. We would also like to thank Nick Moshgat for testing
 and providing feedback on our package during development.</p>
-<p>ChatGPT 4o was used to support changes in v1.2.0.</p>
+<p>ChatGPT 4o and Claude (Anthropic) were used to support changes in
+v1.2.0; all changes were reviewed and tested by the authors.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
@@ -2587,7 +2819,7 @@ and providing feedback on our package during development.</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.1.1.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer>

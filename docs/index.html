@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>dbGaP Checkup • dbGaPCheckup</title>
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link href="deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.4.2/css/all.min.css" rel="stylesheet">
-<link href="deps/font-awesome-6.4.2/css/v4-shims.min.css" rel="stylesheet">
+<link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="dbGaP Checkup">
 <meta name="description" content="Contains functions that check for formatting of the Subject Phenotype data set and data dictionary as specified by the National Center for Biotechnology Information (NCBI) Database of Genotypes and Phenotypes (dbGaP) &lt;https://www.ncbi.nlm.nih.gov/gap/docs/submissionguide/&gt;.">
 <meta property="og:description" content="Contains functions that check for formatting of the Subject Phenotype data set and data dictionary as specified by the National Center for Biotechnology Information (NCBI) Database of Genotypes and Phenotypes (dbGaP) &lt;https://www.ncbi.nlm.nih.gov/gap/docs/submissionguide/&gt;.">
@@ -65,181 +65,181 @@
 <!-- badges: end -->
 <p><em>I want to make the data sing, but it is torturing me instead. Will the real data please stand up?</em></p>
 <p>The goal of <code>dbGaPCheckup</code> is to make your National Library of Medicine database of Genotypes and Phenotypes (<a href="https://www.ncbi.nlm.nih.gov/gap/" class="external-link">dbGaP</a>) data set submission a tiny bit easier. Specifically, our package implements several check, awareness, utility, and reporting functions designed to help you ensure that your Subject Phenotype data set and data dictionary meet a variety of dbGaP specific <a href="https://www.ncbi.nlm.nih.gov/gap/docs/submissionguide/" class="external-link">formatting requirements</a>. A list of the functions available can be found below.</p>
-<p>The software announcement for our package has been published in BMC Bioinformatics and is available at <a href="https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-023-05200-8" class="external-link uri">https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-023-05200-8</a>.</p>
+<p>The software announcement for our package has been published in BMC Bioinformatics and is available at <a href="https://link.springer.com/article/10.1186/s12859-023-05200-8" class="external-link uri">https://link.springer.com/article/10.1186/s12859-023-05200-8</a>.</p>
 <p>Heinsberg, L.W., Weeks, D.E. dbGaPCheckup: pre-submission checks of dbGaP-formatted subject phenotype files. BMC Bioinformatics 24, 77 (2023). <a href="https://doi.org/10.1186/s12859-023-05200-8" class="external-link uri">https://doi.org/10.1186/s12859-023-05200-8</a></p>
 <table class="table">
 <colgroup>
-<col width="5%">
-<col width="4%">
-<col width="90%">
+<col width="33%">
+<col width="33%">
+<col width="33%">
 </colgroup>
-<thead><tr class="header">
+<thead><tr>
 <th align="left">Function_Name</th>
 <th align="left">Function_Type</th>
 <th align="left">Function_Description</th>
 </tr></thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">field_check</td>
 <td align="left">check</td>
 <td align="left">Checks for dbGaP required fields: variable name (VARNAME), variable description (VARDESC), units (UNITS), and variable value and meaning (VALUES).</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">pkg_field_check</td>
 <td align="left">check</td>
 <td align="left">Checks for package-level required fields: variable type (TYPE), minimum value (MIN), and maximum value (MAX).</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">dimension_check</td>
 <td align="left">check</td>
 <td align="left">Checks that the number of variables match between the data set and data dictionary.</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">name_check</td>
 <td align="left">check</td>
 <td align="left">Checks that variable names match between the data set and data dictionary.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">id_check</td>
 <td align="left">check</td>
 <td align="left">Checks that the first column of the data set is the primary ID for each participant labeled as SUBJECT_ID, that values contain no illegal characters or padded zeros, and that each participant has an ID.</td>
 </tr>
-<tr class="even">
-<td align="left">duplicate_id_check</td>
+<tr>
+<td align="left">duplicated_id_check</td>
 <td align="left">check</td>
 <td align="left">Checks for duplicated SUBJECT_ID values are present in the dataset (while expected/allowable in longitudinal data, it may indicate an error in cross-sectional submissions)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">row_check</td>
 <td align="left">check</td>
 <td align="left">Checks for empty or duplicate rows in the data set and data dictionary.</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">NA_check</td>
 <td align="left">check</td>
 <td align="left">Checks for NA values in the data set and, if NA values are present, also checks for an encoded NA value=meaning description.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">type_check</td>
 <td align="left">check</td>
 <td align="left">If a TYPE field exists, this function checks for any TYPE entries that aren’t allowable per dbGaP instructions.</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">values_check</td>
 <td align="left">check</td>
 <td align="left">Checks for potential errors in the VALUES columns by ensuring (1) required format of <code>VALUE=MEANING</code> (e.g., 0=Yes or 1=No) AND ensuring there is only one equals sign per cell; (2) no leading/trailing spaces near the equals sign; (3) all variables of TYPE encoded have VALUES entries; (4) all variables with VALUES entries are listed as TYPE encoded; and (5) there are no duplicated MEANINGs (e.g., 1=Yes; 2=Yes) within the same variable</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">integer_check</td>
 <td align="left">check</td>
 <td align="left">Checks for variables that appear to be incorrectly listed as TYPE integer.</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">decimal_check</td>
 <td align="left">check</td>
 <td align="left">Checks for variables that appear to be incorrectly listed as TYPE decimal.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">misc_format_check</td>
 <td align="left">check</td>
 <td align="left">Checks miscellaneous dbGaP formatting requirements to ensure (1) no empty variable names; (2) no duplicate variable names; (3) variable names do not contain “dbgap”; (4) there are no duplicate column names in the dictionary; and (5) column names falling after <code>VALUES</code> column are unnamed.</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">description_check</td>
 <td align="left">check</td>
 <td align="left">Checks for unique and non-missing descriptions (VARDESC) for every variable in the data dictionary.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">minmax_check</td>
 <td align="left">check</td>
 <td align="left">Checks for variables that have values exceeding the listed MIN or MAX.</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">ascii_check</td>
 <td align="left">check</td>
 <td align="left">Scans for non-ASCII characters (e.g., with accents) and newline and carriage return characters (e.g., line breaks)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">missing_value_check</td>
 <td align="left">check</td>
 <td align="left">Checks for variables that have non-encoded missing value codes.</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">complete_check</td>
 <td align="left">bulk check</td>
-<td align="left">Runs the entire workflow (field_check, pkg_field_check, dimension_check, name_check, id_check, row_check, NA_check, type_check, values_check, integer_check, decimal_check, misc_format_check, description_check, minmax_check, and missing_value_check).</td>
+<td align="left">Runs the entire workflow (field_check, pkg_field_check, dimension_check, name_check, id_check, duplicated_id_check, row_check, NA_check, type_check, values_check, integer_check, decimal_check, misc_format_check, description_check, minmax_check, ascii_check, and missing_value_check).</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">add_missing_fields</td>
 <td align="left">utility</td>
-<td align="left">Adds additional fields required by this package including variable type (‘TYPE’), minimum value (‘MIN’), and maximum value (‘MAX’).</td>
+<td align="left">Adds the fields this package needs but that may be missing from a data dictionary: variable type (‘TYPE’), minimum value (‘MIN’), and maximum value (‘MAX’), as well as units (‘UNITS’) and encoded values (‘VALUES’), which dbGaP allows to be omitted when they do not apply.</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">name_correct</td>
 <td align="left">utility</td>
 <td align="left">Updates the data set so variable names match those listed in the data dictionary.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">reorder_dictionary</td>
 <td align="left">utility</td>
 <td align="left">Reorders the data dictionary to match the data set.</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">reorder_data</td>
 <td align="left">utility</td>
 <td align="left">Reorders the data set to match the data dictionary.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">id_first_data</td>
 <td align="left">utility</td>
 <td align="left">Reorders the data set so that SUBJECT_ID comes first.</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">id_first_dict</td>
 <td align="left">utility</td>
 <td align="left">Reorders the data dictionary so that SUBJECT_ID comes first.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">ascii_cleaner</td>
 <td align="left">utility</td>
 <td align="left">Scans a data frame for common problematic characters and returns a cleaned version by: converting smart quotes (e.g., curved) to ASCII quotes (e.g., ” and ’); replacing accented characters with ASCII equivalents (e.g., e, n); removing newline and carriage return characters (that create line breaks)</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">label_data</td>
 <td align="left">utility, awareness</td>
 <td align="left">Adds non-missing information from the data dictionary as attributes to the data.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">value_meaning_table</td>
 <td align="left">utility, awareness</td>
 <td align="left">Generates a value-meaning table by parsing the VALUES fields.</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">missingness_summary</td>
 <td align="left">awareness</td>
 <td align="left">Summarizes the amount of missingness in the data set.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">value_missing_table</td>
 <td align="left">awareness</td>
 <td align="left">Checks for consistent usage of encoded values and missing value codes between the data dictionary and the data set.</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">dictionary_search</td>
 <td align="left">awareness</td>
 <td align="left">Facilitates searches of the data dictionary.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">check_report</td>
 <td align="left">bulk check, reporting</td>
 <td align="left">Generates a user-readable report of the checks run by the complete_check function.</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">create_report</td>
 <td align="left">reporting, awareness</td>
 <td align="left">Generates a textual and graphical report of the selected variables in HTML format.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">create_awareness_report</td>
 <td align="left">reporting, awareness</td>
 <td align="left">Generates an awareness report, calling missingness_summary and value_missing_table functions.</td>
@@ -261,13 +261,13 @@
 <p>You can install the development version of dbGaPCheckup from <a href="https://github.com/" class="external-link">GitHub</a> using:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("devtools")</span></span>
-<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"lwheinsberg/dbGaPCheckup"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/install-deprecated.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"lwheinsberg/dbGaPCheckup"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level1">
 <h1 id="id_4-example">4 Example<a class="anchor" aria-label="anchor" href="#id_4-example"></a>
 </h1>
 <p>An introductory example is provided below. For more details see <a href="https://lwheinsberg.github.io/dbGaPCheckup/" class="uri">https://lwheinsberg.github.io/dbGaPCheckup/</a> or the <code>dbGaPCheckup_vignette</code> (expanded instructions) or <code>dbGaPCheckup</code> (Quick Start) vignette documents.</p>
-<p>A special note: As you will see below, this package requires several fields beyond those required by the dbGaP <a href="https://www.ncbi.nlm.nih.gov/gap/docs/submissionguide/" class="external-link">formatting requirements</a>. Specifically, while dbGaP requires that only the <code>VARNAME</code>, <code>VARDESC</code>, <code>UNITS</code>, and <code>VALUES</code> columns be present in the data dictionary, this package requires that <code>MIN</code>, <code>MAX</code>, and <code>TYPE</code> fields are also included. If your data dictionary does not include these fields already, you can use the <code>add_missing_fields</code> function to auto fill them (see below).</p>
+<p>A special note: As you will see below, this package requires several fields beyond those required by the dbGaP <a href="https://www.ncbi.nlm.nih.gov/gap/docs/submissionguide/" class="external-link">formatting requirements</a>. Specifically, while dbGaP requires that the <code>VARNAME</code> and <code>VARDESC</code> columns be present in the data dictionary (and <code>UNITS</code> and <code>VALUES</code> only if they apply), this package requires that <code>MIN</code>, <code>MAX</code>, and <code>TYPE</code> fields are also included. If your data dictionary does not include these fields already, you can use the <code>add_missing_fields</code> function to auto fill them (see below).</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://lwheinsberg.github.io/dbGaPCheckup/">dbGaPCheckup</a></span><span class="op">)</span></span></code></pre></div>
 <p>Read in your Subject Phenotype data into <code>DS.data</code>.</p>
@@ -318,10 +318,45 @@
 <span><span class="co">#&gt; FALSE FALSE FALSE </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; NA_check: Not attempted </span></span>
+<span><span class="co">#&gt; ERROR: Required pre-check pkg_field_check failed. </span></span>
+<span><span class="co">#&gt; $NA_check.Info</span></span>
+<span><span class="co">#&gt; $NA_check.Info$Information</span></span>
+<span><span class="co">#&gt;  TYPE   MIN   MAX </span></span>
+<span><span class="co">#&gt; FALSE FALSE FALSE </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; --------------------</span></span>
 <span><span class="co">#&gt; type_check: Failed </span></span>
 <span><span class="co">#&gt; ERROR: TYPE column not found. Consider using the add_missing_fields function to autofill TYPE. </span></span>
 <span><span class="co">#&gt; $type_check.Info</span></span>
 <span><span class="co">#&gt; [1] "ERROR: TYPE column not found."</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; values_check: Not attempted </span></span>
+<span><span class="co">#&gt; ERROR: Required pre-check type_check failed. </span></span>
+<span><span class="co">#&gt; $values_check.Info</span></span>
+<span><span class="co">#&gt; $values_check.Info$Information</span></span>
+<span><span class="co">#&gt; [1] "ERROR: TYPE column not found."</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; integer_check: Not attempted </span></span>
+<span><span class="co">#&gt; ERROR: Required pre-check pkg_field_check failed. </span></span>
+<span><span class="co">#&gt; $integer_check.Info</span></span>
+<span><span class="co">#&gt; $integer_check.Info$Information</span></span>
+<span><span class="co">#&gt;  TYPE   MIN   MAX </span></span>
+<span><span class="co">#&gt; FALSE FALSE FALSE </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; decimal_check: Not attempted </span></span>
+<span><span class="co">#&gt; ERROR: Required pre-check pkg_field_check failed. </span></span>
+<span><span class="co">#&gt; $decimal_check.Info</span></span>
+<span><span class="co">#&gt; $decimal_check.Info$Information</span></span>
+<span><span class="co">#&gt;  TYPE   MIN   MAX </span></span>
+<span><span class="co">#&gt; FALSE FALSE FALSE </span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; --------------------</span></span>
 <span><span class="co">#&gt; description_check: Failed </span></span>
@@ -335,12 +370,31 @@
 <span><span class="co">#&gt; 3 HEIGHT   Height of participant</span></span>
 <span><span class="co">#&gt; 4 WEIGHT   Height of participant</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; --------------------</span></span></code></pre></div>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; minmax_check: Not attempted </span></span>
+<span><span class="co">#&gt; ERROR: Required pre-check pkg_field_check failed. </span></span>
+<span><span class="co">#&gt; $minmax_check.Info</span></span>
+<span><span class="co">#&gt; $minmax_check.Info$Information</span></span>
+<span><span class="co">#&gt;  TYPE   MIN   MAX </span></span>
+<span><span class="co">#&gt; FALSE FALSE FALSE </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; missing_value_check: Not attempted </span></span>
+<span><span class="co">#&gt; ERROR: Required pre-check pkg_field_check failed. </span></span>
+<span><span class="co">#&gt; $missing_value_check.Info</span></span>
+<span><span class="co">#&gt; $missing_value_check.Info$Information</span></span>
+<span><span class="co">#&gt;  TYPE   MIN   MAX </span></span>
+<span><span class="co">#&gt; FALSE FALSE FALSE </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; 8 of 17 checks passed (3 failed, 6 not attempted).</span></span></code></pre></div>
 <p>As described in more detail in the <code>dbGaPCheckup_vignette</code> vignette, some checks contain embedded “pre-checks” that must be passed before the check can be run. For example, as mentioned above, this package requires <code>MIN</code>, <code>MAX</code>, and <code>TYPE</code> fields in the data dictionary. We can see above that several of the checks (e.g., <code>NA_check</code>, <code>integer_check</code>, <code>decimal_check</code>) were not run because these additional required fields were missing. Never fear though! We have created a function to auto fill these fields that can be used to get further along in the checks!</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">DD.dict.updated</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/add_missing_fields.html">add_missing_fields</a></span><span class="op">(</span><span class="va">DD.dict</span>, <span class="va">DS.data</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $Message</span></span>
-<span><span class="co">#&gt; [1] "CORRECTED ERROR: not all package-level required fields were present in the data dictionary. The missing fields have now been added! TYPE was inferred from the data, and MIN/MAX have been added as empty fields."</span></span>
+<span><span class="co">#&gt; [1] "CORRECTED ERROR: not all required fields were present in the data dictionary. The missing fields (listed below) have now been added! TYPE was inferred from the data, and any missing MIN, MAX, UNITS, or VALUES fields have been added as empty fields."</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $Missing</span></span>
 <span><span class="co">#&gt; [1] "TYPE" "MIN"  "MAX"</span></span></code></pre></div>
@@ -359,7 +413,7 @@
 <span><span class="co">#&gt;  7 row_check           Passed Passed: no blank or duplicate rows detected in da…</span></span>
 <span><span class="co">#&gt;  8 NA_check            Passed Passed: no NA values detected in data set.        </span></span>
 <span><span class="co">#&gt;  9 type_check          Passed Passed: all TYPE entries found are accepted by db…</span></span>
-<span><span class="co">#&gt; 10 values_check        Passed Passed: all four VALUES checks look good.         </span></span>
+<span><span class="co">#&gt; 10 values_check        Passed Passed: all five VALUES checks look good.         </span></span>
 <span><span class="co">#&gt; 11 integer_check       Passed Passed: all variables listed as TYPE integer appe…</span></span>
 <span><span class="co">#&gt; 12 decimal_check       Passed Passed: all variables listed as TYPE decimal appe…</span></span>
 <span><span class="co">#&gt; 13 misc_format_check   Passed Passed: no check-specific formatting issues ident…</span></span>
@@ -382,12 +436,13 @@
 <span><span class="co">#&gt; --------------------</span></span>
 <span><span class="co">#&gt; missing_value_check: Failed </span></span>
 <span><span class="co">#&gt; ERROR: some variables have non-encoded missing value codes. </span></span>
-<span><span class="co">#&gt; $Information</span></span>
+<span><span class="co">#&gt; $missing_value_check.Info</span></span>
 <span><span class="co">#&gt;     VARNAME VALUE MEANING  PASS</span></span>
 <span><span class="co">#&gt; 16 CUFFSIZE -9999    &lt;NA&gt; FALSE</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; --------------------</span></span></code></pre></div>
-<p>Now we see that 13 out of 15 checks pass, but the workflow fails at <code>description_check</code> and <code>missing_value_check</code>. Specifically, in <code>description_check</code> we see that variables <code>PREGNANT</code> and <code>REACT</code> were identified as having missing variable descriptions (<code>VARDESC</code>), and variables <code>HEIGHT</code> and <code>WEIGHT</code> incorrectly have identical descriptions. In <code>missing_value_check</code>, we see that the variable <code>CUFFSIZE</code> contains a <code>-9999</code> encoded value that is not specified in a <code>VALUES</code> column. While we have included functions that support “simple fixes”, the issues identified here would need to be corrected manually in your data dictionary before moving on.</p>
+<span><span class="co">#&gt; --------------------</span></span>
+<span><span class="co">#&gt; 15 of 17 checks passed (2 failed).</span></span></code></pre></div>
+<p>Now we see that 15 out of 17 checks pass, but the workflow fails at <code>description_check</code> and <code>missing_value_check</code>. Specifically, in <code>description_check</code> we see that variables <code>PREGNANT</code> and <code>REACT</code> were identified as having missing variable descriptions (<code>VARDESC</code>), and variables <code>HEIGHT</code> and <code>WEIGHT</code> incorrectly have identical descriptions. In <code>missing_value_check</code>, we see that the variable <code>CUFFSIZE</code> contains a <code>-9999</code> encoded value that is not specified in a <code>VALUES</code> column. While we have included functions that support “simple fixes”, the issues identified here would need to be corrected manually in your data dictionary before moving on.</p>
 <p>Note that our package also includes some helpful reporting functions (<code>create_report</code> and <code>create_awareness_report</code>) that can help you more fully interrogate your data and catch potential errors prior to dbGaP data submission.</p>
 <p>Finally, after your data dictionary is fully consistent with your data, you can use the <code>label_data</code> function to convert your data to labelled data, essentially embedding the data dictionary into the data.</p>
 <p>For more information about these reporting functions, and all of the checks available in our package, see the Quick Start (<code>dbGaPCheckup</code>) or expanded (<code>dbGaPCheckup_vignette</code>) vignettes for more information!</p>
@@ -404,7 +459,7 @@ Daniel E. Weeks, PhD: <a href="mailto:weeks@pitt.edu" class="email">weeks@pitt.e
 <h1 id="id_6-acknowledgments">6 Acknowledgments<a class="anchor" aria-label="anchor" href="#id_6-acknowledgments"></a>
 </h1>
 <p>This package was developed with partial support from the National Institutes of Health under award numbers R01HL093093, R01HL133040, K99HD107030, and R00HD107030. The eval_function and dat_function functions—central to the awareness reports—were inspired by an elegant 2016 homework submission by Tanbin Rahman in the HUGEN 2070 course Bioinformatics for Human Genetics. We are grateful to Nick Moshgat for testing and providing valuable feedback during package development.</p>
-<p>We also thank @pbuendia for thorough testing and for suggesting several excellent improvements. Updates in version 1.2.0 were supported in part by ChatGPT-4o.</p>
+<p>We also thank @pbuendia for thorough testing and for suggesting several excellent improvements. Updates in version 1.2.0 were supported in part by ChatGPT-4o and Claude (Anthropic); all changes were reviewed and tested by the authors.</p>
 </div>
 
   </main><aside class="col-md-3"><div class="links">
@@ -433,8 +488,8 @@ Daniel E. Weeks, PhD: <a href="mailto:weeks@pitt.edu" class="email">weeks@pitt.e
 <div class="developers">
 <h2 data-toc-skip>Developers</h2>
 <ul class="list-unstyled">
-<li>Lacey W. Heinsberg <br><small class="roles"> Author, maintainer </small>  </li>
-<li>Daniel E. Weeks <br><small class="roles"> Author </small>  </li>
+<li>Lacey W. Heinsberg <br><small class="roles"> Author, maintainer </small>   </li>
+<li>Daniel E. Weeks <br><small class="roles"> Author </small>   </li>
 <li><a href="authors.html">More about authors...</a></li>
 </ul>
 </div>
@@ -450,7 +505,7 @@ Daniel E. Weeks, PhD: <a href="mailto:weeks@pitt.edu" class="email">weeks@pitt.e
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.1.1.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer>
