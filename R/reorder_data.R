@@ -14,7 +14,12 @@ reorder_data <- function(DD.dict, DS.data) {
   
     # If the variable names match between the data dictionary and the data
     # then set the check to TRUE
-    CHECK.name <- isTRUE(all.equal(names(DS.data), DD.dict$VARNAME))
+  CHECK.name <- isTRUE(all.equal(names(DS.data), DD.dict$VARNAME))
+  
+  if (CHECK.name) {
+    message("The variable names already match in the same order; original data set returned.")
+    return(DS.data)
+  }
     
     suppressWarnings(col_no <- which(names(DS.data) != DD.dict$VARNAME))
     Information <- bind_rows(Data=paste0("Data: ",names(DS.data)[col_no]), Dict=paste0("Dict: ",DD.dict$VARNAME[col_no]))
