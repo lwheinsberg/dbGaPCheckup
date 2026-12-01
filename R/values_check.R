@@ -282,7 +282,7 @@ values_check <- function(DD.dict, verbose=TRUE) {
 
     if (all(VALUES.CHECK==TRUE)) {
       Status <- "Passed"
-      Message <- c("Passed: all four VALUES checks look good.")
+      Message <- c("Passed: all five VALUES checks look good.")
       Information <- bind_rows(check1.final, check2.final, check3.final, check4.final, check5.final)
       #Information <- VALUES.CHECK
       return_to_user <- lst(Message, Information)
