@@ -25,6 +25,11 @@ label_data <- function(DD.dict, DS.data, non.NA.missing.codes=NA) {
   stopifnot("VARNAME and VARDESC must be the first two columns in the data dictionary" = 
               (names(DD.dict)[1] == "VARNAME" & names(DD.dict)[2] == "VARDESC"))
   
+  # dplyr verbs cannot handle blank column names (e.g., the columns after VALUES
+  # in some data dictionaries), so give them temporary names
+  blank <- which(is.na(names(DD.dict)) | names(DD.dict) == "")
+  if (length(blank) > 0) names(DD.dict)[blank] <- paste0("...", blank)
+  
   DS.data <- as_tibble(DS.data)
   tbl1 <- value_meaning_table(DD.dict)
   for (trait in DD.dict$VARNAME) {
@@ -38,6 +43,9 @@ label_data <- function(DD.dict, DS.data, non.NA.missing.codes=NA) {
       }
       if (all(grepl("decimal", tmp$TYPE, ignore.case = TRUE))) {
         vlab <- as.numeric(tmp$VALUE)
+      }
+      if (all(grepl("string", tmp$TYPE, ignore.case = TRUE))) {
+        vlab <- as.character(tmp$VALUE)
       }
       names(vlab) <- tmp$MEANING
       if (all(!is.na(non.NA.missing.codes))) {
