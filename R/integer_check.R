@@ -48,11 +48,12 @@ integer_check <- function(DD.dict, DS.data, verbose=TRUE) {
     # Store list of integer variables
     int.vars <- which(grepl("integer", DD.dict$TYPE))
     
-    # Find non-numeric columns in int.vars NEW 8-21-2023
-    non_numeric_vars <- int.vars[!sapply(DS.data[, int.vars], is.numeric)]
+    # Find non-numeric columns in int.vars NEW 8-21-2023- revised 12*1*2026
+    is.num <- vapply(DS.data[int.vars], is.numeric, logical(1))
+    non_numeric_vars <- int.vars[!is.num]
     
-    # Apply int_function only to numeric columns NEW 8-21-2023
-    int.vars <- int.vars[sapply(DS.data[, int.vars], function(x) is.numeric(x))]
+    # Apply int_function only to numeric columns NEW 8-21-2023 - revised 12*1*2026
+    int.vars <- int.vars[is.num]
 
     # Apply int_function NEW 8-21-2023
     #chk <-
@@ -81,7 +82,7 @@ integer_check <- function(DD.dict, DS.data, verbose=TRUE) {
     Function <- "integer_check"
     Information <- CHECK.VARIABLES
 
-    if (all(chk == TRUE)) {
+    if (length(CHECK.VARIABLES) == 0) {
       Status <- "Passed"
       Message <-
         c("Passed: all variables listed as TYPE integer appear to be integers.")
