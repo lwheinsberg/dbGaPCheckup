@@ -13,3 +13,4 @@ vignettes/dbGaPCheckup_vignette\.md
 ^pkgdown$
 ^CRAN-SUBMISSION$
 ^dbGaPCheckup_Manuscript_Pre-Review\.docx$
+^vignettes/.*_files$
