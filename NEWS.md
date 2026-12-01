@@ -14,6 +14,7 @@
 - Documentation: corrected the GitHub installation path, updated check counts, fixed typos in the vignettes, and corrected the decimal_check() example
 - id_first_dict(), reorder_dictionary(), reorder_data(), add_missing_fields(): these utility functions now return the input unchanged, with an informative message, when there is nothing to fix. Previously, reorder_dictionary() and reorder_data() errored in this case, id_first_dict() silently returned a dictionary with SUBJECT_ID listed twice, and add_missing_fields() errored. reorder_dictionary() and reorder_data() also now return their input (instead of erroring) when the variable names do not match at all (GitHub Issue [#23](https://github.com/lwheinsberg/dbGaPCheckup/issues/23))
 - add_missing_fields(): now handles every combination of missing TYPE, MIN, and MAX (previously only three combinations were handled)
+- add_missing_fields(): now also adds `UNITS` and `VALUES` (as empty columns, keeping `VALUES` as the last block of columns) when they are missing, since dbGaP treats both as optional when they do not apply; the pre-check it relies on (`short_precheck()`) now requires only `VARNAME` and `VARDESC`, so data dictionaries without a `UNITS` or `VALUES` column no longer stop the workflow (GitHub Issue [#19](https://github.com/lwheinsberg/dbGaPCheckup/issues/19))
 
 
 ## dbGaPCheckup version 1.1.1
