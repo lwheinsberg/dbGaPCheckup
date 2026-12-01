@@ -69,7 +69,7 @@ add_missing_fields <- function(DD.dict, DS.data){
     if (!MIN) DD.dict.updated <- add_column(DD.dict.updated, MIN = NA)
     if (!MAX) DD.dict.updated <- add_column(DD.dict.updated, MAX = NA)
     if (!TYPE) DD.dict.updated <- add_column(DD.dict.updated, TYPE = NA)
-    DD.dict.updated <- relocate(DD.dict.updated, lastfirst:lastlast, .after = last_col())
+    DD.dict.updated <- relocate(DD.dict.updated, all_of(lastfirst:lastlast), .after = last_col())
       
     # Temporarily remove any entries in the VALUES columns that are "INTEGERS", "DECIMALS", OR "STRINGS" 
     # (in case someone followed along with weird dbGaP data dict examples)
