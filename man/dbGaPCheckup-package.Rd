@@ -21,6 +21,7 @@ Useful links:
 
 Authors:
 \itemize{
+  \item Lacey W. Heinsberg \email{law145@pitt.edu}
   \item Daniel E. Weeks \email{weeks@pitt.edu}
 }
 

@@ -36,5 +36,5 @@ Encoding: UTF-8
 LazyData: true
 License: GPL-2
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.2
 VignetteBuilder: knitr, rmarkdown, formatR
+Config/roxygen2/version: 8.0.0
