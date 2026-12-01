@@ -114,12 +114,12 @@ proceed as follows:
 
 <!-- -->
 
-    install_github("lwheinsberg/dbGaPCheckup/pkg")
+    install_github("lwheinsberg/dbGaPCheckup")
 
 If you wish to have this vignette installed and accessible within your R
 help pages, use this command instead:
 
-`install_github("lwheinsberg/dbGaPCheckup/pkg", build_opts = c("--no-resave-data", "--no-manual"), build_vignettes = TRUE)`
+`install_github("lwheinsberg/dbGaPCheckup", build_opts = c("--no-resave-data", "--no-manual"), build_vignettes = TRUE)`
 
 After the `dbGaPCheckup` package has been installed, you can view load
 the package using this command:
@@ -229,7 +229,13 @@ Two special data dictionary formatting notes:
     column names after `VALUES`, R automatically fills in the column
     names with the column number (e.g., `...18`, `...19`, etc.). This is
     acceptable for the package level checks, but not allowable for the
-    files that are submitted to dbGaP.)
+    files that are submitted to dbGaP.) Note also that, although the
+    package tolerates blank (`""`) names for these columns, blank names
+    cause errors in tidyverse functions (e.g., `dplyr::filter()` fails
+    with “Can’t transform a data frame with `NA` or `""` names”). We
+    therefore recommend keeping the `...N` names (the form
+    `readxl::read_xlsx()` creates) while you work in R, and only setting
+    them to blank in the final files you write out for dbGaP submission.
 
 2)  This package requires several fields beyond those required by the
     dbGaP [formatting
@@ -1311,8 +1317,8 @@ In this example, dbGaPCheckup informs us several issues — let’s focus
 first on the `name_check` results. While the variable names match
 between the data dictionary and the data (in contrast to Example 2),
 they are in the wrong order. Instead of fixing this issue manually
-outside of R, we can simply call the `reoder_dictionary` function as a
-“quick fix” and run the `name_report` function to confirm our update
+outside of R, we can simply call the `reorder_dictionary` function as a
+“quick fix” and run the `name_check` function to confirm our update
 works!
 
 ``` r
@@ -1843,15 +1849,6 @@ the purposes of this vignette and ease of interpretation.
        output.path= tempdir(), open.html=TRUE)
 
 ### 6.2.1 Summary and plots
-
-    #> 
-    #> Attaching package: 'dplyr'
-    #> The following objects are masked from 'package:stats':
-    #> 
-    #>     filter, lag
-    #> The following objects are masked from 'package:base':
-    #> 
-    #>     intersect, setdiff, setequal, union
 
 ``` r
 dat_function_selected(DS.data.B, DD.dict.B, sex.split = TRUE, sex.name = "SEX", start = 3, end = 6, dataset.na=dataset.na, h.level=4)

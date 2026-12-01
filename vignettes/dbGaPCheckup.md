@@ -38,12 +38,12 @@ To install from [CRAN](https://cran.r-project.org/) use:
 To install the development version from [GitHub](https://github.com/)
 use:
 
-    devtools::install_github("lwheinsberg/dbGaPCheckup/pkg")
+    devtools::install_github("lwheinsberg/dbGaPCheckup")
 
 # 3 Quick start
 
 This document is designed to provide “quick start” guidance for using
-the `dbGaPCheckUp` R package. Please see the table below and
+the `dbGaPCheckup` R package. Please see the table below and
 `dbGaPCheckup_vignette` for more detailed information.
 
 | Function_Name | Function_Type | Function_Description |
@@ -259,7 +259,7 @@ report <- check_report(DD.dict = DD.dict, DS.data = DS.data, non.NA.missing.code
 
 As described in more detail in the `dbGaPCheckup_vignette` vignette,
 some checks contain embedded “pre-checks” that must be passed before the
-check can be run. For example, As mentioned above, this package requires
+check can be run. For example, as mentioned above, this package requires
 `MIN`, `MAX`, and `TYPE` fields in the data dictionary. We have created
 a function to auto fill these fields that can be used to get further
 along in the checks.
