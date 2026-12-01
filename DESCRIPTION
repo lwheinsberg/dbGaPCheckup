@@ -30,7 +30,7 @@ Imports:
     stringi,
     stringr
 Suggests:
-    testthat,
+    testthat (>= 3.0.0),
     knitr
 Encoding: UTF-8
 LazyData: true
@@ -38,3 +38,4 @@ License: GPL-2
 Roxygen: list(markdown = TRUE)
 VignetteBuilder: knitr, rmarkdown, formatR
 Config/roxygen2/version: 8.0.0
+Config/testthat/edition: 3
