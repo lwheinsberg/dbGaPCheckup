@@ -259,9 +259,9 @@ complete_check <- function(DD_dict, DS_data, non.NA.missing.codes=NA, reorder.di
   }, error = function(e) {
     report <<- bind_rows(report, data.frame(
       Time = Sys.time(),
-      Function = " ascii_check",
+      Function = "ascii_check",
       Status = "Error",
-      Message = paste("ERROR:  ascii_check encountered an error not yet accounted for by the package:", e$message),
+      Message = paste("ERROR: ascii_check encountered an error not yet accounted for by the package:", e$message),
       Information = NA
     ))
   })
@@ -295,7 +295,8 @@ complete_check <- function(DD_dict, DS_data, non.NA.missing.codes=NA, reorder.di
   names(report$Information)[13] <- "misc_formatting_check.Info"
   names(report$Information)[14] <- "description_check.Info"
   names(report$Information)[15] <- "minmax_check.Info"
-  names(report$Information)[16] <- "missing_value_check.Info"
+  names(report$Information)[16] <- "ascii_check.Info"
+  names(report$Information)[17] <- "missing_value_check.Info"
   
   # .... Plan to expand as more checks are added .... #
   
