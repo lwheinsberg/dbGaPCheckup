@@ -17,7 +17,10 @@ id_first_dict <- function(DD.dict) {
   stopifnot("ERROR: SUBJECT_ID variable missing from data dictinoary" = isTRUE(dict.id))
   
   id.no <- which(DD.dict$VARNAME=="SUBJECT_ID")
-  DD.dict.updated <- DD.dict[c(id.no, 1:(id.no-1), (id.no+1):nrow(DD.dict)), ] 
+  if (id.no[1] == 1) {
+    message("SUBJECT_ID is already the first variable in the data dictionary; original data dictionary returned.")
+  }
+  DD.dict.updated <- DD.dict[c(id.no, setdiff(seq_len(nrow(DD.dict)), id.no)), ]
 
   
   return(DD.dict.updated)
