@@ -24,7 +24,7 @@ list of the functions available can be found below.
 
 The software announcement for our package has been published in BMC
 Bioinformatics and is available at
-<https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-023-05200-8>.
+<https://link.springer.com/article/10.1186/s12859-023-05200-8>.
 
 Heinsberg, L.W., Weeks, D.E. dbGaPCheckup: pre-submission checks of
 dbGaP-formatted subject phenotype files. BMC Bioinformatics 24, 77
