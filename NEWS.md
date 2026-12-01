@@ -12,6 +12,8 @@
 - complete_check(): corrected the names of the Information list so that `ascii_check.Info` and `missing_value_check.Info` are assigned to the right checks (GitHub Issue [#21](https://github.com/lwheinsberg/dbGaPCheckup/issues/21))
 - values_check(): corrected the pass message to say "five" VALUES checks
 - Documentation: corrected the GitHub installation path, updated check counts, fixed typos in the vignettes, and corrected the decimal_check() example
+- id_first_dict(), reorder_dictionary(), reorder_data(), add_missing_fields(): these utility functions now return the input unchanged, with an informative message, when there is nothing to fix. Previously, reorder_dictionary() and reorder_data() errored in this case, id_first_dict() silently returned a dictionary with SUBJECT_ID listed twice, and add_missing_fields() errored. reorder_dictionary() and reorder_data() also now return their input (instead of erroring) when the variable names do not match at all (GitHub Issue [#23](https://github.com/lwheinsberg/dbGaPCheckup/issues/23))
+- add_missing_fields(): now handles every combination of missing TYPE, MIN, and MAX (previously only three combinations were handled)
 
 
 ## dbGaPCheckup version 1.1.1
