@@ -1,10 +1,10 @@
 #' @title Add Missing Fields
-#' @description This function adds additional fields required by this package including variable type (`TYPE`), minimum value (`MIN`), and maximum value (`MAX`).
+#' @description This function adds the fields that this package needs but that may be missing from a data dictionary: variable type (`TYPE`), minimum value (`MIN`), and maximum value (`MAX`), as well as units (`UNITS`) and encoded values (`VALUES`), which dbGaP allows to be omitted when they do not apply.
 #' @param DD.dict Data dictionary.
 #' @param DS.data Data set. 
 #' @return A data frame containing the updated data dictionary with missing fields added in, or NULL if any required pre-checks fail. 
 #' @export
-#' @details Even though MIN, MAX, and TYPE are not required by dbGaP, our package was created to use these variables in a series of other checks and awareness functions (e.g., render_report, values_check, etc.). MIN/MAX columns will be added as empty columns as dbGaP instructions state that the MIN and MAX should be the "logical" MIN/MAX for the data, not necessarily the observed MIN/MAX, which would be study and variable specific. TYPE will be inferred from the data set and data dictionary VALUES columns. Note however, that if the VALUES columns are not set up correctly, then this function can't properly infer the data TYPE from the data set and data dictionary.  
+#' @details Even though MIN, MAX, and TYPE are not required by dbGaP, our package was created to use these variables in a series of other checks and awareness functions (e.g., render_report, values_check, etc.). MIN/MAX columns will be added as empty columns as dbGaP instructions state that the MIN and MAX should be the "logical" MIN/MAX for the data, not necessarily the observed MIN/MAX, which would be study and variable specific. TYPE will be inferred from the data set and data dictionary VALUES columns. Note however, that if the VALUES columns are not set up correctly, then this function can't properly infer the data TYPE from the data set and data dictionary.  If `UNITS` or `VALUES` is missing, it is added as an empty column (`UNITS` is placed before `VALUES`, which is kept as the last column of the data dictionary, as dbGaP requires).  
 #' @importFrom tibble add_column
 #' @import tibble
 #' @examples
