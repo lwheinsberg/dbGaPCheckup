@@ -1,42 +1,25 @@
-## R CMD check 
+## Release summary
 
-We checked our package 'as-cran' using the following versions of R:
+This is an update to dbGaPCheckup 1.1.0 (on CRAN since 2023-09-27). It adds new
+functions (duplicated_id_check(), ascii_check(), ascii_cleaner()), fixes several
+bugs, and adds stringi and stringr to Imports. See NEWS.md for details.
 
-* platform: aarch64-apple-darwin20 (64-bit)
-* R version 4.2.1 (2022-06-23) 
+## R CMD check results
 
-0 ERRORs | 0 WARNINGs | 0 NOTEs
+We checked our package 'as-cran' on the following platforms:
 
-and 
+* local macOS (aarch64-apple-darwin20), R 4.5.3 (2026-03-11)
 
-* platform: x86_64-w64-mingw32 (64-bit)
-* R Under development (unstable) (2023-02-13 r83816 ucrt)
+  0 errors | 0 warnings | 0 notes
 
-0 ERRORs | 0 WARNINGs | 1 NOTEs
+* win-builder, R release (4.6.2)
 
-There was one NOTE using the Windows platform:
+  Status: OK
 
-* R Under development (unstable) (2023-09-19 r85177 ucrt)
+* win-builder, R Under development (2026-11-17 r90926 ucrt)
 
-
-
-Using check_rhub(), we also checked our package on the following versions of R:
-
-* platform: linux-x86_64-fedora-clang
-* R Under development (unstable) (2023-06-09 r84528) -- "Unsuffered Consequences"
-
-and 
-
-* linux-x86_64-ubuntu-gcc
-* R version 4.3.0 (2023-04-21) -- "Already Tomorrow"
-
-0 ERRORs | 0 WARNINGs | 1 NOTEs
-
-* checking HTML version of manual ... NOTE
-Skipping checking HTML validation: no command 'tidy' found
-
-  As described [here](https://groups.google.com/g/r-sig-mac/c/7u_ivEj4zhM?pli=1), our understanding is that this is an old bug/issue which is located at the testing environment.
+  Status: OK
 
 ## Downstream dependencies
 
-revdep check results show no downstream dependencies. 
+There are no downstream dependencies.
